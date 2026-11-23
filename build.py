@@ -175,7 +175,7 @@ COPY = {
             ("eink", "E-ink mode", "No animation and higher contrast, for e-paper tablets."),
             ("lock", "Encrypted backups", "Export the whole library, optionally encrypted with a passphrase."),
         ],
-        "soon_badge": "Coming soon",
+        "soon_badge": "New",
         "soon_h2": "InkLayer 1.5",
         "soon": [
             ("Paper your way", "Notes and boards on grid, ruled, dotted or engineering paper, in white, cream or black, where ink shows light."),
@@ -187,7 +187,7 @@ COPY = {
             ("Tools you recognise", "The pen, highlighter, eraser and lasso are drawn as the tools themselves."),
             ("Fixes", "No more stray mark beside the pen, and no more \u201cCan't open your library\u201d after an update."),
         ],
-        "soon_note": "InkLayer 1.5 is in App Store review for iPhone, iPad and Mac. Transcripts and live captions need iOS, iPadOS or macOS 26; translation needs iOS or iPadOS 18, or macOS 15.",
+        "soon_note": "InkLayer 1.5 is out now on Mac; the iPhone and iPad version follows soon. Transcripts and live captions need iOS, iPadOS or macOS 26; translation needs iOS or iPadOS 18, or macOS 15.",
         "pricing_h2": "Free to start. Yours for good.",
         "pricing_p": "Every feature is in the free version. Lifetime removes one limit, once.",
         "plans": [
@@ -270,7 +270,7 @@ COPY = {
             ("eink", "電子紙模式", "關閉動畫、提高對比，適合電子紙平板。"),
             ("lock", "加密備份", "整個筆記庫一次匯出，也可以用密碼加密。"),
         ],
-        "soon_badge": "即將推出",
+        "soon_badge": "新功能",
         "soon_h2": "InkLayer 1.5",
         "soon": [
             ("紙張隨你換", "筆記和畫布可以用方格、橫線、點陣或工程方格紙，顏色有白色、米黃和黑色；黑色紙上的筆跡自動變淺色。"),
@@ -282,7 +282,7 @@ COPY = {
             ("一看就認得的工具", "筆、螢光筆、橡皮擦、套索的圖示，改成工具本來的樣子。"),
             ("問題修正", "書寫時筆尖旁不再出現殘影或小點；更新後不再顯示「無法開啟你的筆記庫」。"),
         ],
-        "soon_note": "InkLayer 1.5 已送交 App Store 審核，適用 iPhone、iPad 與 Mac。逐字稿與即時字幕需要 iOS、iPadOS 或 macOS 26；翻譯需要 iOS／iPadOS 18 或 macOS 15。",
+        "soon_note": "InkLayer 1.5 已在 Mac 上架，iPhone 與 iPad 版即將推出。逐字稿與即時字幕需要 iOS、iPadOS 或 macOS 26；翻譯需要 iOS／iPadOS 18 或 macOS 15。",
         "pricing_h2": "先免費用，喜歡再買斷。",
         "pricing_p": "免費版就有所有功能。終身版只解除一個限制，一次就好。",
         "plans": [
