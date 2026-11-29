@@ -51,10 +51,10 @@ addEventListener('DOMContentLoaded', () => {
     <article class="doc">
     <h1>InkLayer 隱私權政策</h1>
     <nav class="language-links"><a href="/privacy/" hreflang="en">English</a></nav>
-    <p>生效日期：2026 年 11 月 3 日。發行者：voidful。</p>
+    <p>生效日期：2026 年 11 月 29 日。發行者：voidful。</p>
 
     <h2>摘要</h2>
-    <p>InkLayer 是結合手寫、PDF 與 Markdown 的筆記 App。你的筆記留在你的裝置上，存成其他 App 也能開啟的一般檔案。InkLayer 沒有帳號、沒有廣告、沒有分析或追蹤，也沒有當機回報服務。開發者不會收到你的筆記、檔案，也不會收到你使用 App 的情形。</p>
+    <p>InkLayer 是結合手寫、PDF 與 Markdown 的筆記 App。你的筆記留在你的裝置上，存成其他 App 也能開啟的一般檔案。InkLayer 沒有帳號、沒有廣告、沒有分析或追蹤，也沒有當機回報服務。開發者不會收到你的筆記、檔案，也不會收到你使用 App 的情形；只有你把投影片分享為連結時例外（見「以連結分享的投影片」）。</p>
 
     <h2>留在你裝置上的資料</h2>
     <ul>
@@ -81,6 +81,16 @@ addEventListener('DOMContentLoaded', () => {
     </ul>
     <p>這個版本的 InkLayer 沒有 AI 功能，不會傳送任何內容給 AI 服務。</p>
 
+    <h2>以連結分享的投影片</h2>
+    <p>當你把投影片分享為連結（InkLayer Plus 的功能），而且只有在那時，InkLayer 才會把它們送到 InkLayer 的分享服務 share.inklayer.app，這項服務架設在 Cloudflare 上。</p>
+    <ul>
+      <li><strong>送出的內容：</strong>每張投影片的圖片、標題、圖表說明和你的講者備註，以及簡報標題；App Store 簽署的 InkLayer Plus 訂閱紀錄（產品、日期與交易編號），讓服務確認訂閱；你簡報時，目前顯示的投影片、你在上面寫的筆跡，以及你發起的投票。服務只在你還有分享中的連結時（以及每次建立連結後的一天內）保留交易編號，用來限制每位訂閱者的連結數量；不會收到你的姓名、email 或付款資料。</li>
+      <li><strong>誰看得到：</strong>有連結的人都能看到投影片、標題和圖表說明。講者備註只會出現在講者頁面，要用只有你擁有的講者連結才能打開。連結是隨機產生的，不會被列出，也不會被搜尋引擎收錄。</li>
+      <li><strong>觀眾：</strong>觀看的人可以送出回應、提問、為提問投票和回答投票題，可自行選擇是否留下名字。這些內容和觀看人數會跟著連結保存並顯示給講者；投票結果和觀眾留下的名字會顯示給現場所有人。觀眾的瀏覽器只會留下一組隨機的玩家編號供投票使用，沒有 Cookie、分析或廣告。</li>
+      <li><strong>保存多久：</strong>直到你停止分享（「停止分享」會立即刪除連結和它的圖片、備註、提問與作答），或在你最後一次分享或更新後 30 天，以先到者為準。圖片可能還會在 Cloudflare 的快取中留存最多一小時。</li>
+      <li><strong>Cloudflare</strong> 負責架設這項服務，和任何網路服務一樣會看到連線裝置的 IP 位址，並依其<a href="https://www.cloudflare.com/zh-tw/privacypolicy/">隱私權政策</a>處理；開發者不會用這些資料辨識或追蹤任何人。</li>
+    </ul>
+
     <h2>Google 使用者資料</h2>
     <p>當你登入 Google 時，InkLayer 只要求一項權限：查看與管理 InkLayer 自己在你 Google 雲端硬碟中建立的檔案（<code>drive.file</code> 權限範圍）。它看不到、也無法更動你雲端硬碟裡的其他任何檔案。</p>
     <p>如果你和別人共享筆記庫，或打開別人和你共享的筆記庫，InkLayer 會再要求一次權限：存取你的 Google 雲端硬碟（<code>drive</code> 權限範圍），因為共享的筆記庫裡有其他人的 InkLayer 建立的檔案。即使如此，InkLayer 也只在 InkLayer 筆記庫資料夾裡讀寫（它為你的筆記庫建立的資料夾，以及別人和你共享的筆記庫資料夾），不會打開、列出或更動你的其他檔案。</p>
@@ -96,7 +106,7 @@ addEventListener('DOMContentLoaded', () => {
     <p>InkLayer 不販售、不分享個人資料，也不會把你的資料用於廣告或追蹤。</p>
 
     <h2>刪除資料</h2>
-    <p>你可以在 App 裡刪除筆記，或刪除筆記庫資料夾。刪除 InkLayer 會移除存在 App 內的資料；你選擇放在 App 以外的筆記庫資料夾（例如 iCloud 雲碟）會保留，直到你自己刪除。WebDAV 伺服器上的資料請在該伺服器刪除；用 Google 雲端硬碟同步的筆記庫請在你的 Google 雲端硬碟刪除。</p>
+    <p>你可以在 App 裡刪除筆記，或刪除筆記庫資料夾。刪除 InkLayer 會移除存在 App 內的資料；你選擇放在 App 以外的筆記庫資料夾（例如 iCloud 雲碟）會保留，直到你自己刪除。WebDAV 伺服器上的資料請在該伺服器刪除；用 Google 雲端硬碟同步的筆記庫請在你的 Google 雲端硬碟刪除。以連結分享的投影片會在你停止分享時刪除，最晚在最後一次分享或更新後 30 天刪除。</p>
 
     <h2>政策變更</h2>
     <p>如果本政策有所變更，新版本會公布在這個頁面，並更新生效日期。</p>
