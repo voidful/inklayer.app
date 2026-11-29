@@ -3,6 +3,13 @@
 
   var OPT_OUT_KEY = 'inklayer.analytics_opt_out';
   var CONSENT_KEY = 'inklayer.analytics_consent';
+  // Where analytics cookies need consent first: the EEA, the UK and
+  // Switzerland.
+  var EU_CONSENT_REGIONS = [
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
+    'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK',
+    'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+  ];
   var DEBUG_SESSION_KEY = 'inklayer.ga_debug';
   var MAX_BUFFER_SIZE = 100;
   var MAX_KEY_LENGTH = 40;
@@ -258,6 +265,18 @@
         }
       };
       document.head.appendChild(script);
+      // No advertising storage anywhere; in the EEA, the UK and Switzerland
+      // no analytics cookies either (there is no consent banner), so Google
+      // gets cookieless pings there (Consent Mode v2).
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        region: EU_CONSENT_REGIONS,
+      });
       window.gtag('js', new Date());
       gtagLoaded = true;
     }
