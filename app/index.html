@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-page-type="app">
 <head>
   <meta name="robots" content="noindex">
   <!--
@@ -35,6 +35,8 @@
 
   <title>InkLayer</title>
   <link rel="manifest" href="manifest.json">
+  <script src="ga-config.js"></script>
+  <script src="analytics.js" defer></script>
 </head>
 <body>
   <noscript>
@@ -58,9 +60,23 @@
       var base = document.querySelector('base');
       var baseHref = base && base.href ? base.href : window.location.href;
       var serviceWorkerUrl = new URL('inklayer_sw.js', baseHref);
-      navigator.serviceWorker.register(serviceWorkerUrl).catch(function (error) {
-        console.warn('InkLayer PWA service worker registration failed.', error);
-      });
+      navigator.serviceWorker
+        .register(serviceWorkerUrl)
+        .then(function () {
+          if (window.InkLayerAnalytics) {
+            window.InkLayerAnalytics.track('service_worker_status', {
+              status: 'registered',
+            });
+          }
+        })
+        .catch(function (error) {
+          console.warn('InkLayer PWA service worker registration failed.', error);
+          if (window.InkLayerAnalytics) {
+            window.InkLayerAnalytics.track('service_worker_status', {
+              status: 'registration_failed',
+            });
+          }
+        });
     });
   </script>
 </body>

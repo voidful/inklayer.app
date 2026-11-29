@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-type="format">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded', () => {
@@ -41,9 +43,9 @@ addEventListener('DOMContentLoaded', () => {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
-    <nav class="nav" aria-label="InkLayer"><a href="/#features">Features</a><a href="/#yours">Your files</a><a href="/#pricing">Pricing</a><a href="/support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
-    <a class="header-cta" href="https://apps.apple.com/app/id6824608659">Get InkLayer</a>
+    <a class="brand" href="/" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="/#features" data-analytics-click="nav_click" data-analytics-topic="features">Features</a><a href="/#yours" data-analytics-click="nav_click" data-analytics-topic="yours">Your files</a><a href="/#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">Pricing</a><a href="/support/" data-analytics-click="nav_click" data-analytics-topic="support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">Get InkLayer</a>
   </div>
 </header>
 <main id="main">
@@ -53,7 +55,7 @@ addEventListener('DOMContentLoaded', () => {
   <p class="updated">Version 1 · 4 November 2026</p>
   <p>An InkLayer library is an ordinary folder. Notes are Markdown files, canvases are JSON Canvas files, and PDFs stay exactly as they were. Handwriting and layers are kept beside them in plain JSON. Any app can open these files, and nothing needs InkLayer to read. This page describes version 1 (<code>"schemaVersion": 1</code>).</p>
 
-  <h2>The library folder</h2>
+  <h2 data-analytics-topic="format_the_library_folder">The library folder</h2>
   <pre><code>My Library/
   Notes/
     Physics.md                 a note
@@ -72,13 +74,13 @@ addEventListener('DOMContentLoaded', () => {
     sync.nosync/  cache.nosync/   this device only; safe to delete</code></pre>
   <p>Paths are relative to the library and use <code>/</code>. Folders ending in <code>.nosync</code> hold one device's caches and sync state: they are never synced, and deleting them loses nothing (InkLayer rebuilds them).</p>
 
-  <h2>Notes</h2>
+  <h2 data-analytics-topic="format_notes">Notes</h2>
   <p>Markdown (CommonMark with GitHub tables and task lists), as Obsidian writes it: <code>[[wikilinks]]</code> and <code>[[Note|label]]</code> (a link to a PDF page is <code>[[file.pdf#page=4|label]]</code>), images as <code>![](Attachments/images/…)</code>, LaTeX between <code>$…$</code> and <code>$$…$$</code>, and fenced <code>```graph</code> blocks that InkLayer draws as graphs (other apps show them as code).</p>
 
-  <h2>Canvases and mind maps</h2>
+  <h2 data-analytics-topic="format_canvases_and_mind_maps">Canvases and mind maps</h2>
   <p>A <code>.canvas</code> file is <a href="https://jsoncanvas.org">JSON Canvas 1.0</a>, the format Obsidian Canvas uses. InkLayer's additions sit in an <code>"inklayer"</code> object on a card (paper patterns, tape, <code>"link": true</code> for a file shown as a link) or in <code>"inklayerMindMap": true</code> on a mind map's cards and lines; other apps ignore them. Handwriting on a canvas is in <code>&lt;name&gt;.canvas.ink/</code>.</p>
 
-  <h2>PDFs</h2>
+  <h2 data-analytics-topic="format_pdfs">PDFs</h2>
   <p>A PDF file is never changed. Everything written on it lives in the folder beside it, <code>&lt;name&gt;.pdf.ink/</code>:</p>
   <ul>
     <li><code>document.json</code>: the document's id and pages.</li>
@@ -88,10 +90,10 @@ addEventListener('DOMContentLoaded', () => {
     <li><code>pdf_text.json</code>: the PDF's text for search, scanned pages read on the device. An index only: deleting it is safe.</li>
   </ul>
 
-  <h2>Layers</h2>
+  <h2 data-analytics-topic="format_layers">Layers</h2>
   <p>Each page lists its layers bottom to top, each with an id, a type (<code>pdf_background</code>, <code>template</code>, <code>markdown</code>, <code>ink</code>, <code>shape</code>, <code>image</code>, <code>video</code> or <code>ai_overlay</code>), a name, <code>zIndex</code>, <code>visible</code>, <code>locked</code> and <code>opacity</code>.</p>
 
-  <h2>Handwriting</h2>
+  <h2 data-analytics-topic="format_handwriting">Handwriting</h2>
   <p>Handwriting is an append-only log: one JSON object per line, never rewritten. Each line adds a stroke or removes one:</p>
   <pre><code>{"schemaVersion":1,"op":"add_stroke","opId":"op_…","deviceId":"…","clock":10291,
  "createdAt":"2026-11-04T12:00:00.000Z",
@@ -106,7 +108,7 @@ addEventListener('DOMContentLoaded', () => {
     <li>Editing never changes a line: moving or resizing ink removes the old strokes and adds new ones. Two devices' logs merge by keeping every operation once (by <code>opId</code>); a removal wins over the stroke it removes.</li>
   </ul>
 
-  <h2>Compatibility</h2>
+  <h2 data-analytics-topic="format_compatibility">Compatibility</h2>
   <p>Every saved object carries <code>schemaVersion</code>. New optional fields may appear within version 1, and readers ignore fields they don't know. New values can appear too (a new pen type, say), which older versions of InkLayer may not open; this page lists them as they arrive.</p>
 
 </article>
@@ -116,7 +118,7 @@ addEventListener('DOMContentLoaded', () => {
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer"><a href="/app/">Web App</a><a href="/privacy/">Privacy Policy</a><a href="/support/">Support</a><a href="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
   </div>
 </footer>
 </body>

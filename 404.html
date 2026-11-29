@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-type="not_found">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded', () => {
@@ -41,21 +43,21 @@ addEventListener('DOMContentLoaded', () => {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
-    <nav class="nav" aria-label="InkLayer"><a href="/#features">Features</a><a href="/#yours">Your files</a><a href="/#pricing">Pricing</a><a href="/support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
-    <a class="header-cta" href="https://apps.apple.com/app/id6824608659">Get InkLayer</a>
+    <a class="brand" href="/" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="/#features" data-analytics-click="nav_click" data-analytics-topic="features">Features</a><a href="/#yours" data-analytics-click="nav_click" data-analytics-topic="yours">Your files</a><a href="/#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">Pricing</a><a href="/support/" data-analytics-click="nav_click" data-analytics-topic="support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">Get InkLayer</a>
   </div>
 </header>
 <main id="main">
   <div class="wrap">
-    <article class="doc"><h1>Page not found</h1><p>This page does not exist. <a href="/">InkLayer home</a> · <a href="/support/">Support</a></p></article>
+    <article class="doc"><h1>Page not found</h1><p>This page does not exist. <a href="/" data-analytics-click="nav_click" data-analytics-topic="not_found_home">InkLayer home</a> · <a href="/support/" data-analytics-click="nav_click" data-analytics-topic="not_found_support">Support</a></p></article>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer"><a href="/app/">Web App</a><a href="/privacy/">Privacy Policy</a><a href="/support/">Support</a><a href="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
   </div>
 </footer>
 </body>

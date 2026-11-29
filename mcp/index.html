@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-page-type="mcp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>InkLayer with Claude and ChatGPT</title>
+  <meta name="description" content="Let Claude or ChatGPT on your Mac read your InkLayer library and turn lecture recordings into notes that link back to each moment.">
+  <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1e1c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://inklayer.app/mcp/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/mcp.zh-TW.html">
+  <link rel="alternate" hreflang="en" href="https://inklayer.app/mcp/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkLayer">
+  <meta property="og:title" content="InkLayer with Claude and ChatGPT">
+  <meta property="og:description" content="Let Claude or ChatGPT on your Mac read your InkLayer library and turn lecture recordings into notes that link back to each moment.">
+  <meta property="og:url" content="https://inklayer.app/mcp/">
+  <meta property="og:image" content="https://inklayer.app/assets/img/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6824608659">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
+  <script>
+if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded', () => {
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        seen.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
+});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="/#features" data-analytics-click="nav_click" data-analytics-topic="features">Features</a><a href="/#yours" data-analytics-click="nav_click" data-analytics-topic="yours">Your files</a><a href="/#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">Pricing</a><a href="/support/" data-analytics-click="nav_click" data-analytics-topic="support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">Get InkLayer</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+  <h1>InkLayer with Claude and ChatGPT</h1>
+  <p class="updated">On the Mac · InkLayer Plus</p>
+  <p>InkLayer has no AI of its own. On a Mac, you can let the AI app you already use, Claude or ChatGPT, read your library and add notes to it. The most useful thing to ask: turn a lecture's recording into notes, where every point links back to the moment it was said.</p>
+
+  <h2 data-analytics-topic="mcp_what_you_need">What you need</h2>
+  <ul>
+    <li>InkLayer on a Mac, with InkLayer Plus (below). iPhone and iPad can't do this themselves, but what you record there syncs to the Mac.</li>
+    <li>Claude for desktop or the ChatGPT app for Mac, on the same Mac.</li>
+  </ul>
+
+  <h2 data-analytics-topic="mcp_turn_it_on">Turn it on</h2>
+  <ol>
+    <li>In InkLayer on the Mac, open Settings › Storage &amp; backup › AI apps (MCP).</li>
+    <li>Tap Try Free for 1 Week (or Subscribe).</li>
+    <li>Turn on Let AI apps on this computer use the library.</li>
+  </ol>
+
+  <h2 data-analytics-topic="mcp_add_inklayer_to_claude">Add InkLayer to Claude</h2>
+  <ol>
+    <li>Tap Add to Claude. Claude opens and asks to install the InkLayer extension; choose Install.</li>
+    <li>In a new chat, ask: “Make notes from my latest recording in InkLayer.”</li>
+  </ol>
+  <p>Using Claude Code? Choose ⋯ › Copy Claude Code command in the same place and paste it in Terminal.</p>
+
+  <h2 data-analytics-topic="mcp_add_inklayer_to_chatgpt">Add InkLayer to ChatGPT</h2>
+  <ol>
+    <li>Tap Add to ChatGPT. This copies your private address.</li>
+    <li>In the ChatGPT app, choose Settings › Plugins › Add › Add MCP server, pick Streamable HTTP, paste the address and choose Save.</li>
+    <li>Ask in Work, not Chat: “Make notes from my latest recording in InkLayer.”</li>
+  </ol>
+  <p>ChatGPT's menus may change; these are from November 2026. ChatGPT on the web and on iPad can't reach your Mac.</p>
+
+  <h2 data-analytics-topic="mcp_from_a_recording_to_notes">From a recording to notes</h2>
+  <ol>
+    <li>Record while you write in a PDF of the slides, a canvas or a note, then make its transcript (under the recording: Make transcript).</li>
+    <li>Ask Claude or ChatGPT to make notes from it. It reads the transcript and the slides, fixes words the transcript misheard, and writes in the lecture's language.</li>
+    <li>The notes appear beside the lecture in your library. Tap a time such as <strong>12:34</strong> to play the recording from there, with your handwriting as it was then.</li>
+  </ol>
+
+  <h2 data-analytics-topic="mcp_what_ai_apps_can_do">What AI apps can do</h2>
+  <ul>
+    <li>Read your notes, the text of your PDFs and your recordings' transcripts, and search them.</li>
+    <li>Add new notes. They can't change or delete anything, and the AI app asks you before it adds one.</li>
+  </ul>
+
+  <h2 data-analytics-topic="mcp_privacy">Privacy</h2>
+  <ul>
+    <li>It's off until you turn it on, and the switch turns it off again.</li>
+    <li>Only apps on the same Mac that you gave the private address can connect. Other computers and web pages can't.</li>
+    <li>New address (⋯) shuts out every app given the old one; add InkLayer to them again.</li>
+    <li>What an AI app sends to its own service is covered by its maker's privacy policy. See also <a href="/privacy/">InkLayer's privacy policy</a>.</li>
+  </ul>
+
+  <h2 data-analytics-topic="mcp_the_subscription">The subscription</h2>
+  <p>AI apps are part of InkLayer Plus, a monthly subscription you can start on iPhone, iPad or Mac (Settings › General › InkLayer Plus): the first week is free, then NT$90 a month in Taiwan (the App Store shows the price for your region). It also opens your notes in a browser at inklayer.app/viewer. It renews until you cancel it in the App Store's subscription settings. InkLayer Lifetime doesn't include it. If it ends, AI apps stop reaching your library; the notes they added stay yours.</p>
+
+  <h2 data-analytics-topic="mcp_if_something_doesn_t_work">If something doesn't work</h2>
+  <ul>
+    <li><strong>Claude says to open InkLayer:</strong> open InkLayer on the Mac and ask again.</li>
+    <li><strong>Nothing happens after Add to Claude:</strong> install Claude for desktop, then try again.</li>
+    <li><strong>ChatGPT says it has no InkLayer tools:</strong> ask in Work, not Chat.</li>
+    <li><strong>It stopped after New address:</strong> add InkLayer to the app again.</li>
+  </ul>
+  <p>Still stuck? See <a href="/support/">Support</a>.</p>
+</article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <span>© 2026 voidful</span>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+  </div>
+</footer>
+</body>
+</html>

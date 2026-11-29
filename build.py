@@ -316,10 +316,17 @@ addEventListener('DOMContentLoaded', () => {
 </script>"""
 
 
-def head(c: dict, title: str, description: str, path: str, alternate: str) -> str:
+def head(
+    c: dict,
+    title: str,
+    description: str,
+    path: str,
+    alternate: str,
+    page_type: str = "page",
+) -> str:
     url = f"https://inklayer.app{path}"
     return f"""<!doctype html>
-<html lang="{c['lang']}">
+<html lang="{c['lang']}" data-page-type="{page_type}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -341,40 +348,49 @@ def head(c: dict, title: str, description: str, path: str, alternate: str) -> st
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
   {SCRIPT}
 </head>"""
 
 
 def header(c: dict, home: bool) -> str:
     links = "".join(
-        f'<a href="{href if home or not href.startswith("#") else ("/" if c["suffix"] == "en" else "/index.zh-TW.html") + href}">{html.escape(label)}</a>'
+        f'<a href="{href if home or not href.startswith("#") else ("/" if c["suffix"] == "en" else "/index.zh-TW.html") + href}" data-analytics-click="nav_click" data-analytics-topic="{html.escape(href.lstrip("#/") or "home")}">{html.escape(label)}</a>'
         for href, label in c["nav"]
     )
     home_href = "/" if c["suffix"] == "en" else "/index.zh-TW.html"
     return f"""<a class="skip" href="#main">{c['skip']}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{home_href}"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
-    <nav class="nav" aria-label="InkLayer">{links}<a class="lang" href="{c['other_file']}" hreflang="{c['other_lang']}" lang="{c['other_lang']}">{c['other_label']}</a></nav>
-    <a class="header-cta" href="{APP_STORE}">{html.escape(c['cta'])}</a>
+    <a class="brand" href="{home_href}" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer">{links}<a class="lang" href="{c['other_file']}" hreflang="{c['other_lang']}" lang="{c['other_lang']}" data-analytics-click="language_switch" data-analytics-topic="{html.escape(c['other_lang'])}">{c['other_label']}</a></nav>
+    <a class="header-cta" href="{APP_STORE}" data-analytics-click="cta_app_store_click" data-analytics-topic="header">{html.escape(c['cta'])}</a>
   </div>
 </header>"""
 
 
 def footer(c: dict) -> str:
-    links = "".join(f'<a href="{href}">{html.escape(label)}</a>' for href, label in c["footer"])
+    footer_links = []
+    for href, label in c["footer"]:
+        if href == "/app/":
+            click_attr = ' data-analytics-click="cta_web_app_click" data-analytics-topic="footer"'
+        else:
+            click_attr = f' data-analytics-click="footer_nav_click" data-analytics-topic="{html.escape(href.strip("/") or "home")}"'
+        footer_links.append(f'<a href="{href}"{click_attr}>{html.escape(label)}</a>')
+    links = "".join(footer_links)
     return f"""<footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="{'/' if c['suffix'] == 'en' else '/index.zh-TW.html'}"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer">{links}<a href="{c['other_file']}" hreflang="{c['other_lang']}" lang="{c['other_lang']}">{c['other_label']}</a></nav>
+    <nav aria-label="Footer">{links}<a href="{c['other_file']}" hreflang="{c['other_lang']}" lang="{c['other_lang']}" data-analytics-click="language_switch" data-analytics-topic="{html.escape(c['other_lang'])}">{c['other_label']}</a></nav>
   </div>
 </footer>"""
 
 
-def badge(c: dict) -> str:
+def badge(c: dict, placement: str = "hero") -> str:
     return (
-        f'<a class="store-badge" href="{APP_STORE}">'
+        f'<a class="store-badge" href="{APP_STORE}" data-analytics-click="cta_app_store_click" data-analytics-topic="{html.escape(placement)}">'
         f'<img src="/assets/img/app-store-badge.svg" alt="{html.escape(c["badge_alt"])}" width="162" height="54"></a>'
     )
 
@@ -395,7 +411,7 @@ def home(c: dict) -> str:
         checks = "".join(f"<li>{html.escape(x)}</li>" for x in f["checks"])
         media = layers_art(f["art"]) if "art" in f else device(f["device"], f"{f['img']}-{s}", f["alt"])
         features.append(
-            f"""<section class="feature reveal{' flip' if n % 2 else ''}" id="{f['id']}">
+            f"""<section class="feature reveal{' flip' if n % 2 else ''}" id="{f['id']}" data-analytics-topic="feature_{f['id']}" data-analytics-event="marketing_section_interest">
       <div class="feature-copy">
         <p class="kicker">{html.escape(f['kicker'])}</p>
         <h2>{f['h2']}</h2>
@@ -418,17 +434,17 @@ def home(c: dict) -> str:
     for name, price, items, featured in c["plans"]:
         lis = "".join(f"<li>{html.escape(x)}</li>" for x in items)
         plans.append(f'<article class="plan reveal{" featured" if featured else ""}"><h3>{html.escape(name)}</h3><p class="price">{html.escape(price)}</p><ul>{lis}</ul></article>')
-    return f"""{head(c, c['title'], c['description'], '/' if s == 'en' else '/index.zh-TW.html', c['other_file'])}
+    return f"""{head(c, c['title'], c['description'], '/' if s == 'en' else '/index.zh-TW.html', c['other_file'], page_type='home')}
 <body>
 {header(c, True)}
 <main id="main">
-  <section class="hero">
+  <section class="hero" data-analytics-topic="hero" data-analytics-event="marketing_section_interest">
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">{html.escape(c['eyebrow'])}</p>
         <h1>{h1}</h1>
         <p class="lede">{html.escape(c['lede'])}</p>
-        <div class="cta-row">{badge(c)}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
+        <div class="cta-row">{badge(c, 'hero')}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
       </div>
       <div class="stage">
         {ARROW}
@@ -442,31 +458,31 @@ def home(c: dict) -> str:
     <div id="features">
     {''.join(features)}
     </div>
-    <section id="yours">
-      <div class="section-head reveal"><h2>{html.escape(c['yours_h2'])}</h2><p>{html.escape(c['yours_p'])} <a href="{c['yours_link'][0]}">{html.escape(c['yours_link'][1])}</a></p></div>
+    <section id="yours" data-analytics-topic="yours" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal"><h2>{html.escape(c['yours_h2'])}</h2><p>{html.escape(c['yours_p'])} <a href="{c['yours_link'][0]}" data-analytics-click="format_spec_click" data-analytics-topic="yours_section">{html.escape(c['yours_link'][1])}</a></p></div>
       <div class="cards">{''.join(cards)}</div>
     </section>
-    <section>
+    <section data-analytics-topic="capabilities_grid" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['grid_h2'])}</h2></div>
       <div class="grid">{tiles}</div>
     </section>
-    <section class="soon-panel reveal" id="next">
+    <section class="soon-panel reveal" id="next" data-analytics-topic="whats_new" data-analytics-event="marketing_section_interest">
       <span class="badge-11">{html.escape(c['soon_badge'])}</span>
       <h2>{html.escape(c['soon_h2'])}</h2>
       <ul class="soon-list">{soon}</ul>
       {f'<p class="soon-note">{html.escape(c["soon_note"])}</p>' if c.get("soon_note") else ""}
     </section>
-    <section id="pricing">
+    <section id="pricing" data-analytics-topic="pricing" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['pricing_h2'])}</h2><p>{html.escape(c['pricing_p'])}</p></div>
       <div class="plans">{''.join(plans)}</div>
       <p class="plans-note">{html.escape(c['plans_note'])}</p>
     </section>
-    <section class="closing reveal">
+    <section class="closing reveal" data-analytics-topic="closing_cta" data-analytics-event="marketing_section_interest">
       {SCRIBBLE.replace('class="scribble"', 'class="scribble" style="left:-40px;top:20px"')}
       {SCRIBBLE.replace('class="scribble"', 'class="scribble" style="right:-30px;bottom:10px;transform:scaleX(-1)"')}
       <h2>{html.escape(c['closing_h2'])}</h2>
       <p>{html.escape(c['closing_p'])}</p>
-      <div class="cta-row">{badge(c)}</div>
+      <div class="cta-row">{badge(c, 'closing')}</div>
     </section>
   </div>
 </main>
@@ -484,12 +500,33 @@ LINKS = [
     ('href="inklayer_privacy.html"', 'href="/privacy/"'),
     ('href="inklayer_support_zh-TW.html"', 'href="/support.zh-TW.html"'),
     ('href="inklayer_support.html"', 'href="/support/"'),
+    ('href="inklayer_mcp_zh-TW.html"', 'href="/mcp.zh-TW.html"'),
+    ('href="inklayer_mcp.html"', 'href="/mcp/"'),
     ('href="inklayer_zh-TW.html"', 'href="/index.zh-TW.html"'),
     ('href="inklayer.html"', 'href="/"'),
 ]
 
 
-def legal(source: str, c: dict, path: str, alternate: str) -> str:
+def _annotate_legal_body(body: str, page_type: str) -> str:
+    body = re.sub(
+        r'<a href="mailto:([^"]+)"',
+        rf'<a href="mailto:\1" data-analytics-click="support_email_click" data-analytics-topic="{page_type}"',
+        body,
+    )
+    heading_index = 0
+
+    def _tag_heading(match: re.Match[str]) -> str:
+        nonlocal heading_index
+        heading_index += 1
+        heading_text = re.sub(r"<[^>]+>", "", match.group(1)).strip()
+        slug = re.sub(r"[^a-z0-9]+", "_", heading_text.lower()).strip("_")[:48]
+        topic = f"{page_type}_{slug or f'section_{heading_index}'}"
+        return f'<h2 data-analytics-topic="{topic}">{match.group(1)}</h2>'
+
+    return re.sub(r"<h2[^>]*>(.*?)</h2>", _tag_heading, body, flags=re.S)
+
+
+def legal(source: str, c: dict, path: str, alternate: str, page_type: str) -> str:
     text = (PUBLISHED / source).read_text()
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1).strip()
     description = re.search(r'<meta name="description" content="([^"]*)"', text)
@@ -499,7 +536,8 @@ def legal(source: str, c: dict, path: str, alternate: str) -> str:
         body = body.replace(a, b)
     left = re.findall(r'(?:href|src)="inklayer[^"]*"', body)
     assert not left, (source, left)
-    return f"""{head(c, title, html.unescape(description.group(1)) if description else title, path, alternate)}
+    body = _annotate_legal_body(body, page_type)
+    return f"""{head(c, title, html.unescape(description.group(1)) if description else title, path, alternate, page_type=page_type)}
 <body>
 {header(c, False)}
 <main id="main">
@@ -523,28 +561,34 @@ def main() -> None:
     en, zh = COPY["en"], COPY["zh"]
     write("index.html", home(en))
     write("index.zh-TW.html", home(zh))
-    privacy = legal("inklayer_privacy.html", en, "/privacy/", "/privacy.zh-TW.html")
+    privacy = legal("inklayer_privacy.html", en, "/privacy/", "/privacy.zh-TW.html", "privacy")
     write("privacy/index.html", privacy)
     write("privacy.html", privacy)
-    write("privacy.zh-TW.html", legal("inklayer_privacy_zh-TW.html", zh, "/privacy.zh-TW.html", "/privacy/"))
-    support = legal("inklayer_support.html", en, "/support/", "/support.zh-TW.html")
+    write("privacy.zh-TW.html", legal("inklayer_privacy_zh-TW.html", zh, "/privacy.zh-TW.html", "/privacy/", "privacy"))
+    support = legal("inklayer_support.html", en, "/support/", "/support.zh-TW.html", "support")
     write("support/index.html", support)
     write("support.html", support)
-    write("support.zh-TW.html", legal("inklayer_support_zh-TW.html", zh, "/support.zh-TW.html", "/support/"))
-    fmt = legal("inklayer_format.html", en, "/format/", "/format.zh-TW.html")
+    write("support.zh-TW.html", legal("inklayer_support_zh-TW.html", zh, "/support.zh-TW.html", "/support/", "support"))
+    fmt = legal("inklayer_format.html", en, "/format/", "/format.zh-TW.html", "format")
     write("format/index.html", fmt)
-    write("format.zh-TW.html", legal("inklayer_format_zh-TW.html", zh, "/format.zh-TW.html", "/format/"))
+    write("format.zh-TW.html", legal("inklayer_format_zh-TW.html", zh, "/format.zh-TW.html", "/format/", "format"))
+    if (PUBLISHED / "inklayer_mcp.html").exists():
+        mcp = legal("inklayer_mcp.html", en, "/mcp/", "/mcp.zh-TW.html", "mcp")
+        write("mcp/index.html", mcp)
+        write("mcp.html", mcp)
+    if (PUBLISHED / "inklayer_mcp_zh-TW.html").exists():
+        write("mcp.zh-TW.html", legal("inklayer_mcp_zh-TW.html", zh, "/mcp.zh-TW.html", "/mcp/", "mcp"))
     write("404.html", legal_404(en))
     print("built", SITE)
 
 
 def legal_404(c: dict) -> str:
-    return f"""{head(c, 'Page not found — InkLayer', 'This page does not exist.', '/404.html', '/')}
+    return f"""{head(c, 'Page not found — InkLayer', 'This page does not exist.', '/404.html', '/', page_type='not_found')}
 <body>
 {header(c, False)}
 <main id="main">
   <div class="wrap">
-    <article class="doc"><h1>Page not found</h1><p>This page does not exist. <a href="/">InkLayer home</a> · <a href="/support/">Support</a></p></article>
+    <article class="doc"><h1>Page not found</h1><p>This page does not exist. <a href="/" data-analytics-click="nav_click" data-analytics-topic="not_found_home">InkLayer home</a> · <a href="/support/" data-analytics-click="nav_click" data-analytics-topic="not_found_support">Support</a></p></article>
   </div>
 </main>
 {footer(c)}

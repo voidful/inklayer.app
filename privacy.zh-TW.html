@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page-type="privacy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded', () => {
@@ -41,9 +43,9 @@ addEventListener('DOMContentLoaded', () => {
 <a class="skip" href="#main">跳到內容</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/index.zh-TW.html"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
-    <nav class="nav" aria-label="InkLayer"><a href="/index.zh-TW.html#features">功能</a><a href="/index.zh-TW.html#yours">你的檔案</a><a href="/index.zh-TW.html#pricing">價格</a><a href="/support.zh-TW.html">支援</a><a class="lang" href="/" hreflang="en" lang="en">English</a></nav>
-    <a class="header-cta" href="https://apps.apple.com/app/id6824608659">免費下載</a>
+    <a class="brand" href="/index.zh-TW.html" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="/index.zh-TW.html#features" data-analytics-click="nav_click" data-analytics-topic="features">功能</a><a href="/index.zh-TW.html#yours" data-analytics-click="nav_click" data-analytics-topic="yours">你的檔案</a><a href="/index.zh-TW.html#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">價格</a><a href="/support.zh-TW.html" data-analytics-click="nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a class="lang" href="/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">免費下載</a>
   </div>
 </header>
 <main id="main">
@@ -53,10 +55,10 @@ addEventListener('DOMContentLoaded', () => {
     <nav class="language-links"><a href="/privacy/" hreflang="en">English</a></nav>
     <p>生效日期：2026 年 11 月 29 日。發行者：voidful。</p>
 
-    <h2>摘要</h2>
+    <h2 data-analytics-topic="privacy_section_1">摘要</h2>
     <p>InkLayer 是結合手寫、PDF 與 Markdown 的筆記 App。你的筆記留在你的裝置上，存成其他 App 也能開啟的一般檔案。InkLayer 沒有帳號、沒有廣告、沒有分析或追蹤，也沒有當機回報服務。開發者不會收到你的筆記、檔案，也不會收到你使用 App 的情形；只有你把投影片分享為連結時例外（見「以連結分享的投影片」）。</p>
 
-    <h2>留在你裝置上的資料</h2>
+    <h2 data-analytics-topic="privacy_section_2">留在你裝置上的資料</h2>
     <ul>
       <li>你的筆記庫：Markdown 筆記、你匯入的 PDF（InkLayer 不會修改原檔）、手寫、圖層、圖片、影片、錄音，以及辨識出的手寫文字。這些都存在你選擇的筆記庫資料夾：裝置上，或「檔案」裡的資料夾（例如 iCloud 雲碟）。</li>
       <li>尚未儲存的文字副本，讓 App 當機後能救回。筆記存檔後就會刪除。</li>
@@ -65,23 +67,27 @@ addEventListener('DOMContentLoaded', () => {
       <li>如果你為了 Google 雲端硬碟同步而登入 Google：讓 InkLayer 存取你 Google 雲端硬碟的登入權杖（不是你的密碼），存在系統的安全儲存區（鑰匙圈）。</li>
     </ul>
 
-    <h2>麥克風</h2>
+    <h2 data-analytics-topic="privacy_section_3">麥克風</h2>
     <p>只有在你於文件中點「錄音」後錄製時，InkLayer 才會使用麥克風。錄音存在你的筆記庫，InkLayer 不會傳到任何地方。</p>
 
-    <h2>手寫辨識</h2>
+    <h2 data-analytics-topic="privacy_section_4">手寫辨識</h2>
     <p>為了讓手寫可以被搜尋，InkLayer 在裝置上用 Apple 的 Vision 框架辨識手寫，手寫的影像不會離開裝置。你可以在「設定 › 筆與書寫」關閉這個功能。</p>
 
-    <h2>InkLayer 何時會連網</h2>
+    <h2 data-analytics-topic="privacy_inklayer">InkLayer 何時會連網</h2>
     <ul>
       <li><strong>WebDAV 同步</strong>：如果你設定了，會把筆記庫檔案傳到你指定的 WebDAV 伺服器，也只傳到那裡。資料由該伺服器的管理者依其政策處理。</li>
       <li><strong>Google 雲端硬碟同步</strong>：如果你登入 Google 並選擇用它同步某個筆記庫，該筆記庫的檔案會直接在你的裝置與你自己的 Google 雲端硬碟（我的雲端硬碟 › InkLayer）之間傳送，中間沒有 InkLayer 的伺服器。詳見下方「Google 使用者資料」。</li>
       <li><strong>網頁版 InkLayer</strong>（<a href="https://inklayer.app/app/">inklayer.app/app</a>）把你的筆記庫存在這台電腦的瀏覽器儲存空間，除非你和 App 一樣選擇同步到自己的 Google 雲端硬碟，否則不會傳到任何地方。在瀏覽器清除這個網站的資料，就會刪除瀏覽器裡的筆記庫；已同步到 Google 雲端硬碟的筆記庫仍保留在那裡。</li>
-      <li><strong>InkLayer 終身版</strong>透過 App Store（Android 為 Google Play）購買，付款由商店處理，InkLayer 不會收到你的付款資料、姓名或 email。</li>
+      <li><strong>InkLayer 終身版</strong>透過 App Store（Android 為 Google Play）購買，<strong>InkLayer Plus</strong> 訂閱可在 iPhone、iPad 與 Mac 上透過 App Store 購買。付款由商店處理，InkLayer 不會收到你的付款資料、姓名或 email。</li>
+      <li>訂閱期間，App 會把 App Store 簽過名的訂閱紀錄（產品、日期、交易編號與商店地區，由 Apple 簽名）存進你的筆記庫，檔名是 <code>.inklayer/web_access.json</code>；買了終身版後，也會存一份 <code>.inklayer/lifetime.json</code>。它們跟著筆記庫同步（例如到你自己的 Google Drive），讓瀏覽器裡的 InkLayer 可以驗證 Apple 的簽名、解鎖你買的功能。這些紀錄不會傳到其他地方。</li>
       <li>你點的連結會用瀏覽器開啟。</li>
     </ul>
-    <p>這個版本的 InkLayer 沒有 AI 功能，不會傳送任何內容給 AI 服務。</p>
+    <p>InkLayer 本身沒有 AI，也不會傳送任何內容給 AI 服務。</p>
 
-    <h2>以連結分享的投影片</h2>
+    <h2 data-analytics-topic="privacy_ai">這台電腦上的 AI 應用程式</h2>
+    <p>在 Mac 上，你可以讓自己裝在那台電腦的 AI 應用程式（例如 Claude 或 ChatGPT）使用你的筆記庫：設定 › 儲存與備份 › 讓這台電腦的 AI 應用程式使用筆記庫。除非你打開，否則這個功能是關閉的。打開後，InkLayer 只回應同一台電腦上、拿到你給的私人網址的應用程式。它們可以讀取你的筆記、PDF 的文字和錄音的逐字稿，也可以新增筆記，但不能修改或刪除任何東西。這些應用程式傳給自家服務的內容，由它們開發商的隱私權政策規範，不在本政策範圍內。關掉開關就會停止；選「換一個網址」後，拿到舊網址的應用程式都無法再使用。</p>
+
+    <h2 data-analytics-topic="privacy_section_7">以連結分享的投影片</h2>
     <p>當你把投影片分享為連結（InkLayer Plus 的功能），而且只有在那時，InkLayer 才會把它們送到 InkLayer 的分享服務 share.inklayer.app，這項服務架設在 Cloudflare 上。</p>
     <ul>
       <li><strong>送出的內容：</strong>每張投影片的圖片、標題、圖表說明和你的講者備註，以及簡報標題；App Store 簽署的 InkLayer Plus 訂閱紀錄（產品、日期與交易編號），讓服務確認訂閱；你簡報時，目前顯示的投影片、你在上面寫的筆跡，以及你發起的投票。服務只在你還有分享中的連結、發布中的頁面或「寄到 InkLayer」地址時（以及每次建立連結後的一天內）保留交易編號，用來限制每位訂閱者的連結數量；不會收到你的姓名、email 或付款資料。</li>
@@ -99,9 +105,10 @@ addEventListener('DOMContentLoaded', () => {
       <li><strong>共編中繼</strong>（InkLayer Plus）：兩台裝置無法直接連線時，即時共編會透過 Cloudflare 的中繼伺服器（TURN）傳送。連線全程端對端加密，中繼只看得到裝置的 IP 位址，看不到傳送的內容。</li>
     </ul>
 
-    <h2>Google 使用者資料</h2>
+    <h2 data-analytics-topic="privacy_google">Google 使用者資料</h2>
     <p>當你登入 Google 時，InkLayer 只要求一項權限：查看與管理 InkLayer 自己在你 Google 雲端硬碟中建立的檔案（<code>drive.file</code> 權限範圍）。它看不到、也無法更動你雲端硬碟裡的其他任何檔案。</p>
     <p>如果你和別人共享筆記庫，或打開別人和你共享的筆記庫，InkLayer 會再要求一次權限：存取你的 Google 雲端硬碟（<code>drive</code> 權限範圍），因為共享的筆記庫裡有其他人的 InkLayer 建立的檔案。即使如此，InkLayer 也只在 InkLayer 筆記庫資料夾裡讀寫（它為你的筆記庫建立的資料夾，以及別人和你共享的筆記庫資料夾），不會打開、列出或更動你的其他檔案。</p>
+    <p>共享筆記庫中的人同時打開同一份文件時，彼此的裝置會直接連線（即時協作），即時傳送正在寫的筆跡。連線的人可以看到彼此的 IP 位址；Google 的公用 STUN 伺服器會看到每台裝置的位址，以協助連線。過程中沒有 InkLayer 的伺服器。你可以在「設定 › 同步 › Google 雲端硬碟」關閉即時協作。</p>
     <ul>
       <li><strong>InkLayer 存取的資料：</strong>你選擇同步的筆記庫檔案（位於你 Google 雲端硬碟的 InkLayer 資料夾），以及你 Google 帳號的 email 地址。如果你共享筆記庫：別人和你共享的筆記庫資料夾，以及筆記庫共享對象的名字和 email 地址。</li>
       <li><strong>用途：</strong>只用來在你的裝置之間、以及和你共享的人之間同步這些筆記庫（建立、讀取、更新其檔案，或移到雲端硬碟的垃圾桶）、把筆記庫共享給你邀請的人並顯示共享對象、和瀏覽器裡的網頁版 InkLayer 同步你的筆記庫，以及顯示筆記庫和哪個 Google 帳號同步。</li>
@@ -110,17 +117,17 @@ addEventListener('DOMContentLoaded', () => {
     </ul>
     <p>InkLayer 對於從 Google API 取得之資訊的使用與轉移，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服務使用者資料政策</a>，包括「有限使用」規定。</p>
 
-    <h2>分享</h2>
+    <h2 data-analytics-topic="privacy_section_9">分享</h2>
     <p>InkLayer 不販售、不分享個人資料，也不會把你的資料用於廣告或追蹤。</p>
 
-    <h2>刪除資料</h2>
+    <h2 data-analytics-topic="privacy_section_10">刪除資料</h2>
     <p>你可以在 App 裡刪除筆記，或刪除筆記庫資料夾。刪除 InkLayer 會移除存在 App 內的資料；你選擇放在 App 以外的筆記庫資料夾（例如 iCloud 雲碟）會保留，直到你自己刪除。WebDAV 伺服器上的資料請在該伺服器刪除；用 Google 雲端硬碟同步的筆記庫請在你的 Google 雲端硬碟刪除。以連結分享的投影片會在你停止分享時刪除，最晚在最後一次分享或更新後 30 天刪除。</p>
 
-    <h2>政策變更</h2>
+    <h2 data-analytics-topic="privacy_section_11">政策變更</h2>
     <p>如果本政策有所變更，新版本會公布在這個頁面，並更新生效日期。</p>
 
-    <h2>聯絡我們</h2>
-    <p>隱私相關問題：<a href="mailto:support@eric-lam.com?subject=InkLayer%20%E9%9A%B1%E7%A7%81">support@eric-lam.com</a></p>
+    <h2 data-analytics-topic="privacy_section_12">聯絡我們</h2>
+    <p>隱私相關問題：<a href="mailto:support@eric-lam.com?subject=InkLayer%20%E9%9A%B1%E7%A7%81" data-analytics-click="support_email_click" data-analytics-topic="privacy">support@eric-lam.com</a></p>
 
     <p class="notice">InkLayer · voidful · <a href="/support.zh-TW.html">支援</a></p>
   </article>
@@ -130,7 +137,7 @@ addEventListener('DOMContentLoaded', () => {
   <div class="wrap">
     <a class="brand" href="/index.zh-TW.html"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer"><a href="/app/">網頁版</a><a href="/privacy.zh-TW.html">隱私權政策</a><a href="/support.zh-TW.html">支援</a><a href="mailto:support@eric-lam.com">聯絡我們</a><a href="/" hreflang="en" lang="en">English</a></nav>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">網頁版</a><a href="/privacy.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="privacy.zh-TW.html">隱私權政策</a><a href="/support.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">聯絡我們</a><a href="/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
   </div>
 </footer>
 </body>

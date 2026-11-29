@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-type="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded', () => {
@@ -41,19 +43,19 @@ addEventListener('DOMContentLoaded', () => {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
-    <nav class="nav" aria-label="InkLayer"><a href="#features">Features</a><a href="#yours">Your files</a><a href="#pricing">Pricing</a><a href="/support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
-    <a class="header-cta" href="https://apps.apple.com/app/id6824608659">Get InkLayer</a>
+    <a class="brand" href="/" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="#features" data-analytics-click="nav_click" data-analytics-topic="features">Features</a><a href="#yours" data-analytics-click="nav_click" data-analytics-topic="yours">Your files</a><a href="#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">Pricing</a><a href="/support/" data-analytics-click="nav_click" data-analytics-topic="support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">Get InkLayer</a>
   </div>
 </header>
 <main id="main">
-  <section class="hero">
+  <section class="hero" data-analytics-topic="hero" data-analytics-event="marketing_section_interest">
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">For iPhone, iPad and Mac</p>
         <h1>Handwriting, PDFs and notes, on <span class="inked">one canvas<svg class="circle" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink-stroke draw" style="--len:1100" stroke="var(--red-ink)" stroke-width="4" vector-effect="non-scaling-stroke" d="M30 22C120 4 300 2 372 22c34 10 30 40-6 54-70 26-250 26-320 8C2 72-6 44 34 26c40-16 110-20 170-18"/></svg></span>.</h1>
         <p class="lede">InkLayer keeps every layer separate and every file yours: write on PDFs without changing them, link Markdown notes, and lay it all out side by side.</p>
-        <div class="cta-row"><a class="store-badge" href="https://apps.apple.com/app/id6824608659"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a><span class="cta-note">Free to download · No account needed</span></div>
+        <div class="cta-row"><a class="store-badge" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="hero"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a><span class="cta-note">Free to download · No account needed</span></div>
       </div>
       <div class="stage">
         <svg class="arrow" viewBox="0 0 160 120" aria-hidden="true"><path class="ink-stroke draw" style="--len:320" stroke="var(--navy-ink)" stroke-width="4" d="M10 14c40-6 96 6 118 52 6 13 9 26 10 40"/><path class="ink-stroke draw" style="--len:80" stroke="var(--navy-ink)" stroke-width="4" d="M120 92l18 18 12-26"/></svg>
@@ -65,7 +67,7 @@ addEventListener('DOMContentLoaded', () => {
   <div class="wrap">
     <ul class="promises"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/><path d="M4 4l16 16"/></svg>No account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5a14 14 0 0 1 5-3"/><path d="M12 5.5a14 14 0 0 1 9.5 4"/><path d="M6 13a9 9 0 0 1 4-2"/><path d="M15.5 12a9 9 0 0 1 2.5 1"/><circle cx="12" cy="18" r="1.2"/><path d="M3 3l18 18"/></svg>Works offline</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.4-7 10-4.1-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>No ads, no tracking</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Files you own</li></ul>
     <div id="features">
-    <section class="feature reveal" id="pdf">
+    <section class="feature reveal" id="pdf" data-analytics-topic="feature_pdf" data-analytics-event="marketing_section_interest">
       <div class="feature-copy">
         <p class="kicker">PDF annotation</p>
         <h2>Write on any PDF. <span class="marker">The original stays untouched.</span></h2>
@@ -73,7 +75,7 @@ addEventListener('DOMContentLoaded', () => {
         <ul class="checks"><li>Pens, highlighters, shapes and a lasso</li><li>Select text to copy, translate or quote in a note</li><li>Handwriting you can search, recognised on the device</li></ul>
       </div>
       <div class="media"><div class="tablet"><img src="/assets/img/ipad-pdf-en.webp" alt="InkLayer on iPad: a PDF with handwriting, highlights and drawings" loading="lazy" decoding="async"></div></div>
-    </section><section class="feature reveal flip" id="layers">
+    </section><section class="feature reveal flip" id="layers" data-analytics-topic="feature_layers" data-analytics-event="marketing_section_interest">
       <div class="feature-copy">
         <p class="kicker">Layers</p>
         <h2>Everything is a layer.</h2>
@@ -81,7 +83,7 @@ addEventListener('DOMContentLoaded', () => {
         <ul class="checks"><li>Show, hide and lock each layer</li><li>Drag layers into the order you want</li><li>Export with or without your ink</li></ul>
       </div>
       <div class="media"><div class="layers-art" role="img" aria-label="Three layers: a PDF at the bottom, text and images above it, handwriting on top"><svg viewBox="0 0 460 300" aria-hidden="true"><path d="M70 190l170 0c14 0 22 4 30 12l58 52c6 6 2 10-6 10H150c-12 0-20-4-28-12l-58-52c-6-6-4-10 6-10z" fill="var(--paper)" fill-opacity="0.92" stroke="var(--navy-ink)" stroke-width="3.5" stroke-linejoin="round"/><text class="layer-label" x="352" y="234">PDF</text><path d="M70 120l170 0c14 0 22 4 30 12l58 52c6 6 2 10-6 10H150c-12 0-20-4-28-12l-58-52c-6-6-4-10 6-10z" fill="var(--paper)" fill-opacity="0.92" stroke="var(--green-ink)" stroke-width="3.5" stroke-linejoin="round"/><text class="layer-label" x="352" y="164">Text &amp; images</text><path d="M70 50l170 0c14 0 22 4 30 12l58 52c6 6 2 10-6 10H150c-12 0-20-4-28-12l-58-52c-6-6-4-10 6-10z" fill="var(--paper)" fill-opacity="0.92" stroke="var(--red-ink)" stroke-width="3.5" stroke-linejoin="round"/><text class="layer-label" x="352" y="94">Handwriting</text><path class="ink-stroke" stroke="var(--red-ink)" stroke-width="3" d="M140 70c12-10 22 8 32-2s22 8 34-2 20 6 30 0"/><path class="ink-stroke" stroke="var(--green-ink)" stroke-width="3" opacity="0.6" d="M150 142h90M162 154h60"/></svg></div></div>
-    </section><section class="feature reveal" id="notes">
+    </section><section class="feature reveal" id="notes" data-analytics-topic="feature_notes" data-analytics-event="marketing_section_interest">
       <div class="feature-copy">
         <p class="kicker">Markdown notes</p>
         <h2>Notes that link to each other.</h2>
@@ -89,7 +91,7 @@ addEventListener('DOMContentLoaded', () => {
         <ul class="checks"><li>[[Links]], backlinks and tags</li><li>Inline and display maths</li><li>Handwriting right on the note</li></ul>
       </div>
       <div class="media"><div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/mac-note-en.webp" alt="InkLayer on a Mac: a Markdown note with handwriting" loading="lazy" decoding="async"></div></div>
-    </section><section class="feature reveal flip" id="canvas">
+    </section><section class="feature reveal flip" id="canvas" data-analytics-topic="feature_canvas" data-analytics-event="marketing_section_interest">
       <div class="feature-copy">
         <p class="kicker">Infinite canvas</p>
         <h2>A desk for all your ideas.</h2>
@@ -99,31 +101,31 @@ addEventListener('DOMContentLoaded', () => {
       <div class="media"><div class="tablet"><img src="/assets/img/ipad-canvas-en.webp" alt="InkLayer on iPad: a canvas of cards, a PDF and a mind map in ink" loading="lazy" decoding="async"></div></div>
     </section>
     </div>
-    <section id="yours">
-      <div class="section-head reveal"><h2>Your notes. Your files.</h2><p>There&#x27;s no cloud account to sign up for. A library is a folder on your device, and it stays readable without InkLayer. <a href="/format/">How the files are stored</a></p></div>
+    <section id="yours" data-analytics-topic="yours" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal"><h2>Your notes. Your files.</h2><p>There&#x27;s no cloud account to sign up for. A library is a folder on your device, and it stays readable without InkLayer. <a href="/format/" data-analytics-click="format_spec_click" data-analytics-topic="yours_section">How the files are stored</a></p></div>
       <div class="cards"><article class="card reveal"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></div><h3>Yours to keep</h3><p>A library is a folder of Markdown, PDFs and small sidecar files. Open it with other apps; back it up anywhere.</p></article><article class="card reveal"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.4-7 10-4.1-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private by design</h3><p>No account, no ads, no analytics. Handwriting, speech and translation are handled on the device, and nothing you write is sent to us.</p></article><article class="card reveal"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 16"/><path d="M20 20v-4h-4"/></svg></div><h3>Sync your way</h3><p>Keep your library in iCloud Drive, or sync it through your own Google Drive or WebDAV server. When two edits clash, both are kept.</p><div class="sync-row"><span class="chip">iCloud Drive</span><span class="chip">Google Drive</span><span class="chip">WebDAV</span></div></article></div>
     </section>
-    <section>
+    <section data-analytics-topic="capabilities_grid" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>Made for the way you work.</h2></div>
       <div class="grid"><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>Apple Pencil</h3><p>Pick it up and write: pressure-sensitive ink, palm rejection, and shapes that straighten themselves.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2.6"/></svg>Notebooks and practice paper</h3><p>Ruled, grid and dotted pages, or 田字格, 米字格 and four-line paper, printed at their real size.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>Recordings</h3><p>Record while you write, even with the screen locked, and your notes replay with it, stroke by stroke. A transcript makes every word searchable.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Review</h3><p>Pages marked as mistakes come back after 1, 3, 7 and 14 days, and a word list keeps each word with the sentence it came from.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><rect x="8" y="10.5" width="3.2" height="3.2" rx="0.6"/><path d="M13.5 12h3"/><path d="M8 17h8.5"/></svg>PDF forms</h3><p>Fill in a form and save the filled copy; the original stays as it was.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8.5l4 1.8-4 1.7z"/></svg>Present</h3><p>Play PDFs and canvas pages as slides, with a laser pointer.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M8 7.5l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Export</h3><p>Export a PDF with your ink, or a canvas as a PDF, an image or a video.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7"/><path d="M8.5 11.5h7"/><path d="M8.5 15h4"/></svg>E-ink mode</h3><p>No animation and higher contrast, for e-paper tablets.</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Encrypted backups</h3><p>Export the whole library, optionally encrypted with a passphrase.</p></article></div>
     </section>
-    <section class="soon-panel reveal" id="next">
+    <section class="soon-panel reveal" id="next" data-analytics-topic="whats_new" data-analytics-event="marketing_section_interest">
       <span class="badge-11">New</span>
       <h2>InkLayer 1.5</h2>
       <ul class="soon-list"><li><strong>Paper your way</strong><span>Notes and boards on grid, ruled, dotted or engineering paper, in white, cream or black, where ink shows light.</span></li><li><strong>The whole screen to write on</strong><span>Full Screen Writing leaves one small bar; the tool options put themselves away.</span></li><li><strong>Folders you can find</strong><span>Make a folder right in All documents, give it a colour, and move several documents at once.</span></li><li><strong>Recordings &amp; Videos</strong><span>See which note uses each recording and how much room it takes; rename, share or clear what&#x27;s unused.</span></li><li><strong>Pages that glide</strong><span>Pages carry on after a swipe, and a pinch past the limits springs back.</span></li><li><strong>Back to your pen</strong><span>When you&#x27;re done erasing or with the lasso, it can go back to the tool you had.</span></li><li><strong>Tools you recognise</strong><span>The pen, highlighter, eraser and lasso are drawn as the tools themselves.</span></li><li><strong>Fixes</strong><span>No more stray mark beside the pen, and no more “Can&#x27;t open your library” after an update.</span></li></ul>
       <p class="soon-note">InkLayer 1.5 is out now on Mac; the iPhone and iPad version follows soon. Transcripts and live captions need iOS, iPadOS or macOS 26; translation needs iOS or iPadOS 18, or macOS 15.</p>
     </section>
-    <section id="pricing">
+    <section id="pricing" data-analytics-topic="pricing" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>Free to start. Yours for good.</h2><p>Every feature is in the free version. Lifetime removes one limit, once.</p></div>
       <div class="plans"><article class="plan reveal"><h3>Free</h3><p class="price">Free download</p><ul><li>Every feature</li><li>Handwriting in 3 documents</li><li>Typing, reading and exporting without limits</li></ul></article><article class="plan reveal featured"><h3>InkLayer Lifetime</h3><p class="price">One purchase, no subscription</p><ul><li>Handwriting in every document</li><li>Future on-device feature updates included</li><li>One purchase for iPhone, iPad and Mac</li></ul></article></div>
       <p class="plans-note">Nothing you write is ever locked, with or without Lifetime. The price is set by your App Store region.</p>
     </section>
-    <section class="closing reveal">
+    <section class="closing reveal" data-analytics-topic="closing_cta" data-analytics-event="marketing_section_interest">
       <svg class="scribble" style="left:-40px;top:20px" viewBox="0 0 260 120" aria-hidden="true"><path class="ink-stroke" stroke="currentColor" stroke-width="5" d="M8 80c30-60 60-60 70-10s40 40 60-10 50-50 70 0 30 30 44 10"/></svg>
       <svg class="scribble" style="right:-30px;bottom:10px;transform:scaleX(-1)" viewBox="0 0 260 120" aria-hidden="true"><path class="ink-stroke" stroke="currentColor" stroke-width="5" d="M8 80c30-60 60-60 70-10s40 40 60-10 50-50 70 0 30 30 44 10"/></svg>
       <h2>Start on one canvas.</h2>
       <p>Free to download. No account. Open it and write.</p>
-      <div class="cta-row"><a class="store-badge" href="https://apps.apple.com/app/id6824608659"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a></div>
+      <div class="cta-row"><a class="store-badge" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="closing"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a></div>
     </section>
   </div>
 </main>
@@ -131,7 +133,7 @@ addEventListener('DOMContentLoaded', () => {
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer"><a href="/app/">Web App</a><a href="/privacy/">Privacy Policy</a><a href="/support/">Support</a><a href="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
   </div>
 </footer>
 </body>
