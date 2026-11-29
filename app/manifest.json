@@ -1,5 +1,5 @@
 {
-  "name": "InkLayer Viewer",
+  "name": "InkLayer",
   "short_name": "InkLayer",
   "id": ".",
   "start_url": ".",
@@ -12,7 +12,7 @@
   ],
   "background_color": "#0B1115",
   "theme_color": "#243B35",
-  "description": "Read the InkLayer libraries you sync to Google Drive.",
+  "description": "Handwriting, PDFs and Markdown notes in your browser, synced with InkLayer on iPad, iPhone and Mac through Google Drive.",
   "orientation": "any",
   "lang": "en",
   "dir": "ltr",
