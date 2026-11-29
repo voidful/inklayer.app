@@ -21,12 +21,13 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="InkLayer is a local-first layered note-taking app for handwriting, PDF annotation, Markdown vaults, and research workflows.">
-  <meta name="theme-color" content="#243B35">
+  <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="InkLayer">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
@@ -35,13 +36,307 @@
 
   <title>InkLayer</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="flutter_bootstrap.js" as="script">
+  <link rel="preload" href="main.dart.js" as="script">
   <script src="ga-config.js"></script>
   <script src="analytics.js" defer></script>
+
+  <style>
+    :root {
+      --il-bg: #F5F6F3;
+      --il-grid: #D9DED5;
+      --il-card: #FFFFFF;
+      --il-edge: #E3E8E1;
+      --il-ink: #20251F;
+      --il-muted: #555B57;
+      --il-brand: #196B52;
+      --il-accent: #D64545;
+      --il-track: rgba(25, 107, 82, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --il-bg: #131715;
+        --il-grid: #232A26;
+        --il-card: #1E2220;
+        --il-edge: #2E3532;
+        --il-ink: #E2E6E0;
+        --il-muted: #A6AEA9;
+        --il-brand: #5FC39A;
+        --il-accent: #EF7A72;
+        --il-track: rgba(95, 195, 154, 0.18);
+      }
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+      background-color: var(--il-bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+        Roboto, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    #inklayer-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 16px) 24px env(safe-area-inset-bottom, 24px);
+      background-color: var(--il-bg);
+      background-image: radial-gradient(var(--il-grid) 1.2px, transparent 1.4px);
+      background-size: 24px 24px;
+      color: var(--il-ink);
+      transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    #inklayer-splash.is-leaving {
+      opacity: 0;
+      transform: scale(1.018);
+      pointer-events: none;
+    }
+
+    .il-emblem {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background: var(--il-card);
+      border: 1px solid var(--il-edge);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 16px 36px rgba(0, 0, 0, 0.08);
+      animation: il-float 2.4s ease-in-out infinite;
+    }
+
+    .il-emblem svg {
+      width: 50px;
+      height: 50px;
+      overflow: visible;
+    }
+
+    .il-stroke {
+      stroke-dasharray: 110;
+      stroke-dashoffset: 110;
+      animation: il-draw 1.6s cubic-bezier(0.5, 0, 0.2, 1) infinite alternate;
+    }
+
+    .il-title {
+      margin: 20px 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .il-status {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--il-muted);
+      min-height: 20px;
+      transition: opacity 0.18s ease;
+    }
+
+    .il-progress-track {
+      width: min(240px, 68vw);
+      height: 4px;
+      border-radius: 999px;
+      background: var(--il-track);
+      overflow: hidden;
+    }
+
+    .il-progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--il-brand);
+      transform-origin: left center;
+      transform: scaleX(0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .il-hint {
+      margin: 14px 0 0;
+      max-width: 280px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--il-muted);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .il-hint.is-visible {
+      opacity: 0.85;
+      transform: none;
+    }
+
+    @keyframes il-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes il-draw {
+      0% { stroke-dashoffset: 110; }
+      75%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .il-emblem { animation: none; }
+      .il-stroke { animation: none; stroke-dashoffset: 0; }
+      #inklayer-splash, .il-progress-fill, .il-hint { transition: none; }
+    }
+  </style>
 </head>
 <body>
   <noscript>
     <p>InkLayer requires JavaScript to open your local-first notebook workspace.</p>
   </noscript>
+
+  <div id="inklayer-splash" role="status" aria-live="polite">
+    <div class="il-emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="18" width="38" height="34" rx="7" fill="var(--il-card)" stroke="var(--il-muted)" stroke-opacity="0.35" stroke-width="2.5"/>
+        <rect x="16" y="12" width="38" height="34" rx="7" fill="var(--il-card)" stroke="var(--il-brand)" stroke-width="2.5"/>
+        <path class="il-stroke" d="M23 32c4.5-6 9.5 4 14-3s8 3 11-2" stroke="var(--il-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="il-title">InkLayer</p>
+    <p class="il-status" id="il-splash-status">Loading workspace…</p>
+    <div class="il-progress-track" aria-hidden="true">
+      <div class="il-progress-fill" id="il-splash-bar"></div>
+    </div>
+    <p class="il-hint" id="il-splash-hint"></p>
+  </div>
+
+  <script>
+    (function () {
+      var splash = document.getElementById('inklayer-splash');
+      var statusEl = document.getElementById('il-splash-status');
+      var barEl = document.getElementById('il-splash-bar');
+      var hintEl = document.getElementById('il-splash-hint');
+      if (!splash || !statusEl || !barEl) return;
+
+      var lang = (navigator.language || 'en').toLowerCase();
+      var copy = lang.indexOf('zh') === 0
+        ? (lang.indexOf('cn') !== -1 || lang.indexOf('hans') !== -1 || lang.indexOf('sg') !== -1
+          ? {
+              boot: '正在载入工作区…',
+              script: '正在启动画布引擎…',
+              engine: '正在准备笔记库…',
+              done: '即将完成…',
+              hint: '首次开启会缓存离线引擎，之后打开会快很多。',
+            }
+          : {
+              boot: '正在載入工作區…',
+              script: '正在啟動畫布引擎…',
+              engine: '正在準備筆記庫…',
+              done: '即將完成…',
+              hint: '首次開啟會快取離線引擎，之後打開會快很多。',
+            })
+        : {
+            boot: 'Loading workspace…',
+            script: 'Starting canvas engine…',
+            engine: 'Preparing your library…',
+            done: 'Almost ready…',
+            hint: 'First launch caches the offline engine so future opens start much faster.',
+          };
+
+      var progress = 0.14;
+      var done = false;
+      function setStage(pct, text) {
+        if (done || pct <= progress) return;
+        progress = pct;
+        barEl.style.transform = 'scaleX(' + pct + ')';
+        if (text) statusEl.textContent = text;
+      }
+
+      statusEl.textContent = copy.boot;
+      if (hintEl) hintEl.textContent = copy.hint;
+
+      // Gently advance progress while network transfers run so mobile users see motion.
+      var trickle = window.setInterval(function () {
+        if (done) {
+          window.clearInterval(trickle);
+          return;
+        }
+        if (progress < 0.56) {
+          setStage(Math.min(0.56, progress + 0.035));
+        } else if (progress < 0.88) {
+          setStage(Math.min(0.88, progress + 0.015));
+        }
+      }, 450);
+
+      var hintTimer = window.setTimeout(function () {
+        if (!done && hintEl) hintEl.classList.add('is-visible');
+      }, 4500);
+
+      // Watch for main.dart.js injection & load.
+      if (typeof MutationObserver === 'function') {
+        var observer = new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var nodes = mutations[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var node = nodes[j];
+              if (node && node.tagName === 'SCRIPT' && node.src && node.src.indexOf('main.dart') !== -1) {
+                node.addEventListener('load', function () {
+                  setStage(0.66, copy.script);
+                });
+                observer.disconnect();
+                return;
+              }
+            }
+          }
+        });
+        observer.observe(document.head, { childList: true });
+      }
+
+      // Watch for CanvasKit WASM download completion.
+      if (typeof PerformanceObserver === 'function') {
+        try {
+          var perfObs = new PerformanceObserver(function (list) {
+            var entries = list.getEntries();
+            for (var i = 0; i < entries.length; i++) {
+              var name = entries[i].name || '';
+              if (name.indexOf('canvaskit.wasm') !== -1 || name.indexOf('skwasm') !== -1) {
+                setStage(0.84, copy.engine);
+              }
+            }
+          });
+          perfObs.observe({ type: 'resource', buffered: true });
+        } catch (_) {}
+      }
+
+      function dismissSplash() {
+        if (done) return;
+        done = true;
+        window.clearInterval(trickle);
+        window.clearTimeout(hintTimer);
+        barEl.style.transform = 'scaleX(1)';
+        statusEl.textContent = copy.done;
+        window.requestAnimationFrame(function () {
+          splash.classList.add('is-leaving');
+          window.setTimeout(function () {
+            if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 380);
+        });
+      }
+
+      window.addEventListener('flutter-first-frame', dismissSplash, { once: true });
+      // Fallback safety timeout if an older browser misses the event.
+      window.setTimeout(dismissSplash, 45000);
+    })();
+  </script>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
