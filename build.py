@@ -50,6 +50,7 @@ ICONS = {
     "practice": icon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2.6"/>'),
     "review": icon('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'),
     "form": icon('<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><rect x="8" y="10.5" width="3.2" height="3.2" rx="0.6"/><path d="M13.5 12h3"/><path d="M8 17h8.5"/>'),
+    "web": icon('<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>'),
 }
 
 # --- Hand-drawn ink ------------------------------------------------------------
@@ -114,12 +115,13 @@ COPY = {
         "suffix": "en",
         "title": "InkLayer — Handwriting, PDFs and notes on one canvas",
         "description": "InkLayer puts handwriting, PDFs and Markdown notes on one canvas, in files you own. For iPhone, iPad and Mac. No account, no ads, no tracking.",
-        "nav": [("#features", "Features"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/support/", "Support")],
+        "nav": [("#features", "Features"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/app/", "Web App"), ("/support/", "Support")],
         "cta": "Get InkLayer",
-        "eyebrow": "For iPhone, iPad and Mac",
+        "web_cta": "Open Web App",
+        "eyebrow": "For iPhone, iPad, Mac and the Web",
         "h1": 'Handwriting, PDFs and notes, on <span class="inked">one canvas{circle}</span>.',
         "lede": "InkLayer keeps every layer separate and every file yours: write on PDFs without changing them, link Markdown notes, and lay it all out side by side.",
-        "cta_note": "Free to download · No account needed",
+        "cta_note": "Free to download, or open straight in your browser · No account needed",
         "badge_alt": "Download on the App Store",
         "hero_alt": "InkLayer on a Mac: a canvas with notes, a PDF page and handwriting",
         "phone_alt": "InkLayer on iPhone: handwriting on a PDF",
@@ -209,12 +211,13 @@ COPY = {
         "suffix": "zh",
         "title": "InkLayer — 手寫、PDF 與筆記，都在同一張畫布上",
         "description": "InkLayer 把手寫、PDF 與 Markdown 筆記放在同一張畫布上，存成屬於你的檔案。支援 iPhone、iPad 與 Mac。不需要帳號，沒有廣告與追蹤。",
-        "nav": [("#features", "功能"), ("#yours", "你的檔案"), ("#pricing", "價格"), ("/support.zh-TW.html", "支援")],
+        "nav": [("#features", "功能"), ("#yours", "你的檔案"), ("#pricing", "價格"), ("/app/", "網頁版"), ("/support.zh-TW.html", "支援")],
         "cta": "免費下載",
-        "eyebrow": "iPhone、iPad、Mac 都能用",
+        "web_cta": "開啟網頁版",
+        "eyebrow": "支援 iPhone、iPad、Mac 與網頁版",
         "h1": '手寫、PDF 與筆記，<br>都在<span class="inked">同一張畫布{circle}</span>上。',
         "lede": "InkLayer 讓每一層各自分開，每個檔案都屬於你：在 PDF 上書寫而不改動原檔、用連結串起 Markdown 筆記，再把一切並排在畫布上。",
-        "cta_note": "免費下載 · 不需要帳號",
+        "cta_note": "免費下載，或直接在瀏覽器開啟 · 不需要帳號",
         "badge_alt": "在 App Store 下載",
         "hero_alt": "Mac 上的 InkLayer：放著筆記、PDF 頁面與手寫的畫布",
         "phone_alt": "iPhone 上的 InkLayer：在 PDF 上手寫",
@@ -355,10 +358,15 @@ def head(
 
 
 def header(c: dict, home: bool) -> str:
-    links = "".join(
-        f'<a href="{href if home or not href.startswith("#") else ("/" if c["suffix"] == "en" else "/index.zh-TW.html") + href}" data-analytics-click="nav_click" data-analytics-topic="{html.escape(href.lstrip("#/") or "home")}">{html.escape(label)}</a>'
-        for href, label in c["nav"]
-    )
+    nav_links = []
+    for href, label in c["nav"]:
+        target = href if home or not href.startswith("#") else ("/" if c["suffix"] == "en" else "/index.zh-TW.html") + href
+        if href == "/app/":
+            click_attr = ' data-analytics-click="cta_web_app_click" data-analytics-topic="header"'
+        else:
+            click_attr = f' data-analytics-click="nav_click" data-analytics-topic="{html.escape(href.lstrip("#/") or "home")}"'
+        nav_links.append(f'<a href="{target}"{click_attr}>{html.escape(label)}</a>')
+    links = "".join(nav_links)
     home_href = "/" if c["suffix"] == "en" else "/index.zh-TW.html"
     return f"""<a class="skip" href="#main">{c['skip']}</a>
 <header class="site-header">
@@ -392,6 +400,13 @@ def badge(c: dict, placement: str = "hero") -> str:
     return (
         f'<a class="store-badge" href="{APP_STORE}" data-analytics-click="cta_app_store_click" data-analytics-topic="{html.escape(placement)}">'
         f'<img src="/assets/img/app-store-badge.svg" alt="{html.escape(c["badge_alt"])}" width="162" height="54"></a>'
+    )
+
+
+def web_cta(c: dict, placement: str = "hero") -> str:
+    return (
+        f'<a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="{html.escape(placement)}">'
+        f'{ICONS["web"]}<span>{html.escape(c["web_cta"])}</span></a>'
     )
 
 
@@ -444,7 +459,7 @@ def home(c: dict) -> str:
         <p class="eyebrow">{html.escape(c['eyebrow'])}</p>
         <h1>{h1}</h1>
         <p class="lede">{html.escape(c['lede'])}</p>
-        <div class="cta-row">{badge(c, 'hero')}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
+        <div class="cta-row">{badge(c, 'hero')}{web_cta(c, 'hero')}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
       </div>
       <div class="stage">
         {ARROW}
@@ -482,7 +497,7 @@ def home(c: dict) -> str:
       {SCRIBBLE.replace('class="scribble"', 'class="scribble" style="right:-30px;bottom:10px;transform:scaleX(-1)"')}
       <h2>{html.escape(c['closing_h2'])}</h2>
       <p>{html.escape(c['closing_p'])}</p>
-      <div class="cta-row">{badge(c, 'closing')}</div>
+      <div class="cta-row">{badge(c, 'closing')}{web_cta(c, 'closing')}</div>
     </section>
   </div>
 </main>
