@@ -415,6 +415,9 @@
     var ttfbMs = 0;
     var jankPainEmitted = false;
     var sentScrollMilestones = {};
+    var pricingVisibleSince = 0;
+    var pricingDwellMs = 0;
+    var pricingViewed = false;
 
     try {
       var navEntries =
@@ -465,6 +468,27 @@
     }
 
     if (pageType !== 'app') {
+      var pricingSection = document.getElementById('pricing');
+      if (pricingSection && typeof window.IntersectionObserver === 'function') {
+        var pricingObserver = new window.IntersectionObserver(
+          function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                pricingViewed = true;
+                if (pricingVisibleSince === 0) {
+                  pricingVisibleSince = Date.now();
+                }
+              } else if (pricingVisibleSince > 0) {
+                pricingDwellMs += Date.now() - pricingVisibleSince;
+                pricingVisibleSince = 0;
+              }
+            }
+          },
+          { threshold: 0.25 },
+        );
+        pricingObserver.observe(pricingSection);
+      }
+
       window.addEventListener(
         'scroll',
         function () {
@@ -522,23 +546,29 @@
         activeMs += Date.now() - visibleSince;
         visibleSince = 0;
       }
+      if (pricingVisibleSince > 0) {
+        pricingDwellMs += Date.now() - pricingVisibleSince;
+        pricingVisibleSince = 0;
+      }
       var activeSeconds = Math.round(activeMs / 1000);
       if (activeSeconds <= 0 && longTaskCount === 0) return;
-      track(
-        'session_engagement_summary',
-        {
-          page_type: pageType,
-          page_lang: detectPageLang(),
-          active_seconds: activeSeconds,
-          max_scroll_pct: maxScrollPct,
-          long_task_count: longTaskCount,
-          fcp_ms: fcpMs,
-          ttfb_ms: ttfbMs,
-          device_form: detectDeviceForm(),
-        },
-        { beacon: true },
-      );
+      var summaryParams = {
+        page_type: pageType,
+        page_lang: detectPageLang(),
+        active_seconds: activeSeconds,
+        max_scroll_pct: maxScrollPct,
+        long_task_count: longTaskCount,
+        fcp_ms: fcpMs,
+        ttfb_ms: ttfbMs,
+        device_form: detectDeviceForm(),
+      };
+      if (pageType !== 'app') {
+        summaryParams.pricing_viewed = pricingViewed;
+        summaryParams.pricing_dwell_sec = Math.round(pricingDwellMs / 1000);
+      }
+      track('session_engagement_summary', summaryParams, { beacon: true });
       activeMs = 0;
+      pricingDwellMs = 0;
     }
 
     document.addEventListener('visibilitychange', function () {
@@ -674,18 +704,47 @@
   }
 
   function setupDomTracking() {
+    var engagedPlans = {};
+
     document.addEventListener('click', function (event) {
       var target = event.target;
       if (!target || typeof target.closest !== 'function') return;
+
+      var planCard = target.closest('[data-analytics-plan-card]');
+      if (planCard) {
+        var engagedPlanId = planCard.getAttribute('data-analytics-plan') || '';
+        if (engagedPlanId && !engagedPlans[engagedPlanId]) {
+          engagedPlans[engagedPlanId] = true;
+          track('pricing_plan_engage', {
+            plan_id: engagedPlanId,
+            interaction: target.closest('[data-analytics-click]')
+              ? 'cta'
+              : 'card',
+            page_type: detectPageType(),
+            page_lang: detectPageLang(),
+          });
+        }
+      }
+
       var el = target.closest('[data-analytics-click]');
       if (!el) return;
       var action = el.getAttribute('data-analytics-click');
       var topic = el.getAttribute('data-analytics-topic') || '';
-      track(action, {
+      var clickParams = {
         topic: topic,
         page_type: detectPageType(),
         page_lang: detectPageLang(),
-      });
+      };
+      var planId =
+        el.getAttribute('data-analytics-plan') ||
+        (planCard && planCard.getAttribute('data-analytics-plan')) ||
+        '';
+      var placement = el.getAttribute('data-analytics-placement') || '';
+      var ctaType = el.getAttribute('data-analytics-cta-type') || '';
+      if (planId) clickParams.plan_id = planId;
+      if (placement) clickParams.placement = placement;
+      if (ctaType) clickParams.cta_type = ctaType;
+      track(action, clickParams);
     });
 
     if (typeof window.IntersectionObserver !== 'function') {
@@ -706,11 +765,16 @@
           var impressionEvent =
             entry.target.getAttribute('data-analytics-event') ||
             'support_topic_interest';
-          track(impressionEvent, {
+          var impressionParams = {
             topic: topic,
             page_type: detectPageType(),
             page_lang: detectPageLang(),
-          });
+          };
+          var planId = entry.target.getAttribute('data-analytics-plan') || '';
+          if (planId) {
+            impressionParams.plan_id = planId;
+          }
+          track(impressionEvent, impressionParams);
           observer.unobserve(entry.target);
         }
       },

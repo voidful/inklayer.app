@@ -195,14 +195,69 @@ COPY = {
             ("Canvas resources & AI mind maps", "See a canvas's PDFs, books, recordings and videos at a glance; on Mac, let Claude or ChatGPT map ideas back to sources."),
         ],
         "soon_note": "InkLayer 1.6 is out now on iPhone, iPad and Web; the Mac update is in review. Transcripts and live captions need iOS, iPadOS or macOS 26; translation needs iOS or iPadOS 18, or macOS 15.",
-        "pricing_h2": "Free to start. Yours for good.",
-        "pricing_p": "Every core feature is in the free version. Lifetime unlocks unlimited handwriting once; InkLayer Plus adds live talks, web publishing and Mac AI apps.",
+        "pricing_h2": "Free to start. Upgrade only for what you need.",
+        "pricing_p": "Every reading, note-taking and sync feature works free forever. Pick Lifetime to remove the 3-document handwriting cap once, or add InkLayer Plus for live talks and Mac AI.",
         "plans": [
-            ("Free", "Free download", ["Every core feature", "Handwriting in 3 documents", "Typing, reading, WebDAV sync and exporting without limits"], False),
-            ("InkLayer Lifetime", "One purchase, no subscription", ["Handwriting in every document", "Future on-device feature updates included", "One purchase for iPhone, iPad and Mac"], True),
-            ("InkLayer Plus", "First week free, then monthly", ["Live slide links, audience polls, Q&A and leaderboards", "Publish notes and talks as web pages", "Let Claude and ChatGPT on your Mac use your library"], False),
+            {
+                "id": "free",
+                "badge": "Start here",
+                "name": "Free",
+                "price": "$0",
+                "subprice": "Free download · Web App included",
+                "fit": "Explore every core tool and keep editing in 3 handwritten documents forever.",
+                "items": [
+                    "All core tools: PDFs, EPUBs, Markdown, canvases, slides & Web App",
+                    "Handwrite in up to 3 documents (edit those 3 anytime)",
+                    "Unlimited typing, reading, iCloud / Google Drive / WebDAV sync & exports",
+                ],
+                "cta": ("/app/", "Open Web App", "web_app", "pricing_plan_cta_click", True),
+                "secondary": (APP_STORE, "Download for iPhone, iPad & Mac", "app_store", "pricing_plan_cta_click"),
+            },
+            {
+                "id": "lifetime",
+                "badge": "Most popular · Pay once",
+                "name": "InkLayer Lifetime",
+                "price": "NT$590 once",
+                "subprice": "No subscription · Regional App Store pricing",
+                "fit": "For students, researchers & daily note-takers who want unlimited handwriting forever.",
+                "items": [
+                    "Unlock unlimited handwriting across all PDFs, notebooks, canvases & EPUBs",
+                    "Includes all future on-device feature updates forever",
+                    "One purchase for iPhone, iPad & Mac, with Family Sharing",
+                ],
+                "featured": True,
+                "cta": (APP_STORE, "Unlock Lifetime in App Store", "app_store", "pricing_plan_cta_click", True),
+            },
+            {
+                "id": "plus",
+                "badge": "7-day free trial · Cloud & AI",
+                "name": "InkLayer Plus",
+                "price": "NT$90 / mo",
+                "subprice": "First week free · Cancel anytime",
+                "fit": "For teachers, presenters & Mac workflows needing live talks, web publishing & AI.",
+                "items": [
+                    "Share live slides as a phone link with polls, word clouds, Q&A & leaderboards",
+                    "Publish notes and presentations as web pages (update or unpublish anytime)",
+                    "Let Claude & ChatGPT on Mac (MCP) map recordings & canvases into linked notes",
+                ],
+                "plus": True,
+                "cta": (APP_STORE, "Start 7-day free trial in App", "app_store", "pricing_plan_cta_click", True),
+                "secondary": ("/mcp/", "How Claude & ChatGPT setup works →", "mcp_guide", "pricing_mcp_guide_click"),
+            },
         ],
-        "plans_note": "Nothing you write is ever locked, with or without Lifetime or InkLayer Plus. Prices are set by your App Store region.",
+        "compare_h3": "How the tiers differ",
+        "compare_p": "Lifetime removes the local handwriting limit forever; InkLayer Plus is an independent add-on for hosted audience tools and Mac AI workflows.",
+        "compare_cols": ["Free", "Lifetime", "InkLayer Plus"],
+        "compare_rows": [
+            ("Markdown notes, EPUB reading & vertical Chinese", "✓ Included", "✓ Included", "✓ Included"),
+            ("Web App (inklayer.app/app) & iCloud / Google Drive / WebDAV sync", "✓ Unlimited", "✓ Unlimited", "✓ Unlimited"),
+            ("Handwriting in PDFs, canvases & EPUB books", "Up to 3 docs", "✓ Unlimited forever", "Uses Lifetime or 3-doc cap"),
+            ("Future on-device feature updates & Family Sharing (iPhone/iPad/Mac)", "Core updates", "✓ Included forever", "While subscribed"),
+            ("Live audience slide links (polls, word cloud, Q&A, leaderboard)", "—", "—", "✓ Included"),
+            ("Publish notes & talks as hosted web pages", "—", "—", "✓ Included"),
+            ("Connect Claude & ChatGPT on Mac via MCP", "—", "—", "✓ Included"),
+        ],
+        "plans_note": "Nothing you write is ever locked—with Free, Lifetime, or InkLayer Plus. NT$590 / NT$90 are Taiwan App Store prices; other regions match your local App Store tier.",
         "closing_h2": "Start on one canvas.",
         "closing_p": "Free to download, or open in your browser. No account needed.",
         "footer": [("/app/", "Web App"), ("/mcp/", "Claude & ChatGPT"), ("/privacy/", "Privacy Policy"), ("/support/", "Support"), (f"mailto:{SUPPORT_EMAIL}", "Contact")],
@@ -293,14 +348,69 @@ COPY = {
             ("畫布資源庫與心智圖", "畫布上的 PDF、書、錄音、影片一覽；在 Mac 上讓 Claude、ChatGPT 把畫布整理成連回出處的心智圖。"),
         ],
         "soon_note": "InkLayer 1.6 現已在 iPhone、iPad 與網頁版上線，Mac 版正在審核中。逐字稿與即時字幕需要 iOS、iPadOS 或 macOS 26；翻譯需要 iOS／iPadOS 18 或 macOS 15。",
-        "pricing_h2": "先免費用，喜歡再買斷。",
-        "pricing_p": "免費版就有所有核心功能。終身版一次買斷無限手寫；InkLayer Plus 提供現場簡報互動、網頁發布與 Mac AI 串接。",
+        "pricing_h2": "先免費開始，依你的使用情境選擇升級。",
+        "pricing_p": "核心筆記與同步功能永久免費。需要無限文件手寫可一次買斷終身版；需要現場簡報互動、網頁發布與 Mac AI 串接可選 InkLayer Plus。",
         "plans": [
-            ("免費版", "免費下載", ["所有核心功能", "在 3 份文件中手寫", "打字、閱讀、WebDAV 同步與匯出不受限制"], False),
-            ("InkLayer 終身版", "一次購買，沒有訂閱", ["每一份文件都能手寫", "之後裝置上的功能更新都包含在內", "iPhone、iPad、Mac 共用一次購買"], True),
-            ("InkLayer Plus", "第一週免費，之後按月訂閱", ["現場簡報分享連結、觀眾投票、問答與排行榜", "將筆記與簡報發布成網頁", "讓 Mac 上的 Claude 與 ChatGPT 使用你的筆記庫"], False),
+            {
+                "id": "free",
+                "badge": "免費開始",
+                "name": "免費版",
+                "price": "NT$0",
+                "subprice": "免費下載 · 網頁版免登入直接用",
+                "fit": "體驗所有核心筆記工具，並可在最多 3 份文件內永久手寫。",
+                "items": [
+                    "完整核心功能：PDF、EPUB、Markdown、畫布、簡報與網頁版",
+                    "最多 3 份文件可手寫（已寫的 3 份可永久續寫與修改）",
+                    "打字、閱讀、iCloud／Google 雲端硬碟／WebDAV 同步與匯出全無限制",
+                ],
+                "cta": ("/app/", "立即開啟網頁版", "web_app", "pricing_plan_cta_click", True),
+                "secondary": (APP_STORE, "下載 App Store 版（iPhone / iPad / Mac）", "app_store", "pricing_plan_cta_click"),
+            },
+            {
+                "id": "lifetime",
+                "badge": "最多人選 · 一次買斷",
+                "name": "InkLayer 終身版",
+                "price": "NT$590 一次買斷",
+                "subprice": "無須訂閱 · 買過就永遠屬於你",
+                "fit": "最適合學生、研究與長期使用者，徹底解除手寫文件數量限制。",
+                "items": [
+                    "解除 3 份文件限制：所有 PDF、筆記本、畫布與 EPUB 無限手寫",
+                    "包含未來所有裝置端功能更新，無後續年費",
+                    "一次購買通用於 iPhone、iPad 與 Mac，支援家庭共享",
+                ],
+                "featured": True,
+                "cta": (APP_STORE, "前往 App Store 解鎖終身版", "app_store", "pricing_plan_cta_click", True),
+            },
+            {
+                "id": "plus",
+                "badge": "首週免費試用 · 互動與 AI",
+                "name": "InkLayer Plus",
+                "price": "NT$90 / 月",
+                "subprice": "首 7 天免費 · 可隨時在 App Store 取消",
+                "fit": "最適合老師、簡報者與高效工作者，解鎖線上互動與 Mac AI 串接。",
+                "items": [
+                    "現場簡報分享連結：觀眾手機掃碼參與四選一投票、文字雲、提問與排行榜",
+                    "將筆記與簡報發布成公開網頁，隨時編輯更新或下線",
+                    "在 Mac 串接 Claude 與 ChatGPT（MCP），把錄音與畫布整理成連回出處的筆記",
+                ],
+                "plus": True,
+                "cta": (APP_STORE, "前往 App 開始 7 天免費試用", "app_store", "pricing_plan_cta_click", True),
+                "secondary": ("/mcp.zh-TW.html", "查看 Claude／ChatGPT 設定指南 →", "mcp_guide", "pricing_mcp_guide_click"),
+            },
         ],
-        "plans_note": "不論有沒有購買終身版或 InkLayer Plus，你寫下的內容都不會被鎖住。價格依你所在地區的 App Store 而定。",
+        "compare_h3": "方案差異一目了然",
+        "compare_p": "終身版解除本機手寫份數限制；InkLayer Plus 則負責雲端現場簡報互動、網頁發布與 Mac AI 串接，兩者互不衝突，可各自獨立選購。",
+        "compare_cols": ["免費版", "終身版", "InkLayer Plus"],
+        "compare_rows": [
+            ("Markdown 筆記、EPUB 電子書閱讀與中文直排", "✓ 完整包含", "✓ 完整包含", "✓ 完整包含"),
+            ("網頁版（inklayer.app/app）與三平台雲端同步", "✓ 無限制", "✓ 無限制", "✓ 無限制"),
+            ("在 PDF、畫布與 EPUB 電子書上手寫", "最多 3 份文件", "✓ 所有文件無限手寫", "依免費版 3 份或終身版無限"),
+            ("未來裝置端功能更新與家庭共享（iOS / iPadOS / Mac）", "核心更新", "✓ 終身包含", "訂閱期間適用"),
+            ("現場簡報觀眾互動連結（投票、文字雲、提問、排行榜）", "—", "—", "✓ 完整包含"),
+            ("將筆記與簡報發布成公開網頁", "—", "—", "✓ 完整包含"),
+            ("Mac 串接 Claude 與 ChatGPT（MCP 筆記庫授權）", "—", "—", "✓ 完整包含"),
+        ],
+        "plans_note": "不論使用免費版、終身版或 InkLayer Plus，你寫下的內容都不會被鎖住；顯示金額為台灣 App Store 定價，其他地區依當地商店匯率為準。",
         "closing_h2": "從一張畫布開始。",
         "closing_p": "免費下載或直接開啟網頁版，不需要帳號，打開就能寫。",
         "footer": [("/app/", "網頁版"), ("/mcp.zh-TW.html", "AI 串接"), ("/privacy.zh-TW.html", "隱私權政策"), ("/support.zh-TW.html", "支援"), (f"mailto:{SUPPORT_EMAIL}", "聯絡我們")],
@@ -406,14 +516,14 @@ def footer(c: dict) -> str:
 
 def badge(c: dict, placement: str = "hero") -> str:
     return (
-        f'<a class="store-badge" href="{APP_STORE}" data-analytics-click="cta_app_store_click" data-analytics-topic="{html.escape(placement)}">'
+        f'<a class="store-badge" href="{APP_STORE}" data-analytics-click="cta_app_store_click" data-analytics-topic="{html.escape(placement)}" data-analytics-placement="{html.escape(placement)}" data-analytics-cta-type="app_store">'
         f'<img src="/assets/img/app-store-badge.svg" alt="{html.escape(c["badge_alt"])}" width="162" height="54"></a>'
     )
 
 
 def web_cta(c: dict, placement: str = "hero") -> str:
     return (
-        f'<a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="{html.escape(placement)}">'
+        f'<a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="{html.escape(placement)}" data-analytics-placement="{html.escape(placement)}" data-analytics-cta-type="web_app">'
         f'{ICONS["web"]}<span>{html.escape(c["web_cta"])}</span></a>'
     )
 
@@ -455,14 +565,55 @@ def home(c: dict) -> str:
         link_html = ""
         if len(entry) == 4:
             href, label = entry[3]
-            link_html = f' <a class="tile-link" href="{html.escape(href)}">{html.escape(label)}</a>'
+            link_html = (
+                f' <a class="tile-link" href="{html.escape(href)}" '
+                f'data-analytics-click="pricing_mcp_guide_click" data-analytics-topic="capabilities_mcp" '
+                f'data-analytics-plan="plus" data-analytics-placement="capabilities_grid" data-analytics-cta-type="mcp_guide">'
+                f'{html.escape(label)}</a>'
+            )
         tile_items.append(f'<article class="tile reveal"><h3>{ICONS[i]}{html.escape(h)}</h3><p>{html.escape(p)}{link_html}</p></article>')
     tiles = "".join(tile_items)
     soon = "".join(f"<li><strong>{html.escape(h)}</strong><span>{html.escape(p)}</span></li>" for h, p in c["soon"])
     plans = []
-    for name, price, items, featured in c["plans"]:
-        lis = "".join(f"<li>{html.escape(x)}</li>" for x in items)
-        plans.append(f'<article class="plan reveal{" featured" if featured else ""}"><h3>{html.escape(name)}</h3><p class="price">{html.escape(price)}</p><ul>{lis}</ul></article>')
+    for plan in c["plans"]:
+        pid = plan["id"]
+        cls = "plan reveal" + (" featured" if plan.get("featured") else "") + (" plus" if plan.get("plus") else "")
+        lis = "".join(f"<li>{html.escape(x)}</li>" for x in plan["items"])
+        cta_href, cta_label, cta_type, cta_event, cta_primary = plan["cta"]
+        btn_cls = "plan-btn primary" if cta_primary else "plan-btn"
+        actions = [
+            f'<a class="{btn_cls}" href="{html.escape(cta_href)}" data-analytics-click="{cta_event}" data-analytics-topic="plan_{pid}" data-analytics-plan="{pid}" data-analytics-placement="pricing_card" data-analytics-cta-type="{cta_type}">{html.escape(cta_label)}</a>'
+        ]
+        if plan.get("secondary"):
+            s_href, s_label, s_type, s_event = plan["secondary"]
+            actions.append(
+                f'<a class="plan-link" href="{html.escape(s_href)}" data-analytics-click="{s_event}" data-analytics-topic="plan_{pid}" data-analytics-plan="{pid}" data-analytics-placement="pricing_card" data-analytics-cta-type="{s_type}">{html.escape(s_label)}</a>'
+            )
+        plans.append(
+            f'<article class="{cls}" data-analytics-plan-card="1" data-analytics-plan="{pid}" data-analytics-topic="plan_{pid}" data-analytics-event="pricing_plan_view">'
+            f'<span class="plan-badge">{html.escape(plan["badge"])}</span>'
+            f'<h3>{html.escape(plan["name"])}</h3>'
+            f'<p class="price">{html.escape(plan["price"])}</p>'
+            f'<p class="subprice">{html.escape(plan["subprice"])}</p>'
+            f'<p class="plan-fit">{html.escape(plan["fit"])}</p>'
+            f'<ul>{lis}</ul>'
+            f'<div class="plan-actions">{"".join(actions)}</div>'
+            f'</article>'
+        )
+    compare_headers = "".join(f"<th scope=\"col\">{html.escape(col)}</th>" for col in c["compare_cols"])
+    compare_rows = []
+    for feat, v_free, v_life, v_plus in c["compare_rows"]:
+        cells = []
+        for val in (v_free, v_life, v_plus):
+            cell_cls = ' class="yes"' if val.startswith("✓") else ""
+            cells.append(f"<td{cell_cls}>{html.escape(val)}</td>")
+        compare_rows.append(f"<tr><th scope=\"row\">{html.escape(feat)}</th>{''.join(cells)}</tr>")
+    compare_html = (
+        f'<div class="compare-wrap reveal" data-analytics-topic="pricing_comparison" data-analytics-event="marketing_section_interest">'
+        f'<div class="compare-head"><h3>{html.escape(c["compare_h3"])}</h3><p>{html.escape(c["compare_p"])}</p></div>'
+        f'<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"></th>{compare_headers}</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div>'
+        f'</div>'
+    )
     return f"""{head(c, c['title'], c['description'], '/' if s == 'en' else '/index.zh-TW.html', c['other_file'], page_type='home')}
 <body>
 {header(c, True)}
@@ -504,6 +655,7 @@ def home(c: dict) -> str:
     <section id="pricing" data-analytics-topic="pricing" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['pricing_h2'])}</h2><p>{html.escape(c['pricing_p'])}</p></div>
       <div class="plans">{''.join(plans)}</div>
+      {compare_html}
       <p class="plans-note">{html.escape(c['plans_note'])}</p>
     </section>
     <section class="closing reveal" data-analytics-topic="closing_cta" data-analytics-event="marketing_section_interest">
