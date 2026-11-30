@@ -718,15 +718,22 @@ def legal(source: str, c: dict, path: str, alternate: str, page_type: str) -> st
     left = re.findall(r'(?:href|src)="inklayer[^"]*"', body)
     assert not left, (source, left)
     body = _annotate_legal_body(body, page_type)
+    store_help = page_type in {"privacy", "support"}
+    page_header = (
+        f'<a class="skip" href="#main">{c["skip"]}</a>'
+        '<header class="site-header"><div class="wrap"><span class="brand">'
+        '<img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer'
+        '</span></div></header>' if store_help else header(c, False)
+    )
     return f"""{head(c, title, html.unescape(description.group(1)) if description else title, path, alternate, page_type=page_type)}
 <body>
-{header(c, False)}
+{page_header}
 <main id="main">
   <div class="wrap">
     <article class="doc">{body}</article>
   </div>
 </main>
-{footer(c)}
+{"" if store_help else footer(c)}
 </body>
 </html>
 """
