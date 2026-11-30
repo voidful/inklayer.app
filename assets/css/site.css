@@ -778,6 +778,15 @@ section {
   font-size: 15.5px;
 }
 
+.tile-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--green-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
