@@ -122,7 +122,7 @@ COPY = {
         "nav": [("#features", "Features"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/app/", "Web App"), ("/support/", "Support")],
         "cta": "Get InkLayer",
         "web_cta": "Open Web App",
-        "eyebrow": "InkLayer 1.6 · For iPhone, iPad, Mac and the Web",
+        "eyebrow": "For iPhone, iPad, Mac and the Web",
         "h1": 'Handwriting, PDFs and notes, on <span class="inked">one canvas{circle}</span>.',
         "lede": "InkLayer keeps every layer separate and every file yours: write on PDFs and EPUB books without altering them, set Chinese down the page, link Markdown notes, and present straight from the canvas.",
         "cta_note": "Free to download, or open straight in your browser · No account needed",
@@ -184,17 +184,13 @@ COPY = {
             ("export", "PDF forms & export", "Fill PDF forms while keeping the original clean, and export searchable PDFs, PowerPoint decks (.pptx), images or video."),
             ("eink", "E-ink tablet mode", "Grayscale palette, high contrast and animations turned off so writing stays crisp on Android e-paper tablets."),
         ],
-        "soon_badge": "New",
-        "soon_h2": "InkLayer 1.6",
+        "soon_badge": "Web update",
+        "soon_h2": "InkLayer 1.6.1",
         "soon": [
-            ("Slides & PowerPoint", "Make a deck by typing or by hand on iPad or phone, present with transitions and a laser pointer, and export or import .pptx."),
-            ("Live audiences (InkLayer Plus)", "Share a talk as a link for phones with polls, word clouds, questions and a leaderboard, or publish notes as web pages."),
-            ("InkLayer on the web", "Open inklayer.app/app in any browser and write without signing in; sync via Google Drive with iPhone, iPad and Mac."),
-            ("EPUB books", "Read EPUBs down the page or across in Song or Kai typefaces, with handwriting and highlights that follow reflowed text."),
-            ("Chinese down the page & Simplified/Traditional", "Set notes, canvas cards and PDF text boxes down the page with handwriting turning cleanly; convert books and notes to Traditional."),
-            ("Canvas resources & AI mind maps", "See a canvas's PDFs, books, recordings and videos at a glance; on Mac, let Claude or ChatGPT map ideas back to sources."),
+            ("PDF margin notes", "Add a note beside a passage and link it to another annotation, even on a different page."),
+            ("Reading scrapbook", "Collect your annotations and export them as a PDF, an interactive HTML file or an editable Markdown note."),
+            ("Writing on small screens", "The Add menu groups insertion tools together. Toolbar controls are easier to see in Dark Mode."),
         ],
-        "soon_note": "InkLayer 1.6 is out now on iPhone, iPad and Web; the Mac update is in review. Transcripts and live captions need iOS, iPadOS or macOS 26; translation needs iOS or iPadOS 18, or macOS 15.",
         "pricing_h2": "Free to start. Upgrade only for what you need.",
         "pricing_p": "Every reading, note-taking and sync feature works free forever. Pick Lifetime to remove the 3-document handwriting cap once, or add InkLayer Plus for live talks and Mac AI.",
         "plans": [
@@ -275,7 +271,7 @@ COPY = {
         "nav": [("#features", "功能"), ("#yours", "你的檔案"), ("#pricing", "價格"), ("/app/", "網頁版"), ("/support.zh-TW.html", "支援")],
         "cta": "免費下載",
         "web_cta": "開啟網頁版",
-        "eyebrow": "InkLayer 1.6 · 支援 iPhone、iPad、Mac 與網頁版",
+        "eyebrow": "支援 iPhone、iPad、Mac 與網頁版",
         "h1": '手寫、PDF 與筆記，<br>都在<span class="inked">同一張畫布{circle}</span>上。',
         "lede": "InkLayer 讓每一層各自分開，每個檔案都屬於你：在 PDF 與 EPUB 電子書上書寫而不改動原檔、用中文直排寫筆記、用連結串起想法，再把畫布直接變成簡報。",
         "cta_note": "免費下載，或直接在瀏覽器開啟 · 不需要帳號",
@@ -337,17 +333,13 @@ COPY = {
             ("export", "PDF 表單與多格式匯出", "填寫 PDF 表單不改動原檔；可匯出可搜尋的 PDF、PowerPoint (.pptx) 簡報檔、圖片或筆跡重播影片。"),
             ("eink", "電子紙平板模式", "關閉介面動畫並提高灰階對比，讓 Android 電子紙平板書寫更流暢清晰。"),
         ],
-        "soon_badge": "新功能",
-        "soon_h2": "InkLayer 1.6",
+        "soon_badge": "網頁版更新",
+        "soon_h2": "InkLayer 1.6.1",
         "soon": [
-            ("簡報與 PowerPoint", "打字或手寫做投影片，iPad 和手機都順手；直接上台播放，有轉場、雷射筆，也能匯出和匯入 .pptx。"),
-            ("現場互動與網頁發布（InkLayer Plus）", "簡報分享成連結，觀眾用手機掃碼參與投票、文字雲、提問和排行榜；筆記也能發布成網頁。"),
-            ("網頁版直接寫", "在任何電腦打開 inklayer.app/app 不用登入就能寫；同步到 Google 雲端硬碟，就和 iPad、iPhone、Mac 互通。"),
-            ("EPUB 電子書", "直排或橫排閱讀、明體與楷體，在字旁手寫和劃重點，筆跡跟著文字重排；支援朗讀、每日複習與書架。"),
-            ("中文直排與簡繁轉換", "筆記、畫布卡片和 PDF 文字框都能直排打字，手寫跟著轉向；書和筆記一鍵轉成繁體，用語一起轉。"),
-            ("畫布資源庫與心智圖", "畫布上的 PDF、書、錄音、影片一覽；在 Mac 上讓 Claude、ChatGPT 把畫布整理成連回出處的心智圖。"),
+            ("PDF 頁邊批註", "在段落旁寫下想法，再連到另一頁的批註，來回對照。"),
+            ("閱讀剪貼簿", "把批註集中整理，匯出成 PDF、可互動的 HTML，或能繼續編輯的 Markdown 筆記。"),
+            ("小螢幕書寫", "插入工具集中在「新增」選單。深色模式下，工具列按鈕也更容易辨識。"),
         ],
-        "soon_note": "InkLayer 1.6 現已在 iPhone、iPad 與網頁版上線，Mac 版正在審核中。逐字稿與即時字幕需要 iOS、iPadOS 或 macOS 26；翻譯需要 iOS／iPadOS 18 或 macOS 15。",
         "pricing_h2": "先免費開始，依你的使用情境選擇升級。",
         "pricing_p": "核心筆記與同步功能永久免費。需要無限文件手寫可一次買斷終身版；需要現場簡報互動、網頁發布與 Mac AI 串接可選 InkLayer Plus。",
         "plans": [
@@ -650,7 +642,6 @@ def home(c: dict) -> str:
       <span class="badge-11">{html.escape(c['soon_badge'])}</span>
       <h2>{html.escape(c['soon_h2'])}</h2>
       <ul class="soon-list">{soon}</ul>
-      {f'<p class="soon-note">{html.escape(c["soon_note"])}</p>' if c.get("soon_note") else ""}
     </section>
     <section id="pricing" data-analytics-topic="pricing" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['pricing_h2'])}</h2><p>{html.escape(c['pricing_p'])}</p></div>
