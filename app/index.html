@@ -36,8 +36,8 @@
 
   <title>InkLayer</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="flutter_bootstrap.js" as="script">
-  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="flutter_bootstrap.js?v=fcca7e3922bcd6e9" as="script">
+  <link rel="preload" href="main.dart.js?v=18c8a96de052fab2" as="script">
   <script src="ga-config.js"></script>
   <script src="analytics.js" defer></script>
 
@@ -345,7 +345,7 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=fcca7e3922bcd6e9" async></script>
   <script>
     window.addEventListener('load', function () {
       if (!('serviceWorker' in navigator)) {
@@ -356,8 +356,11 @@
       var baseHref = base && base.href ? base.href : window.location.href;
       var serviceWorkerUrl = new URL('inklayer_sw.js', baseHref);
       navigator.serviceWorker
-        .register(serviceWorkerUrl)
-        .then(function () {
+        .register(serviceWorkerUrl, { updateViaCache: 'none' })
+        .then(function (registration) {
+          if (registration.active) {
+            registration.update().catch(function () { /* Offline. */ });
+          }
           if (window.InkLayerAnalytics) {
             window.InkLayerAnalytics.track('service_worker_status', {
               status: 'registered',

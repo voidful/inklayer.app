@@ -4,19 +4,27 @@
 // tool/build_web_viewer.sh), so a release replaces the cached code instead
 // of serving the last one. Caches are named for this worker's scope (/app/,
 // /viewer/), so the app and the viewer on one site keep theirs apart.
-const BUILD = '20261202014009';
+const BUILD = '20261202014651';
 const SCOPE = new URL(self.registration.scope).pathname;
 const CACHE_PREFIX = `inklayer-pwa-${SCOPE}`;
 const CACHE_VERSION = `${CACHE_PREFIX}${BUILD}`;
 const APP_SHELL = [
   './',
   './index.html',
-  './flutter_bootstrap.js',
-  './main.dart.js',
+  './flutter_bootstrap.js?v=fcca7e3922bcd6e9',
+  './main.dart.js?v=18c8a96de052fab2',
   './ga-config.js',
   './analytics.js',
   './manifest.json',
   './offline.html',
+  './favicon.png',
+  './icons/Icon-192.png',
+  './icons/Icon-512.png',
+  './icons/Icon-maskable-192.png',
+  './icons/Icon-maskable-512.png',
+];
+
+const OPTIONAL_PAGES = [
   './privacy.html',
   './privacy/',
   './privacy/index.html',
@@ -25,11 +33,6 @@ const APP_SHELL = [
   './support/',
   './support/index.html',
   './support.zh-TW.html',
-  './favicon.png',
-  './icons/Icon-192.png',
-  './icons/Icon-512.png',
-  './icons/Icon-maskable-192.png',
-  './icons/Icon-maskable-512.png',
 ];
 
 const CACHEABLE_EXTENSIONS = [
@@ -54,17 +57,19 @@ const CACHEABLE_EXTENSIONS = [
 const NAVIGATE_TIMEOUT_MS = 1500;
 
 self.addEventListener('install', (event) => {
-  // Pages a build leaves out (the app and the viewer link to the site's own
-  // legal pages) are skipped rather than failing the install.
-  event.waitUntil(
-    caches
-      .open(CACHE_VERSION)
-      .then((cache) =>
-        Promise.all(APP_SHELL.map((url) => cache.add(url).catch(() => {}))),
-      ),
-  );
-  self.skipWaiting();
+  event.waitUntil(installShell());
 });
+
+async function installShell() {
+  const cache = await caches.open(CACHE_VERSION);
+  // A new CacheStorage name does not invalidate the browser's HTTP cache.
+  const fresh = (path) =>
+    new Request(new URL(path, self.registration.scope), { cache: 'reload' });
+  await cache.addAll(APP_SHELL.map(fresh));
+  // Published /app/ and /viewer/ use the site's separate legal pages.
+  await Promise.all(OPTIONAL_PAGES.map((path) => cache.add(fresh(path)).catch(() => {})));
+  await self.skipWaiting();
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -110,7 +115,7 @@ async function networkFirstPage(request, event) {
   const cached =
     (await cache.match(request)) || (await cache.match('./index.html'));
 
-  const networkFetch = fetch(request).then(async (response) => {
+  const networkFetch = fetch(request, { cache: 'no-cache' }).then(async (response) => {
     if (response.ok) {
       await cache.put(request, response.clone());
     }
@@ -140,8 +145,9 @@ async function cacheFirstAsset(request) {
     return cached;
   }
 
-  const response = await fetch(request);
-  if (response.ok && shouldCache(request)) {
+  if (!shouldCache(request)) return fetch(request);
+  const response = await fetch(request, { cache: 'no-cache' });
+  if (response.ok) {
     await cache.put(request, response.clone());
   }
   return response;
