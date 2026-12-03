@@ -185948,7 +185948,7 @@ c=s
 break
 case 3:s=t.p
 c=A.a([new A.adQ(b,c.f,f),B.h1],s)
-if(b.gqf())B.b.u(c,A.a([new A.avG(b,"1.7.0+15",A.eZ(a.aR(t.Gk).r.f.gfm()==="zh"?e:d,0,f),f),B.h1],s))
+if(b.gqf())B.b.u(c,A.a([new A.avG(b,"1.7.0+16",A.eZ(a.aR(t.Gk).r.f.gfm()==="zh"?e:d,0,f),f),B.h1],s))
 s=g.w
 s===$&&A.b()
 r=g.ax
@@ -186729,7 +186729,7 @@ s=A.H(a).ok
 r=e.gXO()
 q=s.r
 p=t.p
-q=A.ar(A.a([B.d17,B.Dn,A.aW(A.aC(A.a([A.w(r,f,f,f,f,f,q==null?f:q.ck(B.at),f,f,f),A.w(e.ayb("1.7.0+15"),f,f,f,f,f,s.z,f,f,f)],p),B.E,f,B.f,B.j),1)],p),B.n,f,B.f,B.j,0,f)
+q=A.ar(A.a([B.d17,B.Dn,A.aW(A.aC(A.a([A.w(r,f,f,f,f,f,q==null?f:q.ck(B.at),f,f,f),A.w(e.ayb("1.7.0+16"),f,f,f,f,f,s.z,f,f,f)],p),B.E,f,B.f,B.j),1)],p),B.n,f,B.f,B.j,0,f)
 r=e.gaRC()
 o=t.Gk
 n=a.aR(o).r.f.gfm()==="zh"?"https://inklayer.app/privacy.zh-TW.html":"https://inklayer.app/privacy/"
@@ -186757,9 +186757,9 @@ o=a.aR(t.Gk).r.f.vF("-")
 s=3
 return A.c(A.cSi(),$async$NK)
 case 3:n=c
-m=l.aUz("1.7.0+15",n.a,n.b,o)
+m=l.aUz("1.7.0+16",n.a,n.b,o)
 s=4
-return A.c(A.ajT(A.eZ("mailto:support@eric-lam.com?subject="+A.j5(2,l.aUB("1.7.0+15"),B.Q,!1)+"&body="+A.j5(2,m,B.Q,!1),0,null)),$async$NK)
+return A.c(A.ajT(A.eZ("mailto:support@eric-lam.com?subject="+A.j5(2,l.aUB("1.7.0+16"),B.Q,!1)+"&body="+A.j5(2,m,B.Q,!1),0,null)),$async$NK)
 case 4:if(c){s=1
 break}s=5
 return A.c(A.ls(new A.kz(m)),$async$NK)
@@ -186773,7 +186773,7 @@ for(;;)switch(s){case 0:n=A.S(a,B.i,t.J)
 n.toString
 o=p.c
 s=3
-return A.c(A.ls(new A.kz(o.bjx("1.7.0+15",A.d8m()))),$async$a5h)
+return A.c(A.ls(new A.kz(o.bjx("1.7.0+16",A.d8m()))),$async$a5h)
 case 3:o=o.db
 o.hI("support_diagnostics_exported",A.U(["channel","clipboard"],t.N,t.X))
 o.wG("support_diagnostics_requested","clipboard")
@@ -186786,7 +186786,7 @@ ceL(a){var s=0,r=A.m(t.H),q,p=this,o,n
 var $async$a9p=A.i(function(b,c){if(b===1)return A.j(c,r)
 for(;;)switch(s){case 0:n=p.c
 s=3
-return A.c(n.a3G("1.7.0+15",A.d8m()),$async$a9p)
+return A.c(n.a3G("1.7.0+16",A.d8m()),$async$a9p)
 case 3:if(a.e==null){s=1
 break}n=n.m4
 if(n==null){n=A.S(a,B.i,t.J)
