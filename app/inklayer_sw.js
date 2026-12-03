@@ -4,15 +4,15 @@
 // tool/build_web_viewer.sh), so a release replaces the cached code instead
 // of serving the last one. Caches are named for this worker's scope (/app/,
 // /viewer/), so the app and the viewer on one site keep theirs apart.
-const BUILD = '20261202133307';
+const BUILD = '20261203104900';
 const SCOPE = new URL(self.registration.scope).pathname;
 const CACHE_PREFIX = `inklayer-pwa-${SCOPE}`;
 const CACHE_VERSION = `${CACHE_PREFIX}${BUILD}`;
 const APP_SHELL = [
   './',
   './index.html',
-  './flutter_bootstrap.js?v=fc0e2fa552ae2c24',
-  './main.dart.js?v=b01c05f197b47dd2',
+  './flutter_bootstrap.js?v=00d6aa1fc18d3106',
+  './main.dart.js?v=78d38d247ccb415d',
   './ga-config.js',
   './analytics.js',
   './manifest.json',
