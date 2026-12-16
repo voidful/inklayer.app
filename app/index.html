@@ -36,9 +36,10 @@
 
   <title>InkLayer</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="flutter_bootstrap.js?v=f8ff3f57565b18b2" as="script">
-  <link rel="preload" href="main.dart.js?v=2fee6e4235c5537f" as="script">
-  <script src="ga-config.js"></script>
+  <link rel="preload" href="flutter_bootstrap.js?v=9255b92bbcec6c24" as="script">
+  <link rel="preload" href="main.dart.js?v=c0354c4a37d3bd45" as="script">
+  <!-- Keep configuration ahead of the tracker, off the paint path. -->
+  <script src="ga-config.js" defer></script>
   <script src="analytics.js" defer></script>
 
   <style>
@@ -331,7 +332,13 @@
         });
       }
 
-      window.addEventListener('flutter-first-frame', dismissSplash, { once: true });
+      window.addEventListener('flutter-first-frame', function () {
+        // The configuration script may still be in flight on a cold launch.
+        if (window.performance && typeof window.performance.now === 'function') {
+          window.inkLayerFirstFrameMs = window.performance.now();
+        }
+        dismissSplash();
+      }, { once: true });
       // Fallback safety timeout if an older browser misses the event.
       window.setTimeout(dismissSplash, 45000);
     })();
@@ -345,13 +352,29 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js?v=f8ff3f57565b18b2" async></script>
+  <script src="flutter_bootstrap.js?v=9255b92bbcec6c24" async></script>
   <script>
-    window.addEventListener('load', function () {
-      if (!('serviceWorker' in navigator)) {
-        return;
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var started = false;
+      var fallback;
+      function install() {
+        if (started) return;
+        started = true;
+        window.clearTimeout(fallback);
+        registerWorker();
       }
+      // Check existing installations promptly. On first visit, keep the
+      // offline shell out of the way while the engine and fonts are loading.
+      if (navigator.serviceWorker.controller) {
+        window.addEventListener('load', install, { once: true });
+      } else {
+        window.addEventListener('flutter-first-frame', install, { once: true });
+        fallback = window.setTimeout(install, 12000);
+      }
+    })();
 
+    function registerWorker() {
       var base = document.querySelector('base');
       var baseHref = base && base.href ? base.href : window.location.href;
       var serviceWorkerUrl = new URL('inklayer_sw.js', baseHref);
@@ -375,7 +398,7 @@
             });
           }
         });
-    });
+    }
   </script>
 </body>
 </html>

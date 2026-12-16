@@ -607,11 +607,13 @@
         has_stylus: detectStylusSupport(),
       });
 
-      window.addEventListener('flutter-first-frame', function () {
+      function recordFirstFrame() {
         if (firstFrameRecorded) return;
         firstFrameRecorded = true;
         var startupMs =
-          window.performance && typeof window.performance.now === 'function'
+          typeof window.inkLayerFirstFrameMs === 'number'
+            ? Math.round(window.inkLayerFirstFrameMs)
+            : window.performance && typeof window.performance.now === 'function'
             ? Math.round(window.performance.now())
             : 0;
         track('web_first_frame', {
@@ -632,7 +634,12 @@
             duration_ms: startupMs,
           });
         }
-      });
+      }
+      if (typeof window.inkLayerFirstFrameMs === 'number') {
+        recordFirstFrame();
+      } else {
+        window.addEventListener('flutter-first-frame', recordFirstFrame, { once: true });
+      }
 
       window.addEventListener('beforeinstallprompt', function () {
         track('pwa_install_prompt_shown', {

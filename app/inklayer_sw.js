@@ -4,15 +4,15 @@
 // tool/build_web_viewer.sh), so a release replaces the cached code instead
 // of serving the last one. Caches are named for this worker's scope (/app/,
 // /viewer/), so the app and the viewer on one site keep theirs apart.
-const BUILD = '20261208014258';
+const BUILD = '20261216093107';
 const SCOPE = new URL(self.registration.scope).pathname;
 const CACHE_PREFIX = `inklayer-pwa-${SCOPE}`;
 const CACHE_VERSION = `${CACHE_PREFIX}${BUILD}`;
 const APP_SHELL = [
   './',
   './index.html',
-  './flutter_bootstrap.js?v=f8ff3f57565b18b2',
-  './main.dart.js?v=2fee6e4235c5537f',
+  './flutter_bootstrap.js?v=9255b92bbcec6c24',
+  './main.dart.js?v=c0354c4a37d3bd45',
   './ga-config.js',
   './analytics.js',
   './manifest.json',
@@ -63,8 +63,16 @@ self.addEventListener('install', (event) => {
 async function installShell() {
   const cache = await caches.open(CACHE_VERSION);
   // A new CacheStorage name does not invalidate the browser's HTTP cache.
-  const fresh = (path) =>
-    new Request(new URL(path, self.registration.scope), { cache: 'reload' });
+  const fresh = (path) => {
+    const url = new URL(path, self.registration.scope);
+    // The release scripts hash these two files. Reuse the exact response
+    // already downloaded for boot, even on a connection with a high RTT.
+    // Development builds and all mutable shell URLs must still be refreshed.
+    if (/^\.\/(?:main\.dart|flutter_bootstrap)\.js\?v=[0-9a-f]{16}$/.test(path)) {
+      return new Request(url, { cache: 'force-cache' });
+    }
+    return new Request(url, { cache: 'reload' });
+  };
   await cache.addAll(APP_SHELL.map(fresh));
   // Published /app/ and /viewer/ use the site's separate legal pages.
   await Promise.all(OPTIONAL_PAGES.map((path) => cache.add(fresh(path)).catch(() => {})));
