@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://inklayer.app/">
   <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/index.zh-TW.html">
   <link rel="alternate" hreflang="en" href="https://inklayer.app/">
+  <link rel="alternate" hreflang="x-default" href="https://inklayer.app/">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -25,6 +26,8 @@
   <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+// Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
 addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {
@@ -38,6 +41,8 @@ addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
 });
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"InkLayer","url":"https://inklayer.app/","inLanguage":["en","zh-Hant"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"InkLayer","url":"https://inklayer.app/","description":"InkLayer puts handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and the Web. No account, no ads, no tracking.","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, iPadOS, macOS, Web browser","image":"https://inklayer.app/assets/img/og-en.png","downloadUrl":"https://apps.apple.com/app/id6824608659","installUrl":"https://inklayer.app/app/","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"voidful","url":"https://inklayer.app"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -134,6 +139,7 @@ addEventListener('DOMContentLoaded', () => {
     <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
     <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/mcp/" data-analytics-click="footer_nav_click" data-analytics-topic="mcp">Claude &amp; ChatGPT</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <nav class="footer-guides" aria-label="Guides"><a href="/online-notebook/" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">Online notebook</a><a href="/pdf-annotator/" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF annotation</a><a href="/epub-reader/" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB reader</a><a href="/windows/" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows &amp; Chromebook</a></nav>
   </div>
 </footer>
 </body>

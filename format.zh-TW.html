@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://inklayer.app/format.zh-TW.html">
   <link rel="alternate" hreflang="en" href="https://inklayer.app/format/">
   <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/format.zh-TW.html">
+  <link rel="alternate" hreflang="x-default" href="https://inklayer.app/format/">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -25,6 +26,8 @@
   <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+// Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
 addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {
@@ -119,6 +122,7 @@ addEventListener('DOMContentLoaded', () => {
     <a class="brand" href="/index.zh-TW.html"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
     <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">網頁版</a><a href="/mcp.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="mcp.zh-TW.html">AI 串接</a><a href="/privacy.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="privacy.zh-TW.html">隱私權政策</a><a href="/support.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">聯絡我們</a><a href="/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
+    <nav class="footer-guides" aria-label="用法"><a href="/online-notebook.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">線上筆記本</a><a href="/pdf-annotator.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF 註記</a><a href="/epub-reader.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB 閱讀器</a><a href="/windows.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows 與 Chromebook</a></nav>
   </div>
 </footer>
 </body>
