@@ -262,6 +262,7 @@ TASK_UI = {
         "closing_h2": "Start writing now.",
         "closing_p": "Open the Web App, or get InkLayer for iPhone, iPad and Mac. No account needed.",
         "home": "Home",
+        "sources": "Sources",
     },
     "zh": {
         "faq_h2": "常見問題",
@@ -269,5 +270,188 @@ TASK_UI = {
         "closing_h2": "現在就開始寫。",
         "closing_p": "開啟網頁版，或下載 iPhone、iPad 與 Mac 版。不需要帳號。",
         "home": "首頁",
+        "sources": "資料來源",
     },
 }
+
+# --- Comparison pages ----------------------------------------------------------
+# Facts about other apps come from their own pricing and help pages, checked on
+# the date in "checked". Recheck them before each site release; prices change.
+
+GOODNOTES_SOURCES = [
+    ("goodnotes.com/pricing", "https://goodnotes.com/pricing"),
+    ("goodnotes.com/for-ai-assistants", "https://www.goodnotes.com/for-ai-assistants"),
+]
+NOTABILITY_SOURCES = [
+    ("Notability Subscription FAQ", "https://support.gingerlabs.com/hc/en-us/articles/4409501940122-Notability-Subscription-FAQ"),
+    ("9to5Google, 3 Aug 2026", "https://9to5google.com/2026/08/03/notability-app-android-release/"),
+]
+
+COMPARE_PAGES = [
+    {
+        "slug": "goodnotes-alternative",
+        "img": "ipad-pdf", "device": "tablet",
+        "checked": "2026-12-20",
+        "sources": GOODNOTES_SOURCES,
+        "en": {
+            "title": "Goodnotes Alternative: Your Own Files, Pay Once | InkLayer",
+            "description": "Comparing InkLayer and Goodnotes: free plans, pricing, platforms, sync and file formats. InkLayer keeps notes as ordinary files and offers a one-time Lifetime purchase.",
+            "kicker": "Goodnotes alternative",
+            "h1": "Looking for a Goodnotes alternative?",
+            "lede": "Goodnotes is a great app. InkLayer is for people who want their notes as ordinary files, sync through their own storage, and a one-time price.",
+            "alt": "InkLayer on iPad: a PDF with handwriting, highlights and drawings",
+            "compare_h2": "InkLayer and Goodnotes at a glance",
+            "cols": ["InkLayer", "Goodnotes"],
+            "rows": [
+                ("Free plan", "Typing, reading, sync and export are unlimited. Handwriting in up to 3 documents.", "Up to 3 files in total. Exports carry a watermark."),
+                ("Paid plans", "Lifetime: pay once (NT$590 in Taiwan). InkLayer Plus is optional (NT$90 / month).", "Essential $11.99 / year. Pro $35.99 / year. A one-time Special Edition on Apple in some regions."),
+                ("Platforms", "iPhone, iPad, Mac and any modern browser.", "iPhone, iPad, Mac, Android, Windows and the web."),
+                ("Where notes live", "A normal folder of Markdown, PDFs and small sidecar files.", "Goodnotes notebooks, with PDF export."),
+                ("Sync", "iCloud Drive, your own Google Drive or your own WebDAV server.", "iCloud and Goodnotes Cloud."),
+            ],
+            "points_h2": "What InkLayer does differently",
+            "points": [
+                ("folder", "Files you own", "A library is a folder. Other apps can open it, and it stays readable without InkLayer."),
+                ("account", "No account", "Start writing without signing up. Sign in only if you want Google Drive sync."),
+                ("layers", "Layers", "PDF, text, handwriting and images stay on separate layers you can hide, fade or lock."),
+                ("book", "EPUB books", "Read EPUBs across or down the page, and write beside text that reflows."),
+                ("vertical", "Vertical Chinese", "Write notes, cards and PDF text boxes down the page."),
+                ("present", "Canvas to slides", "Turn a canvas into a slide deck, with .pptx import and export."),
+            ],
+            "fair_h2": "When Goodnotes may suit you better",
+            "fair": [
+                "You need a native app on Android or Windows. InkLayer runs there only in the browser today.",
+                "You collaborate on the same notebook in real time, or rely on built-in AI study tools.",
+            ],
+            "faq": [
+                ("Can I move my Goodnotes notebooks to InkLayer?", "Yes, as PDFs. Export each notebook from Goodnotes as a PDF, then import it into InkLayer. Your existing ink comes along in the PDF, and new ink goes on its own layer."),
+                ("Is InkLayer free?", "Yes. Everything except unlimited handwriting is free. Handwriting is free in up to 3 documents, and InkLayer Lifetime removes the limit with one payment."),
+                ("Does InkLayer work with Apple Pencil?", "Yes, with pressure, palm rejection and a precision eraser."),
+                ("Can I try it without installing anything?", "Yes. Open inklayer.app/app in a browser. There is no account to create."),
+            ],
+            "disclaimer": "Goodnotes is a trademark of its owner. InkLayer is not affiliated with Goodnotes. Details about Goodnotes come from its own pages, checked on {checked}, and may have changed since.",
+        },
+        "zh": {
+            "title": "GoodNotes 替代方案：不用帳號、檔案自己保管、一次買斷 | InkLayer",
+            "description": "比較 InkLayer 與 Goodnotes 的免費方案、價格、平台、同步與檔案格式。InkLayer 把筆記存成一般檔案，並提供一次買斷的終身版。",
+            "kicker": "Goodnotes 替代方案",
+            "h1": "在找 Goodnotes 的替代方案嗎？",
+            "lede": "Goodnotes 是很好的 App。InkLayer 適合想把筆記存成一般檔案、用自己的雲端同步、而且只想付一次錢的人。",
+            "alt": "iPad 上的 InkLayer：有手寫、螢光筆與圖畫的 PDF",
+            "compare_h2": "InkLayer 與 Goodnotes 一覽",
+            "cols": ["InkLayer", "Goodnotes"],
+            "rows": [
+                ("免費方案", "打字、閱讀、同步與匯出都不限。手寫可用於 3 份文件。", "總共最多 3 個檔案。匯出會有浮水印。"),
+                ("付費方案", "終身版：一次買斷（台灣 NT$590）。InkLayer Plus 可選購（每月 NT$90）。", "Essential 每年 US$11.99，Pro 每年 US$35.99。部分地區的 Apple 平台有一次買斷的 Special Edition。"),
+                ("平台", "iPhone、iPad、Mac 與任何新版瀏覽器。", "iPhone、iPad、Mac、Android、Windows 與網頁版。"),
+                ("筆記存在哪裡", "一般資料夾，裡面是 Markdown、PDF 與小型附屬檔。", "Goodnotes 筆記本，可匯出成 PDF。"),
+                ("同步", "iCloud 雲碟、你自己的 Google 雲端硬碟或 WebDAV 伺服器。", "iCloud 與 Goodnotes Cloud。"),
+            ],
+            "points_h2": "InkLayer 有什麼不一樣",
+            "points": [
+                ("folder", "檔案屬於你", "筆記庫就是一個資料夾。其他 App 打得開，不開 InkLayer 也讀得到。"),
+                ("account", "不需要帳號", "不用註冊就能寫。只有想同步 Google 雲端硬碟時才需要登入。"),
+                ("layers", "圖層", "PDF、文字、手寫與圖片分在不同圖層，可以隱藏、調透明度或鎖定。"),
+                ("book", "EPUB 電子書", "直排或橫排閱讀 EPUB，在會重排的文字旁手寫。"),
+                ("vertical", "中文直排", "筆記、卡片與 PDF 文字框都能直著寫。"),
+                ("present", "畫布變簡報", "把畫布直接變成投影片，支援匯入與匯出 .pptx。"),
+            ],
+            "fair_h2": "什麼情況下 Goodnotes 可能更適合你",
+            "fair": [
+                "你需要 Android 或 Windows 的原生 App。InkLayer 目前在這些平台只有網頁版。",
+                "你需要多人即時共編同一本筆記，或常用內建的 AI 讀書工具。",
+            ],
+            "faq": [
+                ("Goodnotes 的筆記可以搬到 InkLayer 嗎？", "可以，透過 PDF。先在 Goodnotes 把每本筆記匯出成 PDF，再匯入 InkLayer。原有筆跡會保留在 PDF 裡，新的筆跡會在獨立圖層上。"),
+                ("InkLayer 免費嗎？", "免費。除了無限手寫以外都免費。手寫可以在 3 份文件中免費使用，購買一次終身版即可解除限制。"),
+                ("InkLayer 支援 Apple Pencil 嗎？", "支援，包含感壓、防誤觸與精準橡皮擦。"),
+                ("可以不安裝就試用嗎？", "可以。用瀏覽器開啟 inklayer.app/app，不需要註冊帳號。"),
+            ],
+            "disclaimer": "Goodnotes 是其所有者的商標。InkLayer 與 Goodnotes 沒有關聯。關於 Goodnotes 的資訊來自其官方頁面，查證日期為 {checked}，之後可能已有變動。",
+        },
+    },
+    {
+        "slug": "notability-alternative",
+        "img": "mac-note", "device": "window",
+        "checked": "2026-12-20",
+        "sources": NOTABILITY_SOURCES,
+        "en": {
+            "title": "Notability Alternative: Free Typing, Pay Once for Ink | InkLayer",
+            "description": "Comparing InkLayer and Notability: free plans, pricing, platforms, sync and file formats. InkLayer keeps notes as ordinary files and works in any browser.",
+            "kicker": "Notability alternative",
+            "h1": "Looking for a Notability alternative?",
+            "lede": "Notability is known for audio notes. InkLayer records too, and adds layers, Markdown, EPUB books and files you keep in your own folder.",
+            "alt": "InkLayer on a Mac: a Markdown note with handwriting",
+            "compare_h2": "InkLayer and Notability at a glance",
+            "cols": ["InkLayer", "Notability"],
+            "rows": [
+                ("Free plan", "Typing, reading, sync and export are unlimited. Handwriting in up to 3 documents.", "5 starter notes and a monthly editing allowance."),
+                ("Paid plans", "Lifetime: pay once (NT$590 in Taiwan). InkLayer Plus is optional (NT$90 / month).", "Subscriptions: Lite, Plus and Pro."),
+                ("Platforms", "iPhone, iPad, Mac and any modern browser.", "iPhone, iPad, Mac, Android and the web."),
+                ("Where notes live", "A normal folder of Markdown, PDFs and small sidecar files.", "Notability notes, with PDF export."),
+                ("Sync", "iCloud Drive, your own Google Drive or your own WebDAV server.", "Notability Cloud, with third-party backup on paid plans."),
+            ],
+            "points_h2": "What InkLayer does differently",
+            "points": [
+                ("mic", "Recordings with ink", "Record while you write and replay ink stroke by stroke. Transcripts are made on your device."),
+                ("folder", "Files you own", "A library is a folder. Other apps can open it, and it stays readable without InkLayer."),
+                ("layers", "Layers", "PDF, text, handwriting and images stay on separate layers you can hide, fade or lock."),
+                ("note", "Markdown and links", "Write Markdown with [[links]], backlinks, tags and math."),
+                ("book", "EPUB books", "Read EPUBs across or down the page, and write beside text that reflows."),
+                ("web", "Any browser", "Open inklayer.app/app on any computer, with no account."),
+            ],
+            "fair_h2": "When Notability may suit you better",
+            "fair": [
+                "You want a native Android app. InkLayer runs on Android only in the browser today.",
+                "You rely on AI summaries, flashcards or chatting with your notes.",
+            ],
+            "faq": [
+                ("Can I move my Notability notes to InkLayer?", "Yes, as PDFs. Export each note from Notability as a PDF, then import it into InkLayer. Your existing ink comes along in the PDF, and new ink goes on its own layer."),
+                ("Does InkLayer record audio?", "Yes. It records while you write, even with the screen locked on iPhone and iPad, and replays your ink with the audio."),
+                ("Is InkLayer free?", "Yes. Everything except unlimited handwriting is free. Handwriting is free in up to 3 documents, and InkLayer Lifetime removes the limit with one payment."),
+                ("Can I try it without installing anything?", "Yes. Open inklayer.app/app in a browser. There is no account to create."),
+            ],
+            "disclaimer": "Notability is a trademark of its owner. InkLayer is not affiliated with Notability. Details about Notability come from its own pages and news coverage, checked on {checked}, and may have changed since.",
+        },
+        "zh": {
+            "title": "Notability 替代方案：打字免費不限、手寫一次買斷 | InkLayer",
+            "description": "比較 InkLayer 與 Notability 的免費方案、價格、平台、同步與檔案格式。InkLayer 把筆記存成一般檔案，任何瀏覽器都能用。",
+            "kicker": "Notability 替代方案",
+            "h1": "在找 Notability 的替代方案嗎？",
+            "lede": "Notability 以錄音筆記聞名。InkLayer 也能錄音，還多了圖層、Markdown、EPUB 電子書，以及存在你自己資料夾裡的檔案。",
+            "alt": "Mac 上的 InkLayer：有手寫的 Markdown 筆記",
+            "compare_h2": "InkLayer 與 Notability 一覽",
+            "cols": ["InkLayer", "Notability"],
+            "rows": [
+                ("免費方案", "打字、閱讀、同步與匯出都不限。手寫可用於 3 份文件。", "5 份入門筆記，加上每月的編輯額度。"),
+                ("付費方案", "終身版：一次買斷（台灣 NT$590）。InkLayer Plus 可選購（每月 NT$90）。", "訂閱制：Lite、Plus 與 Pro。"),
+                ("平台", "iPhone、iPad、Mac 與任何新版瀏覽器。", "iPhone、iPad、Mac、Android 與網頁版。"),
+                ("筆記存在哪裡", "一般資料夾，裡面是 Markdown、PDF 與小型附屬檔。", "Notability 筆記，可匯出成 PDF。"),
+                ("同步", "iCloud 雲碟、你自己的 Google 雲端硬碟或 WebDAV 伺服器。", "Notability Cloud，付費方案可備份到第三方服務。"),
+            ],
+            "points_h2": "InkLayer 有什麼不一樣",
+            "points": [
+                ("mic", "錄音與筆跡同步", "邊寫邊錄，播放時筆跡一筆一筆重現。逐字稿在裝置上產生。"),
+                ("folder", "檔案屬於你", "筆記庫就是一個資料夾。其他 App 打得開，不開 InkLayer 也讀得到。"),
+                ("layers", "圖層", "PDF、文字、手寫與圖片分在不同圖層，可以隱藏、調透明度或鎖定。"),
+                ("note", "Markdown 與連結", "用 Markdown 寫筆記，支援 [[連結]]、反向連結、標籤與數學公式。"),
+                ("book", "EPUB 電子書", "直排或橫排閱讀 EPUB，在會重排的文字旁手寫。"),
+                ("web", "任何瀏覽器", "在任何電腦開啟 inklayer.app/app，不需要帳號。"),
+            ],
+            "fair_h2": "什麼情況下 Notability 可能更適合你",
+            "fair": [
+                "你需要 Android 原生 App。InkLayer 目前在 Android 上只有網頁版。",
+                "你常用 AI 摘要、單字卡，或和筆記對話的功能。",
+            ],
+            "faq": [
+                ("Notability 的筆記可以搬到 InkLayer 嗎？", "可以，透過 PDF。先在 Notability 把每份筆記匯出成 PDF，再匯入 InkLayer。原有筆跡會保留在 PDF 裡，新的筆跡會在獨立圖層上。"),
+                ("InkLayer 可以錄音嗎？", "可以。邊寫邊錄，在 iPhone 與 iPad 上鎖定螢幕也不中斷，播放時筆跡會跟著聲音重現。"),
+                ("InkLayer 免費嗎？", "免費。除了無限手寫以外都免費。手寫可以在 3 份文件中免費使用，購買一次終身版即可解除限制。"),
+                ("可以不安裝就試用嗎？", "可以。用瀏覽器開啟 inklayer.app/app，不需要註冊帳號。"),
+            ],
+            "disclaimer": "Notability 是其所有者的商標。InkLayer 與 Notability 沒有關聯。關於 Notability 的資訊來自其官方頁面與新聞報導，查證日期為 {checked}，之後可能已有變動。",
+        },
+    },
+]
+
+TASK_PAGES += COMPARE_PAGES

@@ -844,17 +844,54 @@ def task_page(page: dict, c: dict) -> str:
             ],
         },
     ]
+    topic = f"task_{page['slug']}"
     tiles = "".join(
         f'<article class="tile reveal"><h3>{ICONS[i]}{html.escape(h)}</h3><p>{html.escape(p)}</p></article>'
         for i, h, p in t["points"]
     )
-    why = "".join(f"<p>{html.escape(p)}</p>" for p in t["why"])
+    why = ""
+    if "why" in t:
+        why = (
+            f'<section class="task-why reveal" data-analytics-topic="{topic}_why" data-analytics-event="marketing_section_interest">'
+            f'<h2>{html.escape(t["why_h2"])}</h2>'
+            + "".join(f"<p>{html.escape(p)}</p>" for p in t["why"])
+            + "</section>"
+        )
     faq = "".join(
         f'<details class="faq-item"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
         for q, a in t["faq"]
     )
+    compare = ""
+    if "rows" in t:
+        head_cells = "".join(f'<th scope="col">{html.escape(col)}</th>' for col in t["cols"])
+        body_rows = "".join(
+            f'<tr><th scope="row">{html.escape(r)}</th><td>{html.escape(x)}</td><td>{html.escape(y)}</td></tr>'
+            for r, x, y in t["rows"]
+        )
+        compare = (
+            f'<section class="compare-wrap reveal task-compare" data-analytics-topic="task_{page['slug']}_compare" data-analytics-event="marketing_section_interest">'
+            f'<div class="compare-head"><h2>{html.escape(t["compare_h2"])}</h2></div>'
+            f'<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"></th>{head_cells}</tr></thead><tbody>{body_rows}</tbody></table></div>'
+            f'</section>'
+        )
+    fair = ""
+    if "fair" in t:
+        fair = (
+            f'<section class="task-why reveal"><h2>{html.escape(t["fair_h2"])}</h2>'
+            + "".join(f"<p>{html.escape(x)}</p>" for x in t["fair"])
+            + "</section>"
+        )
+    sources = ""
+    if "disclaimer" in t:
+        refs = " · ".join(
+            f'<a href="{html.escape(u)}" rel="nofollow noopener" target="_blank">{html.escape(label)}</a>'
+            for label, u in page["sources"]
+        )
+        sources = (
+            f'<p class="task-sources">{html.escape(t["disclaimer"].format(checked=page["checked"]))} '
+            f'{html.escape(ui["sources"])}: {refs}</p>'
+        )
     media = device(page["device"], f"{page['img']}-{s}", t["alt"]).replace(' loading="lazy"', ' fetchpriority="high"')
-    topic = f"task_{page['slug']}"
     return f"""{head(pc, t['title'], t['description'], path, other, page_type='task', jsonld=jsonld)}
 <body>
 {header(pc, False)}
@@ -871,18 +908,18 @@ def task_page(page: dict, c: dict) -> str:
     </div>
   </section>
   <div class="wrap">
+    {compare}
     <section data-analytics-topic="{topic}_points" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(t['points_h2'])}</h2></div>
       <div class="grid">{tiles}</div>
     </section>
-    <section class="task-why reveal" data-analytics-topic="{topic}_why" data-analytics-event="marketing_section_interest">
-      <h2>{html.escape(t['why_h2'])}</h2>
-      {why}
-    </section>
+    {why}
     <section class="faq reveal" data-analytics-topic="{topic}_faq" data-analytics-event="marketing_section_interest">
       <h2>{html.escape(ui['faq_h2'])}</h2>
       {faq}
     </section>
+    {fair}
+    {sources}
     <section class="task-related reveal">
       <h2>{html.escape(ui['related_h2'])}</h2>
       <nav>{task_links(c, topic, skip=page['slug'])}</nav>
