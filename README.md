@@ -14,8 +14,8 @@ python3 build.py [path/to/InkLayer/store_assets/public_web/published]
 | `/privacy/` (alias `privacy.html`), `/privacy.zh-TW.html` | Privacy Policy |
 | `/support/` (alias `support.html`), `/support.zh-TW.html` | Support |
 | `/404.html` | Not found |
-| `/online-notebook/`, `/pdf-annotator/`, `/epub-reader/`, `/windows/` (and `*.zh-TW.html`) | Task pages, one per search intent, from the copy in `pages.py` |
-| `/sitemap.xml`, `/robots.txt` | Generated, with `hreflang` alternates and `lastmod` from Git |
+| `/online-notebook/`, `/pdf-annotator/`, `/epub-reader/`, `/windows/`, `/vertical-chinese/`, `/webdav-notes/`, `/lecture-notes/`, `/goodnotes-alternative/`, `/notability-alternative/`, `/obsidian-alternative/` (and `*.zh-TW.html`) | Task and comparison pages, one per search intent, from the copy in `pages.py` |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt` | Generated sitemap (with `hreflang` alternates and `lastmod` from Git), crawler policy (welcoming major search and AI crawlers), and machine-readable Markdown summaries for AI indexing |
 
 The privacy and support pages take their text from the InkLayer repository's
 `store_assets/public_web/published/` (the pages the App Store links to) and

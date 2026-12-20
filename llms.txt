@@ -1,0 +1,58 @@
+# InkLayer
+
+> InkLayer (by voidful, https://inklayer.app/) is a local-first note-taking, PDF annotation and EPUB reading app that puts handwriting layers, Markdown notes ([[wikilinks]], backlinks, LaTeX, graph view), JSON Canvas 1.0 boards and slide decks in ordinary files you own. Available on iPhone, iPad and Mac (App Store ID 6824608659), and in any modern browser at https://inklayer.app/app/ with no account, no ads and no in-app tracking.
+
+## Quick facts
+
+- Official site (English): https://inklayer.app/
+- Official site (Traditional Chinese / 繁體中文): https://inklayer.app/index.zh-TW.html
+- Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): https://inklayer.app/app/
+- App Store (iPhone, iPad, Mac; universal purchase): https://apps.apple.com/app/id6824608659
+- Android: native app is currently in closed testing; use the Web App in any modern browser today.
+- Pricing: Core tools free forever (handwriting free in up to 3 documents). InkLayer Lifetime: NT$590 one-time in Taiwan (removes handwriting cap forever). InkLayer Plus: NT$90/month optional (7-day free trial; live audience slide links, hosted web page publishing, Mac MCP AI integration).
+- Privacy: No InkLayer account, no ads, no in-app analytics or tracking. On-device handwriting recognition, transcripts and translation. Optional sync via iCloud Drive, user's own Google Drive or user's own HTTPS WebDAV server (browser WebDAV requires server CORS).
+- File format: Real Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, and sidecar .ink/ append-only stroke logs.
+- Support contact: support@eric-lam.com
+- Full machine-readable reference: https://inklayer.app/llms-full.txt
+
+## Core pages & technical docs
+
+- [Home (English)](https://inklayer.app/): Overview, features, pricing tiers and FAQ.
+- [首頁（繁體中文）](https://inklayer.app/index.zh-TW.html): 產品總覽、功能介紹、方案價格與常見問題。
+- [Open File Format Specification](https://inklayer.app/format/): Library folder layout, Markdown, JSON Canvas 1.0, layers and append-only ink log schema.
+- [開放檔案格式規格](https://inklayer.app/format.zh-TW.html): 筆記庫資料夾結構、Markdown、JSON Canvas 1.0、圖層與手寫紀錄格式。
+- [Claude & ChatGPT Setup (Mac MCP)](https://inklayer.app/mcp/): Connect Claude desktop or ChatGPT Mac app over local MCP (InkLayer Plus).
+- [Claude 與 ChatGPT 設定指南（Mac MCP）](https://inklayer.app/mcp.zh-TW.html): 在 Mac 透過本機 MCP 連接 Claude 或 ChatGPT。
+
+## Workflow guides
+
+- [Online notebook](https://inklayer.app/online-notebook/): Write, handwrite and annotate PDFs in your browser. InkLayer opens instantly with no account, keeps your notes on your device and syncs with your own Google Drive.
+- [線上筆記本](https://inklayer.app/online-notebook.zh-TW.html): 在瀏覽器裡打字、手寫、在 PDF 上畫重點。InkLayer 不需要帳號，筆記存在你的裝置上，也能同步到你自己的 Google 雲端硬碟。
+- [PDF annotation](https://inklayer.app/pdf-annotator/): Highlight, handwrite and add notes on any PDF in your browser. InkLayer keeps your ink on a separate layer, so the original PDF never changes. No sign-up.
+- [PDF 註記](https://inklayer.app/pdf-annotator.zh-TW.html): 在瀏覽器或 iPad 上為 PDF 手寫、劃重點、加筆記。InkLayer 把筆跡放在獨立圖層，原始 PDF 永遠不會被改動。免註冊。
+- [EPUB reader](https://inklayer.app/epub-reader/): Read EPUB books across or down the page, write and highlight beside reflowed text, and listen aloud. Free EPUB reader for iPhone, iPad, Mac and the Web.
+- [EPUB 閱讀器](https://inklayer.app/epub-reader.zh-TW.html): 直排或橫排閱讀 EPUB 電子書，在字旁手寫、劃重點，字級重排時筆跡跟著文字走，還能語音朗讀。支援 iPhone、iPad、Mac 與網頁版。
+- [Windows & Chromebook](https://inklayer.app/windows/): Use InkLayer on a Windows PC or Chromebook. Handwrite, annotate PDFs and type Markdown notes in Edge or Chrome, install it as an app, and sync with iPad through Google Drive.
+- [Windows 與 Chromebook](https://inklayer.app/windows.zh-TW.html): 在 Windows 或 Chromebook 用 Edge/Chrome 開啟 InkLayer：手寫、標註 PDF、寫 Markdown，可安裝成 App 並與 iPad 同步。
+- [Vertical Chinese](https://inklayer.app/vertical-chinese/): Write vertical Chinese in Markdown notes, canvas cards, PDF text boxes and EPUB books. Supports Taiwan and Hong Kong variants plus Simplified-to-Traditional conversion.
+- [中文直排](https://inklayer.app/vertical-chinese.zh-TW.html): 在 Markdown 筆記、畫布卡片、PDF 文字框與 EPUB 電子書使用中文直排書寫，支援台灣與香港字形、明體／楷體，以及一鍵簡繁慣用語轉換。
+- [WebDAV & local-first](https://inklayer.app/webdav-notes/): Sync Markdown notes, PDFs, EPUBs and handwriting with your own WebDAV server (Nextcloud, Synology, QNAP, UGREEN), Google Drive or iCloud. No account, no silent overwrites.
+- [WebDAV 與本機優先](https://inklayer.app/webdav-notes.zh-TW.html): 用自己的 WebDAV 伺服器（Nextcloud、Synology、QNAP、UGREEN NAS）、Google 雲端硬碟或 iCloud 同步 Markdown、PDF、電子書與手寫筆記，免帳號、不覆寫衝突。
+- [Lecture recording & AI](https://inklayer.app/lecture-notes/): Record lectures while you handwrite on slides or canvases, replay ink stroke by stroke, create on-device transcripts, and link Claude or ChatGPT on Mac to make timestamped notes.
+- [課堂錄音與 AI](https://inklayer.app/lecture-notes.zh-TW.html): 在投影片 PDF、畫布或筆記邊寫邊錄音，播放時筆跡同步回放，裝置端生成可搜尋逐字稿；也能在 Mac 透過 MCP 讓 Claude 或 ChatGPT 整理帶時間戳的重點筆記。
+
+## Comparisons
+
+- [Goodnotes alternative](https://inklayer.app/goodnotes-alternative/): Comparing InkLayer and Goodnotes: free plans, pricing, platforms, sync and file formats. InkLayer keeps notes as ordinary files and offers a one-time Lifetime purchase.
+- [Goodnotes 替代方案](https://inklayer.app/goodnotes-alternative.zh-TW.html): 比較 InkLayer 與 Goodnotes 的免費方案、價格、平台、同步與檔案格式。InkLayer 把筆記存成一般檔案，並提供一次買斷的終身版。
+- [Notability alternative](https://inklayer.app/notability-alternative/): Comparing InkLayer and Notability: free plans, pricing, platforms, sync and file formats. InkLayer keeps notes as ordinary files and works in any browser.
+- [Notability 替代方案](https://inklayer.app/notability-alternative.zh-TW.html): 比較 InkLayer 與 Notability 的免費方案、價格、平台、同步與檔案格式。InkLayer 把筆記存成一般檔案，任何瀏覽器都能用。
+- [Obsidian & handwriting](https://inklayer.app/obsidian-alternative/): Compare InkLayer and Obsidian: real Markdown files, [[wikilinks]], JSON Canvas 1.0, plus native handwriting, non-destructive PDF annotation, EPUB books and WebDAV sync.
+- [Obsidian 與手寫](https://inklayer.app/obsidian-alternative.zh-TW.html): 比較 InkLayer 與 Obsidian：同樣採用純 Markdown、[[雙向連結]] 與 JSON Canvas 1.0，再加上原生 Apple Pencil 手寫、不改動原檔的 PDF 註記、EPUB 與免費 WebDAV 同步。
+
+## Legal & support
+
+- [Privacy Policy](https://inklayer.app/privacy/): Read InkLayer's privacy policy: no account, no ads, no in-app analytics, local-first vaults, Google Drive & WebDAV sync, and purchase verification details.
+- [隱私權政策](https://inklayer.app/privacy.zh-TW.html): InkLayer 隱私權政策：不需要帳號、沒有廣告與 App 內追蹤，筆記庫存在本機；說明 Google 雲端硬碟、WebDAV 同步、購買驗證與網頁版分析。
+- [Support & Refunds](https://inklayer.app/support/): Get help with InkLayer on iPhone, iPad, Mac and the Web: contact support, restore Lifetime or Plus purchases, cross-platform restore and refund guidance.
+- [支援與退款](https://inklayer.app/support.zh-TW.html): InkLayer 使用支援（iPhone、iPad、Mac 與網頁版）：聯絡信箱、終身版與 Plus 恢復購買、跨平台還原與商店退款說明。

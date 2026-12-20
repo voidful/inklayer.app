@@ -4,22 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>InkLayer File Format</title>
-  <meta name="description" content="How InkLayer stores notes, canvases, PDFs and handwriting: open formats in an ordinary folder.">
+  <meta name="description" content="InkLayer open file format v1: ordinary folders with Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, layer metadata and append-only sidecar ink logs.">
   <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1a1e1c" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="canonical" href="https://inklayer.app/format/">
   <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/format.zh-TW.html">
   <link rel="alternate" hreflang="en" href="https://inklayer.app/format/">
   <link rel="alternate" hreflang="x-default" href="https://inklayer.app/format/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inklayer.app/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="InkLayer LLM summary" href="https://inklayer.app/llms.txt">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InkLayer">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:title" content="InkLayer File Format">
-  <meta property="og:description" content="How InkLayer stores notes, canvases, PDFs and handwriting: open formats in an ordinary folder.">
+  <meta property="og:description" content="InkLayer open file format v1: ordinary folders with Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, layer metadata and append-only sidecar ink logs.">
   <meta property="og:url" content="https://inklayer.app/format/">
   <meta property="og:image" content="https://inklayer.app/assets/img/og-en.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InkLayer File Format">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InkLayer File Format">
+  <meta name="twitter:description" content="InkLayer open file format v1: ordinary folders with Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, layer metadata and append-only sidecar ink logs.">
+  <meta name="twitter:image" content="https://inklayer.app/assets/img/og-en.png">
+  <meta name="twitter:image:alt" content="InkLayer File Format">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/ga-config.js"></script>
@@ -41,13 +54,14 @@ addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
 });
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://inklayer.app/#organization","name":"voidful","url":"https://inklayer.app/","logo":{"@type":"ImageObject","url":"https://inklayer.app/apple-touch-icon.png","width":180,"height":180},"email":"support@eric-lam.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@eric-lam.com","url":"https://inklayer.app/support/","availableLanguage":["en","zh-Hant"]}},{"@type":"WebSite","@id":"https://inklayer.app/#website","name":"InkLayer","url":"https://inklayer.app/","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://inklayer.app/#organization"},"description":"Handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and Web. No account, no ads."},{"@type":"BreadcrumbList","@id":"https://inklayer.app/format/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"InkLayer","item":"https://inklayer.app/"},{"@type":"ListItem","position":2,"name":"InkLayer File Format","item":"https://inklayer.app/format/"}]},{"@type":"TechArticle","@id":"https://inklayer.app/format/#article","headline":"InkLayer File Format","description":"InkLayer open file format v1: ordinary folders with Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, layer metadata and append-only sidecar ink logs.","url":"https://inklayer.app/format/","inLanguage":"en","datePublished":"2026-11-04","dateModified":"2026-11-04","author":{"@id":"https://inklayer.app/#organization"},"publisher":{"@id":"https://inklayer.app/#organization"},"mainEntityOfPage":"https://inklayer.app/format/","image":"https://inklayer.app/assets/img/og-en.png"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
-    <nav class="nav" aria-label="InkLayer"><a href="/#features" data-analytics-click="nav_click" data-analytics-topic="features">Features</a><a href="/#yours" data-analytics-click="nav_click" data-analytics-topic="yours">Your files</a><a href="/#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">Pricing</a><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="header">Web App</a><a href="/support/" data-analytics-click="nav_click" data-analytics-topic="support/">Support</a><a class="lang" href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <nav class="nav" aria-label="InkLayer"><a href="/#features" data-analytics-click="nav_click" data-analytics-topic="features">Features</a><a href="/#yours" data-analytics-click="nav_click" data-analytics-topic="yours">Your files</a><a href="/#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">Pricing</a><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="header">Web App</a><a href="/support/" data-analytics-click="nav_click" data-analytics-topic="support/">Support</a><a class="lang" href="/format.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
     <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">Get InkLayer</a>
   </div>
 </header>
@@ -121,8 +135,8 @@ addEventListener('DOMContentLoaded', () => {
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/mcp/" data-analytics-click="footer_nav_click" data-analytics-topic="mcp">Claude &amp; ChatGPT</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/index.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
-    <nav class="footer-guides" aria-label="Guides"><a href="/online-notebook/" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">Online notebook</a><a href="/pdf-annotator/" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF annotation</a><a href="/epub-reader/" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB reader</a><a href="/windows/" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows &amp; Chromebook</a><a href="/goodnotes-alternative/" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="footer">Goodnotes alternative</a><a href="/notability-alternative/" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="footer">Notability alternative</a></nav>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/mcp/" data-analytics-click="footer_nav_click" data-analytics-topic="mcp">Claude &amp; ChatGPT</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/format.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <nav class="footer-guides" aria-label="Guides"><a href="/online-notebook/" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">Online notebook</a><a href="/pdf-annotator/" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF annotation</a><a href="/epub-reader/" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB reader</a><a href="/windows/" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows &amp; Chromebook</a><a href="/vertical-chinese/" data-analytics-click="task_page_click" data-analytics-topic="vertical-chinese" data-analytics-placement="footer">Vertical Chinese</a><a href="/webdav-notes/" data-analytics-click="task_page_click" data-analytics-topic="webdav-notes" data-analytics-placement="footer">WebDAV &amp; local-first</a><a href="/lecture-notes/" data-analytics-click="task_page_click" data-analytics-topic="lecture-notes" data-analytics-placement="footer">Lecture recording &amp; AI</a><a href="/goodnotes-alternative/" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="footer">Goodnotes alternative</a><a href="/notability-alternative/" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="footer">Notability alternative</a><a href="/obsidian-alternative/" data-analytics-click="task_page_click" data-analytics-topic="obsidian-alternative" data-analytics-placement="footer">Obsidian &amp; handwriting</a></nav>
   </div>
 </footer>
 </body>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant" data-page-type="task">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>支援 WebDAV 同步的本機優先筆記 App：免帳號、不覆寫衝突 | InkLayer</title>
+  <meta name="description" content="用自己的 WebDAV 伺服器（Nextcloud、Synology、QNAP、UGREEN NAS）、Google 雲端硬碟或 iCloud 同步 Markdown、PDF、電子書與手寫筆記，免帳號、不覆寫衝突。">
+  <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1e1c" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://inklayer.app/webdav-notes.zh-TW.html">
+  <link rel="alternate" hreflang="en" href="https://inklayer.app/webdav-notes/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/webdav-notes.zh-TW.html">
+  <link rel="alternate" hreflang="x-default" href="https://inklayer.app/webdav-notes/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inklayer.app/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="InkLayer LLM summary" href="https://inklayer.app/llms.txt">
+  <link rel="icon" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkLayer">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="支援 WebDAV 同步的本機優先筆記 App：免帳號、不覆寫衝突 | InkLayer">
+  <meta property="og:description" content="用自己的 WebDAV 伺服器（Nextcloud、Synology、QNAP、UGREEN NAS）、Google 雲端硬碟或 iCloud 同步 Markdown、PDF、電子書與手寫筆記，免帳號、不覆寫衝突。">
+  <meta property="og:url" content="https://inklayer.app/webdav-notes.zh-TW.html">
+  <meta property="og:image" content="https://inklayer.app/assets/img/og-zh.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="支援 WebDAV 同步的本機優先筆記 App：免帳號、不覆寫衝突 | InkLayer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="支援 WebDAV 同步的本機優先筆記 App：免帳號、不覆寫衝突 | InkLayer">
+  <meta name="twitter:description" content="用自己的 WebDAV 伺服器（Nextcloud、Synology、QNAP、UGREEN NAS）、Google 雲端硬碟或 iCloud 同步 Markdown、PDF、電子書與手寫筆記，免帳號、不覆寫衝突。">
+  <meta name="twitter:image" content="https://inklayer.app/assets/img/og-zh.png">
+  <meta name="twitter:image:alt" content="支援 WebDAV 同步的本機優先筆記 App：免帳號、不覆寫衝突 | InkLayer">
+  <meta name="apple-itunes-app" content="app-id=6824608659">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
+  <script>
+if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+// Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
+addEventListener('DOMContentLoaded', () => {
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        seen.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
+});
+</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://inklayer.app/#organization","name":"voidful","url":"https://inklayer.app/","logo":{"@type":"ImageObject","url":"https://inklayer.app/apple-touch-icon.png","width":180,"height":180},"email":"support@eric-lam.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@eric-lam.com","url":"https://inklayer.app/support/","availableLanguage":["en","zh-Hant"]}},{"@type":"WebSite","@id":"https://inklayer.app/#website","name":"InkLayer","url":"https://inklayer.app/","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://inklayer.app/#organization"},"description":"Handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and Web. No account, no ads."},{"@type":"SoftwareApplication","@id":"https://inklayer.app/webdav-notes.zh-TW.html#software","name":"InkLayer","alternateName":"InkLayer — Layered Notes","url":"https://inklayer.app/webdav-notes.zh-TW.html","description":"用自己的 WebDAV 伺服器（Nextcloud、Synology、QNAP、UGREEN NAS）、Google 雲端硬碟或 iCloud 同步 Markdown、PDF、電子書與手寫筆記，免帳號、不覆寫衝突。","applicationCategory":"ProductivityApplication","applicationSubCategory":"Note-taking, PDF Annotation, EPUB Reader","operatingSystem":"iOS, iPadOS, macOS, Web browser","image":"https://inklayer.app/assets/img/og-zh.png","screenshot":["https://inklayer.app/assets/img/mac-canvas-zh.webp","https://inklayer.app/assets/img/ipad-pdf-zh.webp","https://inklayer.app/assets/img/mac-note-zh.webp","https://inklayer.app/assets/img/ipad-canvas-zh.webp"],"downloadUrl":"https://apps.apple.com/app/id6824608659","installUrl":"https://inklayer.app/app/","sameAs":["https://apps.apple.com/app/id6824608659"],"softwareHelp":"https://inklayer.app/support.zh-TW.html","inLanguage":"zh-Hant","isAccessibleForFree":true,"featureList":["Non-destructive PDF and EPUB annotation with separate layers","Real Markdown notes with [[wikilinks]], backlinks, tags, LaTeX and graph view","JSON Canvas 1.0 infinite canvas and sidecar .ink/ handwriting logs","Vertical Chinese layout with Taiwan/Hong Kong variants and phrase conversion","Lecture recording with stroke-by-stroke ink replay and on-device transcripts","Local-first sync via iCloud Drive, Google Drive or HTTPS WebDAV","Slide decks with PowerPoint (.pptx) import/export and live audience Q&A (Plus)","Optional Mac MCP server for Claude desktop and ChatGPT Mac app (Plus)"],"offers":[{"@type":"Offer","name":"免費版","price":"0","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://inklayer.app/app/","description":"核心功能永久免費，最多可在 3 份文件內手寫。"},{"@type":"Offer","name":"InkLayer 終身版","price":"590","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://apps.apple.com/app/id6824608659","description":"一次買斷，永久解除 3 份手寫文件限制。"},{"@type":"Offer","name":"InkLayer Plus","price":"90","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://apps.apple.com/app/id6824608659","priceSpecification":{"@type":"UnitPriceSpecification","price":"90","priceCurrency":"TWD","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"MON"}},"description":"選購月訂閱，提供現場簡報互動連結、公開網頁發布與 Mac MCP AI 串接。"}],"publisher":{"@id":"https://inklayer.app/#organization"}},{"@type":"WebPage","@id":"https://inklayer.app/webdav-notes.zh-TW.html#webpage","url":"https://inklayer.app/webdav-notes.zh-TW.html","name":"支援 WebDAV 同步的本機優先筆記 App：免帳號、不覆寫衝突 | InkLayer","description":"用自己的 WebDAV 伺服器（Nextcloud、Synology、QNAP、UGREEN NAS）、Google 雲端硬碟或 iCloud 同步 Markdown、PDF、電子書與手寫筆記，免帳號、不覆寫衝突。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://inklayer.app/#website"},"about":{"@id":"https://inklayer.app/webdav-notes.zh-TW.html#software"},"breadcrumb":{"@id":"https://inklayer.app/webdav-notes.zh-TW.html#breadcrumb"},"primaryImageOfPage":"https://inklayer.app/assets/img/mac-canvas-zh.webp"},{"@type":"FAQPage","@id":"https://inklayer.app/webdav-notes.zh-TW.html#faq","mainEntity":[{"@type":"Question","name":"哪一款手寫與 PDF 筆記 App 支援 WebDAV 同步？","acceptedAnswer":{"@type":"Answer","text":"InkLayer 在 iPhone、iPad 與 Mac 支援直接透過 HTTPS WebDAV 同步 Markdown、原檔不變的 PDF、EPUB 與手寫筆跡紀錄，且不需要註冊帳號。"}},{"@type":"Question","name":"支援 Nextcloud、Synology、QNAP 或 UGREEN NAS 嗎？","acceptedAnswer":{"@type":"Answer","text":"支援標準 HTTPS WebDAV 網址（請加上結尾斜線、注意資料夾大小寫與有效 TLS 憑證）。若在 Apple 裝置使用自簽憑證，需在系統設定開啟根憑證信任。"}},{"@type":"Question","name":"網頁版可以直接用 WebDAV 同步嗎？","acceptedAnswer":{"@type":"Answer","text":"僅限允許瀏覽器跨域存取（CORS）與 WebDAV 方法的伺服器。若要跨瀏覽器同步，Google 雲端硬碟在所有支援的瀏覽器都能直接使用。"}},{"@type":"Question","name":"兩台裝置離線修改同一份筆記會怎樣？","acceptedAnswer":{"@type":"Answer","text":"手寫筆跡會依操作 ID 合併不遺失；一般檔案發生衝突時會保留雙方版本，不會靜默覆蓋。"}}]},{"@type":"BreadcrumbList","@id":"https://inklayer.app/webdav-notes.zh-TW.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"InkLayer","item":"https://inklayer.app/index.zh-TW.html"},{"@type":"ListItem","position":2,"name":"WebDAV 與本機優先","item":"https://inklayer.app/webdav-notes.zh-TW.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.zh-TW.html" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="/index.zh-TW.html#features" data-analytics-click="nav_click" data-analytics-topic="features">功能</a><a href="/index.zh-TW.html#yours" data-analytics-click="nav_click" data-analytics-topic="yours">你的檔案</a><a href="/index.zh-TW.html#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">價格</a><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="header">網頁版</a><a href="/support.zh-TW.html" data-analytics-click="nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a class="lang" href="/webdav-notes/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">免費下載</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero task-hero" data-analytics-topic="task_webdav-notes_hero" data-analytics-event="marketing_section_interest">
+    <div class="wrap">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/index.zh-TW.html">首頁</a> › <span>WebDAV 與本機優先</span></nav>
+        <h1>把你的手寫與筆記，同步到你自己的伺服器。</h1>
+        <p class="lede">筆記庫就是裝置上的一個普通資料夾。透過你自己的 WebDAV 伺服器、Google 雲端硬碟或 iCloud 雲碟同步，不需要註冊 InkLayer 帳號。</p>
+        <div class="cta-row"><a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="task_webdav-notes" data-analytics-placement="task_webdav-notes" data-analytics-cta-type="web_app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span>開啟網頁版</span></a><a class="store-badge" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="task_webdav-notes" data-analytics-placement="task_webdav-notes" data-analytics-cta-type="app_store"><img src="/assets/img/app-store-badge.svg" alt="在 App Store 下載" width="162" height="54"></a></div>
+      </div>
+      <div class="stage task-stage"><div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/mac-canvas-zh.webp" alt="Mac 上的 InkLayer：存在自己資料夾裡的本機優先畫布" width="2000" height="1250" fetchpriority="high" decoding="async"></div></div>
+    </div>
+  </section>
+  <div class="wrap">
+    
+    <section data-analytics-topic="task_webdav-notes_points" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal"><h2>為自架玩家與重視隱私的使用者設計</h2></div>
+      <div class="grid"><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 16"/><path d="M20 20v-4h-4"/></svg>標準 HTTPS WebDAV 同步</h3><p>支援 Nextcloud、Synology、QNAP、UGREEN 或任何標準 HTTPS WebDAV 伺服器，以 ETag 與內容雜湊判斷變更。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>安全合併手寫紀錄</h3><p>手寫採用只增不改的操作紀錄，兩台裝置各自寫下的筆跡能自動合併，不會整頁覆蓋。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.4-7 10-4.1-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>不靜默覆寫衝突</h3><p>當同一份檔案在兩台裝置同時修改，InkLayer 會保留兩邊版本，不會默默蓋掉你的筆記。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>嚴格 TLS 與加密備份</h3><p>維持嚴格的 HTTPS 憑證驗證、不對驗證請求自動轉址，並可隨時匯出密語加密備份。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>同步真實檔案，不同步資料庫</h3><p>筆記是純 Markdown、PDF 原檔不改動，可重建快取放在 .nosync 資料夾，絕不透過 WebDAV 同步即時 SQLite 資料庫。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5a14 14 0 0 1 5-3"/><path d="M12 5.5a14 14 0 0 1 9.5 4"/><path d="M6 13a9 9 0 0 1 4-2"/><path d="M15.5 12a9 9 0 0 1 2.5 1"/><circle cx="12" cy="18" r="1.2"/><path d="M3 3l18 18"/></svg>完全離線也能運作</h3><p>沒有帳號、沒有強制雲端、沒有廣告與 App 內追蹤，不設定同步也能在裝置上完整使用。</p></article></div>
+    </section>
+    <section class="task-why reveal" data-analytics-topic="task_webdav-notes_why" data-analytics-event="marketing_section_interest"><h2>為什麼要用檔案型 WebDAV，而不是封閉雲端？</h2><p>封閉雲端會把筆記綁死在帳號與訂閱上；把即時資料庫檔案丟上 WebDAV 又容易在同步時損壞。</p><p>InkLayer 同步的是普通檔案與只增不改的筆跡紀錄，你可以用任何工具備份整個資料夾，隨時換伺服器也不被鎖定。</p></section>
+    <section class="faq reveal" data-analytics-topic="task_webdav-notes_faq" data-analytics-event="marketing_section_interest">
+      <h2>常見問題</h2>
+      <details class="faq-item"><summary>哪一款手寫與 PDF 筆記 App 支援 WebDAV 同步？</summary><p>InkLayer 在 iPhone、iPad 與 Mac 支援直接透過 HTTPS WebDAV 同步 Markdown、原檔不變的 PDF、EPUB 與手寫筆跡紀錄，且不需要註冊帳號。</p></details><details class="faq-item"><summary>支援 Nextcloud、Synology、QNAP 或 UGREEN NAS 嗎？</summary><p>支援標準 HTTPS WebDAV 網址（請加上結尾斜線、注意資料夾大小寫與有效 TLS 憑證）。若在 Apple 裝置使用自簽憑證，需在系統設定開啟根憑證信任。</p></details><details class="faq-item"><summary>網頁版可以直接用 WebDAV 同步嗎？</summary><p>僅限允許瀏覽器跨域存取（CORS）與 WebDAV 方法的伺服器。若要跨瀏覽器同步，Google 雲端硬碟在所有支援的瀏覽器都能直接使用。</p></details><details class="faq-item"><summary>兩台裝置離線修改同一份筆記會怎樣？</summary><p>手寫筆跡會依操作 ID 合併不遺失；一般檔案發生衝突時會保留雙方版本，不會靜默覆蓋。</p></details>
+    </section>
+    
+    
+    <section class="task-related reveal">
+      <h2>InkLayer 的其他用法</h2>
+      <nav><a href="/online-notebook.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="task_webdav-notes">線上筆記本</a><a href="/pdf-annotator.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="task_webdav-notes">PDF 註記</a><a href="/epub-reader.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="task_webdav-notes">EPUB 閱讀器</a><a href="/windows.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="task_webdav-notes">Windows 與 Chromebook</a><a href="/vertical-chinese.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="vertical-chinese" data-analytics-placement="task_webdav-notes">中文直排</a><a href="/lecture-notes.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="lecture-notes" data-analytics-placement="task_webdav-notes">課堂錄音與 AI</a><a href="/goodnotes-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="task_webdav-notes">Goodnotes 替代方案</a><a href="/notability-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="task_webdav-notes">Notability 替代方案</a><a href="/obsidian-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="obsidian-alternative" data-analytics-placement="task_webdav-notes">Obsidian 與手寫</a></nav>
+    </section>
+    <section class="closing reveal" data-analytics-topic="task_webdav-notes_closing" data-analytics-event="marketing_section_interest">
+      <h2>現在就開始寫。</h2>
+      <p>開啟網頁版，或下載 iPhone、iPad 與 Mac 版。不需要帳號。</p>
+      <div class="cta-row"><a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="task_webdav-notes_closing" data-analytics-placement="task_webdav-notes_closing" data-analytics-cta-type="web_app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span>開啟網頁版</span></a><a class="store-badge" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="task_webdav-notes_closing" data-analytics-placement="task_webdav-notes_closing" data-analytics-cta-type="app_store"><img src="/assets/img/app-store-badge.svg" alt="在 App Store 下載" width="162" height="54"></a></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/index.zh-TW.html"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <span>© 2026 voidful</span>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">網頁版</a><a href="/mcp.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="mcp.zh-TW.html">AI 串接</a><a href="/privacy.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="privacy.zh-TW.html">隱私權政策</a><a href="/support.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">聯絡我們</a><a href="/webdav-notes/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
+    <nav class="footer-guides" aria-label="用法"><a href="/online-notebook.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">線上筆記本</a><a href="/pdf-annotator.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF 註記</a><a href="/epub-reader.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB 閱讀器</a><a href="/windows.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows 與 Chromebook</a><a href="/vertical-chinese.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="vertical-chinese" data-analytics-placement="footer">中文直排</a><a href="/webdav-notes.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="webdav-notes" data-analytics-placement="footer">WebDAV 與本機優先</a><a href="/lecture-notes.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="lecture-notes" data-analytics-placement="footer">課堂錄音與 AI</a><a href="/goodnotes-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="footer">Goodnotes 替代方案</a><a href="/notability-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="footer">Notability 替代方案</a><a href="/obsidian-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="obsidian-alternative" data-analytics-placement="footer">Obsidian 與手寫</a></nav>
+  </div>
+</footer>
+</body>
+</html>

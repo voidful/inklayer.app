@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant" data-page-type="task">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>上課錄音筆記 App：邊寫邊錄、筆跡回放、逐字稿與 AI 整理 | InkLayer</title>
+  <meta name="description" content="在投影片 PDF、畫布或筆記邊寫邊錄音，播放時筆跡同步回放，裝置端生成可搜尋逐字稿；也能在 Mac 透過 MCP 讓 Claude 或 ChatGPT 整理帶時間戳的重點筆記。">
+  <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1e1c" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://inklayer.app/lecture-notes.zh-TW.html">
+  <link rel="alternate" hreflang="en" href="https://inklayer.app/lecture-notes/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/lecture-notes.zh-TW.html">
+  <link rel="alternate" hreflang="x-default" href="https://inklayer.app/lecture-notes/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inklayer.app/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="InkLayer LLM summary" href="https://inklayer.app/llms.txt">
+  <link rel="icon" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkLayer">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="上課錄音筆記 App：邊寫邊錄、筆跡回放、逐字稿與 AI 整理 | InkLayer">
+  <meta property="og:description" content="在投影片 PDF、畫布或筆記邊寫邊錄音，播放時筆跡同步回放，裝置端生成可搜尋逐字稿；也能在 Mac 透過 MCP 讓 Claude 或 ChatGPT 整理帶時間戳的重點筆記。">
+  <meta property="og:url" content="https://inklayer.app/lecture-notes.zh-TW.html">
+  <meta property="og:image" content="https://inklayer.app/assets/img/og-zh.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="上課錄音筆記 App：邊寫邊錄、筆跡回放、逐字稿與 AI 整理 | InkLayer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="上課錄音筆記 App：邊寫邊錄、筆跡回放、逐字稿與 AI 整理 | InkLayer">
+  <meta name="twitter:description" content="在投影片 PDF、畫布或筆記邊寫邊錄音，播放時筆跡同步回放，裝置端生成可搜尋逐字稿；也能在 Mac 透過 MCP 讓 Claude 或 ChatGPT 整理帶時間戳的重點筆記。">
+  <meta name="twitter:image" content="https://inklayer.app/assets/img/og-zh.png">
+  <meta name="twitter:image:alt" content="上課錄音筆記 App：邊寫邊錄、筆跡回放、逐字稿與 AI 整理 | InkLayer">
+  <meta name="apple-itunes-app" content="app-id=6824608659">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/ga-config.js"></script>
+  <script src="/analytics.js" defer></script>
+  <script>
+if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+// Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
+addEventListener('DOMContentLoaded', () => {
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        seen.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
+});
+</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://inklayer.app/#organization","name":"voidful","url":"https://inklayer.app/","logo":{"@type":"ImageObject","url":"https://inklayer.app/apple-touch-icon.png","width":180,"height":180},"email":"support@eric-lam.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@eric-lam.com","url":"https://inklayer.app/support/","availableLanguage":["en","zh-Hant"]}},{"@type":"WebSite","@id":"https://inklayer.app/#website","name":"InkLayer","url":"https://inklayer.app/","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://inklayer.app/#organization"},"description":"Handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and Web. No account, no ads."},{"@type":"SoftwareApplication","@id":"https://inklayer.app/lecture-notes.zh-TW.html#software","name":"InkLayer","alternateName":"InkLayer — Layered Notes","url":"https://inklayer.app/lecture-notes.zh-TW.html","description":"在投影片 PDF、畫布或筆記邊寫邊錄音，播放時筆跡同步回放，裝置端生成可搜尋逐字稿；也能在 Mac 透過 MCP 讓 Claude 或 ChatGPT 整理帶時間戳的重點筆記。","applicationCategory":"ProductivityApplication","applicationSubCategory":"Note-taking, PDF Annotation, EPUB Reader","operatingSystem":"iOS, iPadOS, macOS, Web browser","image":"https://inklayer.app/assets/img/og-zh.png","screenshot":["https://inklayer.app/assets/img/mac-canvas-zh.webp","https://inklayer.app/assets/img/ipad-pdf-zh.webp","https://inklayer.app/assets/img/mac-note-zh.webp","https://inklayer.app/assets/img/ipad-canvas-zh.webp"],"downloadUrl":"https://apps.apple.com/app/id6824608659","installUrl":"https://inklayer.app/app/","sameAs":["https://apps.apple.com/app/id6824608659"],"softwareHelp":"https://inklayer.app/support.zh-TW.html","inLanguage":"zh-Hant","isAccessibleForFree":true,"featureList":["Non-destructive PDF and EPUB annotation with separate layers","Real Markdown notes with [[wikilinks]], backlinks, tags, LaTeX and graph view","JSON Canvas 1.0 infinite canvas and sidecar .ink/ handwriting logs","Vertical Chinese layout with Taiwan/Hong Kong variants and phrase conversion","Lecture recording with stroke-by-stroke ink replay and on-device transcripts","Local-first sync via iCloud Drive, Google Drive or HTTPS WebDAV","Slide decks with PowerPoint (.pptx) import/export and live audience Q&A (Plus)","Optional Mac MCP server for Claude desktop and ChatGPT Mac app (Plus)"],"offers":[{"@type":"Offer","name":"免費版","price":"0","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://inklayer.app/app/","description":"核心功能永久免費，最多可在 3 份文件內手寫。"},{"@type":"Offer","name":"InkLayer 終身版","price":"590","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://apps.apple.com/app/id6824608659","description":"一次買斷，永久解除 3 份手寫文件限制。"},{"@type":"Offer","name":"InkLayer Plus","price":"90","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://apps.apple.com/app/id6824608659","priceSpecification":{"@type":"UnitPriceSpecification","price":"90","priceCurrency":"TWD","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"MON"}},"description":"選購月訂閱，提供現場簡報互動連結、公開網頁發布與 Mac MCP AI 串接。"}],"publisher":{"@id":"https://inklayer.app/#organization"}},{"@type":"WebPage","@id":"https://inklayer.app/lecture-notes.zh-TW.html#webpage","url":"https://inklayer.app/lecture-notes.zh-TW.html","name":"上課錄音筆記 App：邊寫邊錄、筆跡回放、逐字稿與 AI 整理 | InkLayer","description":"在投影片 PDF、畫布或筆記邊寫邊錄音，播放時筆跡同步回放，裝置端生成可搜尋逐字稿；也能在 Mac 透過 MCP 讓 Claude 或 ChatGPT 整理帶時間戳的重點筆記。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://inklayer.app/#website"},"about":{"@id":"https://inklayer.app/lecture-notes.zh-TW.html#software"},"breadcrumb":{"@id":"https://inklayer.app/lecture-notes.zh-TW.html#breadcrumb"},"primaryImageOfPage":"https://inklayer.app/assets/img/ipad-canvas-zh.webp"},{"@type":"FAQPage","@id":"https://inklayer.app/lecture-notes.zh-TW.html#faq","mainEntity":[{"@type":"Question","name":"InkLayer 可以在寫講義 PDF 時同步錄音嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。在 iPhone 與 iPad 上的 PDF、畫布或筆記皆可邊寫邊錄，鎖定螢幕也不中斷，播放時筆跡會跟著聲音重現。"}},{"@type":"Question","name":"錄音逐字稿是在本機產生的嗎？","acceptedAnswer":{"@type":"Answer","text":"是的。逐字稿與即時字幕在裝置端產生；除非你主動在 Mac 透過 MCP 連接外部 AI 應用程式，否則錄音內容不會傳給 AI 服務。"}},{"@type":"Question","name":"可以讓 Claude 或 ChatGPT 幫我整理 InkLayer 錄音嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。在 Mac 上搭配 InkLayer Plus，即可透過本機 MCP 連接 Claude 桌面版或 ChatGPT Mac 版，讀取逐字稿與投影片並新增帶時間連結的筆記。"}},{"@type":"Question","name":"錄音和逐字稿需要訂閱 InkLayer Plus 嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。錄音、筆跡同步回放與裝置端逐字稿不需要訂閱；InkLayer Plus 僅用於 MCP AI 串接、現場簡報互動連結與公開網頁發布。"}}]},{"@type":"BreadcrumbList","@id":"https://inklayer.app/lecture-notes.zh-TW.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"InkLayer","item":"https://inklayer.app/index.zh-TW.html"},{"@type":"ListItem","position":2,"name":"課堂錄音與 AI","item":"https://inklayer.app/lecture-notes.zh-TW.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.zh-TW.html" data-analytics-click="nav_click" data-analytics-topic="brand"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <nav class="nav" aria-label="InkLayer"><a href="/index.zh-TW.html#features" data-analytics-click="nav_click" data-analytics-topic="features">功能</a><a href="/index.zh-TW.html#yours" data-analytics-click="nav_click" data-analytics-topic="yours">你的檔案</a><a href="/index.zh-TW.html#pricing" data-analytics-click="nav_click" data-analytics-topic="pricing">價格</a><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="header">網頁版</a><a href="/support.zh-TW.html" data-analytics-click="nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a class="lang" href="/lecture-notes/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
+    <a class="header-cta" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="header">免費下載</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero task-hero" data-analytics-topic="task_lecture-notes_hero" data-analytics-event="marketing_section_interest">
+    <div class="wrap">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/index.zh-TW.html">首頁</a> › <span>課堂錄音與 AI</span></nav>
+        <h1>邊寫邊錄，每一筆都能跟著聲音回放。</h1>
+        <p class="lede">在 PDF 講義、畫布或筆記裡同步錄音（iPhone 與 iPad 鎖定螢幕也不中斷），在裝置端生成逐字稿，也能選用 Mac 上的 Claude 或 ChatGPT 整理出連回時間點的筆記。</p>
+        <div class="cta-row"><a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="task_lecture-notes" data-analytics-placement="task_lecture-notes" data-analytics-cta-type="web_app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span>開啟網頁版</span></a><a class="store-badge" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="task_lecture-notes" data-analytics-placement="task_lecture-notes" data-analytics-cta-type="app_store"><img src="/assets/img/app-store-badge.svg" alt="在 App Store 下載" width="162" height="54"></a></div>
+      </div>
+      <div class="stage task-stage"><div class="tablet"><img src="/assets/img/ipad-canvas-zh.webp" alt="iPad 上的 InkLayer：結合講義 PDF、卡片與手繪心智圖的課堂畫布" width="1500" height="1125" fetchpriority="high" decoding="async"></div></div>
+    </div>
+  </section>
+  <div class="wrap">
+    
+    <section data-analytics-topic="task_lecture-notes_points" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal"><h2>從上課錄音到可複習的重點筆記</h2></div>
+      <div class="grid"><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>邊寫邊錄不中斷</h3><p>在 PDF、畫布或筆記中直接錄音，iPhone 與 iPad 鎖定螢幕也能持續錄製。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>筆跡與聲音同步回放</h3><p>重播錄音時手寫會一筆一筆同步重現；點選任一時間或筆跡即可立刻跳轉。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>裝置端逐字稿與字幕</h3><p>在裝置上產生可搜尋逐字稿與即時字幕，不需上傳錄音就能找回老師說過的重點。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>選用 Mac Claude 與 ChatGPT</h3><p>訂閱 InkLayer Plus 後，可透過本機 MCP 讓 Mac 版 Claude 或 ChatGPT 讀取逐字稿與投影片，整理筆記。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/><path d="M8.5 8.5h7M8.5 12h4"/></svg>連回時間點的引用</h3><p>整理出的重點可連回如 12:34 的錄音時間點，點開就能確認老師當時的原話與筆跡。</p></article><article class="tile reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>內建間隔複習</h3><p>把難題或重點標記為待複習，系統會在第 1、3、7、14 天自動帶回「今天複習」。</p></article></div>
+    </section>
+    <section class="task-why reveal" data-analytics-topic="task_lecture-notes_why" data-analytics-event="marketing_section_interest"><h2>預設隱私優先，需要時才交給 AI</h2><p>InkLayer 沒有內建會自動掃描筆記的雲端 AI。逐字稿在裝置端完成，Mac 的 Claude 與 ChatGPT 連線功能預設關閉。</p><p>只有你打開開關並提供私人網址時，同一台 Mac 上的 AI 應用程式才能讀取逐字稿並提案新增筆記，無法修改或刪除既有檔案。</p></section>
+    <section class="faq reveal" data-analytics-topic="task_lecture-notes_faq" data-analytics-event="marketing_section_interest">
+      <h2>常見問題</h2>
+      <details class="faq-item"><summary>InkLayer 可以在寫講義 PDF 時同步錄音嗎？</summary><p>可以。在 iPhone 與 iPad 上的 PDF、畫布或筆記皆可邊寫邊錄，鎖定螢幕也不中斷，播放時筆跡會跟著聲音重現。</p></details><details class="faq-item"><summary>錄音逐字稿是在本機產生的嗎？</summary><p>是的。逐字稿與即時字幕在裝置端產生；除非你主動在 Mac 透過 MCP 連接外部 AI 應用程式，否則錄音內容不會傳給 AI 服務。</p></details><details class="faq-item"><summary>可以讓 Claude 或 ChatGPT 幫我整理 InkLayer 錄音嗎？</summary><p>可以。在 Mac 上搭配 InkLayer Plus，即可透過本機 MCP 連接 Claude 桌面版或 ChatGPT Mac 版，讀取逐字稿與投影片並新增帶時間連結的筆記。</p></details><details class="faq-item"><summary>錄音和逐字稿需要訂閱 InkLayer Plus 嗎？</summary><p>不用。錄音、筆跡同步回放與裝置端逐字稿不需要訂閱；InkLayer Plus 僅用於 MCP AI 串接、現場簡報互動連結與公開網頁發布。</p></details>
+    </section>
+    
+    
+    <section class="task-related reveal">
+      <h2>InkLayer 的其他用法</h2>
+      <nav><a href="/online-notebook.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="task_lecture-notes">線上筆記本</a><a href="/pdf-annotator.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="task_lecture-notes">PDF 註記</a><a href="/epub-reader.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="task_lecture-notes">EPUB 閱讀器</a><a href="/windows.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="task_lecture-notes">Windows 與 Chromebook</a><a href="/vertical-chinese.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="vertical-chinese" data-analytics-placement="task_lecture-notes">中文直排</a><a href="/webdav-notes.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="webdav-notes" data-analytics-placement="task_lecture-notes">WebDAV 與本機優先</a><a href="/goodnotes-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="task_lecture-notes">Goodnotes 替代方案</a><a href="/notability-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="task_lecture-notes">Notability 替代方案</a><a href="/obsidian-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="obsidian-alternative" data-analytics-placement="task_lecture-notes">Obsidian 與手寫</a></nav>
+    </section>
+    <section class="closing reveal" data-analytics-topic="task_lecture-notes_closing" data-analytics-event="marketing_section_interest">
+      <h2>現在就開始寫。</h2>
+      <p>開啟網頁版，或下載 iPhone、iPad 與 Mac 版。不需要帳號。</p>
+      <div class="cta-row"><a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="task_lecture-notes_closing" data-analytics-placement="task_lecture-notes_closing" data-analytics-cta-type="web_app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span>開啟網頁版</span></a><a class="store-badge" href="https://apps.apple.com/app/id6824608659" data-analytics-click="cta_app_store_click" data-analytics-topic="task_lecture-notes_closing" data-analytics-placement="task_lecture-notes_closing" data-analytics-cta-type="app_store"><img src="/assets/img/app-store-badge.svg" alt="在 App Store 下載" width="162" height="54"></a></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/index.zh-TW.html"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
+    <span>© 2026 voidful</span>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">網頁版</a><a href="/mcp.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="mcp.zh-TW.html">AI 串接</a><a href="/privacy.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="privacy.zh-TW.html">隱私權政策</a><a href="/support.zh-TW.html" data-analytics-click="footer_nav_click" data-analytics-topic="support.zh-TW.html">支援</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">聯絡我們</a><a href="/lecture-notes/" hreflang="en" lang="en" data-analytics-click="language_switch" data-analytics-topic="en">English</a></nav>
+    <nav class="footer-guides" aria-label="用法"><a href="/online-notebook.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">線上筆記本</a><a href="/pdf-annotator.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF 註記</a><a href="/epub-reader.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB 閱讀器</a><a href="/windows.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows 與 Chromebook</a><a href="/vertical-chinese.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="vertical-chinese" data-analytics-placement="footer">中文直排</a><a href="/webdav-notes.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="webdav-notes" data-analytics-placement="footer">WebDAV 與本機優先</a><a href="/lecture-notes.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="lecture-notes" data-analytics-placement="footer">課堂錄音與 AI</a><a href="/goodnotes-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="footer">Goodnotes 替代方案</a><a href="/notability-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="footer">Notability 替代方案</a><a href="/obsidian-alternative.zh-TW.html" data-analytics-click="task_page_click" data-analytics-topic="obsidian-alternative" data-analytics-placement="footer">Obsidian 與手寫</a></nav>
+  </div>
+</footer>
+</body>
+</html>

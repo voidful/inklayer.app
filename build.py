@@ -12,6 +12,7 @@ the panel near the end lists what the latest version added.
 """
 
 import html
+from html.parser import HTMLParser
 import json
 import re
 import sys
@@ -131,7 +132,7 @@ COPY = {
         "other_lang": "zh-Hant",
         "suffix": "en",
         "title": "InkLayer — Handwriting, PDFs, EPUBs and notes on one canvas",
-        "description": "InkLayer puts handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and the Web. No account, no ads, no tracking.",
+        "description": "Handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and Web. No account, no ads.",
         "nav": [("#features", "Features"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/app/", "Web App"), ("/support/", "Support")],
         "cta": "Get InkLayer",
         "web_cta": "Open Web App",
@@ -198,11 +199,26 @@ COPY = {
             ("eink", "E-ink tablet mode", "Grayscale palette, high contrast and animations turned off so writing stays crisp on Android e-paper tablets."),
         ],
         "soon_badge": "Web update",
-        "soon_h2": "InkLayer 1.6.1",
+        "soon_h2": "InkLayer 1.8.0 (Web App)",
         "soon": [
-            ("PDF margin notes", "Add a note beside a passage and link it to another annotation, even on a different page."),
-            ("Reading scrapbook", "Collect your annotations and export them as a PDF, an interactive HTML file or an editable Markdown note."),
-            ("Writing on small screens", "The Add menu groups insertion tools together. Toolbar controls are easier to see in Dark Mode."),
+            ("Mixed canvas workflows", "Put PDFs, PowerPoint decks, EPUB books and handwriting on one infinite canvas with alternating highlighters and an eyedropper."),
+            ("Highlight-only eraser & pen handoff", "Erase highlights without touching ink beneath them, pan between pen strokes, and resume at your last writing position."),
+            ("Restored search positions", "Adjustable paper template spacing, smoother zoom writing, and the library returns to where you left off after searching."),
+        ],
+        "guides_h2": "Guides & comparisons",
+        "guides_p": "Pick the workflow you came for, read the open file format spec, or compare InkLayer honestly with Goodnotes, Notability and Obsidian.",
+        "guides_extra": [
+            ("/format/", "Open file format", "How Markdown, JSON Canvas, untouched PDFs and sidecar ink logs are stored."),
+            ("/mcp/", "Claude & ChatGPT (MCP)", "Set up local AI apps on Mac to turn lecture recordings into timestamped notes."),
+        ],
+        "faq_h2": "Frequently asked questions",
+        "faq": [
+            ("What is InkLayer?", "InkLayer is a local-first note-taking, PDF annotation and EPUB reading app by voidful. It combines handwriting layers, Markdown notes with wikilinks, JSON Canvas boards, slides and synced lecture audio in plain files you own."),
+            ("Is InkLayer free, and how much do Lifetime and Plus cost?", "Core tools—typing, PDF and EPUB reading, canvases, exports and iCloud, Google Drive or WebDAV sync—are free forever, with handwriting free in up to 3 documents. InkLayer Lifetime removes the handwriting limit with a one-time purchase (NT$590 in Taiwan). InkLayer Plus (NT$90/month, 7-day free trial) is optional for live audience slide links, hosted web page publishing and Mac MCP integration."),
+            ("Which platforms does InkLayer support?", "InkLayer is available natively for iPhone, iPad and Mac on the App Store, and in any modern browser at inklayer.app/app (installable as an app on Windows and Chromebook). Android native builds are currently in closed testing; Android users can use the Web App today."),
+            ("Does InkLayer require an account or upload my notes?", "No. There is no InkLayer account, no ads and no in-app analytics or tracking. Notes stay in an ordinary folder on your device until you choose to sync via iCloud Drive, your own Google Drive or your own HTTPS WebDAV server."),
+            ("Does InkLayer work with Obsidian or Goodnotes files?", "InkLayer uses real Markdown (.md) and JSON Canvas 1.0 (.canvas) files compatible with Obsidian, with handwriting kept beside them in sidecar .ink/ folders. From Goodnotes or Notability, export notes as PDFs and import them into InkLayer so new ink sits on its own layer."),
+            ("What makes InkLayer's Chinese support different?", "Notes, canvas cards, PDF text boxes and EPUB books all support vertical Chinese layout, with handwriting that rotates with the text, Taiwan and Hong Kong character variants, and phrase-level Simplified-to-Traditional conversion."),
         ],
         "pricing_h2": "Free to start. Upgrade only for what you need.",
         "pricing_p": "Every reading, note-taking and sync feature works free forever. Pick Lifetime to remove the 3-document handwriting cap once, or add InkLayer Plus for live talks and Mac AI.",
@@ -347,11 +363,26 @@ COPY = {
             ("eink", "電子紙平板模式", "關閉介面動畫並提高灰階對比，讓 Android 電子紙平板書寫更流暢清晰。"),
         ],
         "soon_badge": "網頁版更新",
-        "soon_h2": "InkLayer 1.6.1",
+        "soon_h2": "InkLayer 1.8.0（網頁版）",
         "soon": [
-            ("PDF 頁邊批註", "在段落旁寫下想法，再連到另一頁的批註，來回對照。"),
-            ("閱讀剪貼簿", "把批註集中整理，匯出成 PDF、可互動的 HTML，或能繼續編輯的 Markdown 筆記。"),
-            ("小螢幕書寫", "插入工具集中在「新增」選單。深色模式下，工具列按鈕也更容易辨識。"),
+            ("混合內容畫布流程", "在同一張無限畫布放上 PDF、PowerPoint 簡報、EPUB 電子書與手寫，並支援交替螢光筆與滴管吸色。"),
+            ("只擦螢光筆與書寫接續", "擦除螢光標記時不傷到底下手寫，兩筆之間可直接拖移畫布，並用小圓環回到上次落筆位置。"),
+            ("搜尋位置還原與紙張微調", "支援調整模板間距與更順暢的縮放書寫，結束搜尋後筆記庫會回到原本瀏覽的位置。"),
+        ],
+        "guides_h2": "用法指南與競品比較",
+        "guides_p": "依照你的使用情境快速了解 InkLayer、查看開放檔案格式規格，或比較 Goodnotes、Notability 與 Obsidian。",
+        "guides_extra": [
+            ("/format.zh-TW.html", "開放檔案格式", "了解 Markdown、JSON Canvas、不改動的 PDF 與附屬手寫檔如何儲存。"),
+            ("/mcp.zh-TW.html", "Claude 與 ChatGPT（MCP）", "在 Mac 設定本機 AI 應用程式，將上課錄音整理成帶時間戳的筆記。"),
+        ],
+        "faq_h2": "常見問題",
+        "faq": [
+            ("InkLayer 是什麼？", "InkLayer 是由 voidful 開發的本機優先筆記、PDF 標註與 EPUB 閱讀應用程式。它把圖層手寫、支援雙向連結的 Markdown、JSON Canvas 畫布、簡報與錄音筆跡同步整合在一起，並存成屬於你自己的普通檔案。"),
+            ("InkLayer 免費嗎？終身版與 InkLayer Plus 價格怎麼算？", "打字、PDF／EPUB 閱讀、畫布、匯出，以及 iCloud、Google 雲端硬碟或 WebDAV 同步永久免費，並可在最多 3 份文件內免費手寫。InkLayer 終身版採一次買斷（台灣 NT$590），解除手寫份數限制。InkLayer Plus（每月 NT$90，首 7 天免費）為選購訂閱，提供現場簡報觀眾互動連結、公開網頁發布與 Mac MCP AI 串接。"),
+            ("InkLayer 支援哪些平台？", "目前提供 iPhone、iPad 與 Mac 原生 App Store 版本，以及任何新版瀏覽器都能使用的網頁版（inklayer.app/app，在 Windows 與 Chromebook 可安裝成 App）。Android 原生版目前在封閉測試中，現階段可先透過網頁版使用。"),
+            ("需要註冊帳號嗎？我的筆記會被上傳嗎？", "不需要帳號，也沒有廣告或 App 內追蹤分析。筆記預設只存在裝置上的普通資料夾，只有在你自行啟用 iCloud 雲碟、Google 雲端硬碟或自己的 HTTPS WebDAV 伺服器時才會同步。"),
+            ("可以和 Obsidian 或 Goodnotes 一起使用或搬移嗎？", "InkLayer 使用真實的 Markdown（.md）與 JSON Canvas 1.0（.canvas）格式，可與 Obsidian 互通；手寫筆跡則存在旁邊的 .ink/ 附屬資料夾。Goodnotes 或 Notability 的筆記可匯出成 PDF 後匯入 InkLayer，新筆跡會獨立放在新圖層上。"),
+            ("InkLayer 的中文支援有什麼特色？", "Markdown 筆記、畫布卡片、PDF 文字框與 EPUB 電子書皆支援中文直排，手寫會跟著文字轉向；內建台灣與香港繁體字形，以及會連同慣用詞一併轉換的簡繁轉換（例如 軟件→軟體、視頻→影片）。"),
         ],
         "pricing_h2": "先免費開始，依你的使用情境選擇升級。",
         "pricing_p": "核心筆記與同步功能永久免費。需要無限文件手寫可一次買斷終身版；需要現場簡報互動、網頁發布與 Mac AI 串接可選 InkLayer Plus。",
@@ -456,12 +487,18 @@ def head(
 ) -> str:
     url = f"https://inklayer.app{path}"
     en_url = url if c["lang"] == "en" else f"https://inklayer.app{alternate}"
+    og_locale = "en_US" if c["lang"] == "en" else "zh_TW"
+    og_alt_locale = "zh_TW" if c["lang"] == "en" else "en_US"
+    og_image = f"https://inklayer.app/assets/img/og-{c['suffix']}.png"
     if indexable:
         links = (
-            f'<link rel="canonical" href="{url}">\n'
-            f'  <link rel="alternate" hreflang="{c['other_lang']}" href="https://inklayer.app{alternate}">\n'
-            f'  <link rel="alternate" hreflang="{c['lang']}" href="{url}">\n'
-            f'  <link rel="alternate" hreflang="x-default" href="{en_url}">'
+            '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n'
+            f'  <link rel="canonical" href="{url}">\n'
+            f'  <link rel="alternate" hreflang="{c["other_lang"]}" href="https://inklayer.app{alternate}">\n'
+            f'  <link rel="alternate" hreflang="{c["lang"]}" href="{url}">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{en_url}">\n'
+            '  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inklayer.app/sitemap.xml">\n'
+            '  <link rel="alternate" type="text/plain" title="InkLayer LLM summary" href="https://inklayer.app/llms.txt">'
         )
     else:
         links = '<meta name="robots" content="noindex">'
@@ -485,11 +522,21 @@ def head(
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InkLayer">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:locale:alternate" content="{og_alt_locale}">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="https://inklayer.app/assets/img/og-{c['suffix']}.png">
+  <meta property="og:image" content="{og_image}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{html.escape(title)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(description)}">
+  <meta name="twitter:image" content="{og_image}">
+  <meta name="twitter:image:alt" content="{html.escape(title)}">
   <meta name="apple-itunes-app" content="app-id=6824608659">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/ga-config.js"></script>
@@ -552,8 +599,21 @@ def web_cta(c: dict, placement: str = "hero") -> str:
     )
 
 
+IMG_DIMS = {
+    "mac-canvas": (2000, 1250),
+    "mac-note": (1600, 1000),
+    "ipad-pdf": (1500, 1125),
+    "ipad-canvas": (1500, 1125),
+    "ipad-library": (1500, 1125),
+    "iphone-pdf": (640, 1391),
+}
+
+
 def device(kind: str, src: str, alt: str) -> str:
-    img = f'<img src="/assets/img/{src}.webp" alt="{html.escape(alt)}" loading="lazy" decoding="async">'
+    base = src.rsplit("-", 1)[0]
+    dims = IMG_DIMS.get(base)
+    size_attr = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+    img = f'<img src="/assets/img/{src}.webp" alt="{html.escape(alt)}"{size_attr} loading="lazy" decoding="async">'
     if kind == "window":
         return f'<div class="window"><div class="bar"><i></i><i></i><i></i></div>{img}</div>'
     return f'<div class="tablet">{img}</div>'
@@ -638,6 +698,29 @@ def home(c: dict) -> str:
         f'<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"></th>{compare_headers}</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div>'
         f'</div>'
     )
+    guide_cards = [
+        (
+            task_path(p["slug"], c),
+            p[s]["kicker"],
+            p[s]["description"],
+            p["slug"],
+        )
+        for p in TASK_PAGES
+    ] + [
+        (href, label, desc, href.strip("/").replace(".zh-TW.html", ""))
+        for href, label, desc in c["guides_extra"]
+    ]
+    guides_html = "".join(
+        f'<a class="guide-card reveal" href="{html.escape(href)}" '
+        f'data-analytics-click="task_page_click" data-analytics-topic="{html.escape(slug)}" '
+        f'data-analytics-placement="home_guides">'
+        f'<strong>{html.escape(label)}</strong><span>{html.escape(desc)}</span></a>'
+        for href, label, desc, slug in guide_cards
+    )
+    home_faq_html = "".join(
+        f'<details class="faq-item"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
+        for q, a in c["faq"]
+    )
     return f"""{head(c, c['title'], c['description'], '/' if s == 'en' else '/index.zh-TW.html', c['other_file'], page_type='home', jsonld=home_jsonld(c))}
 <body>
 {header(c, True)}
@@ -680,6 +763,14 @@ def home(c: dict) -> str:
       <div class="plans">{''.join(plans)}</div>
       {compare_html}
       <p class="plans-note">{html.escape(c['plans_note'])}</p>
+    </section>
+    <section id="guides" data-analytics-topic="guides_hub" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal"><h2>{html.escape(c['guides_h2'])}</h2><p>{html.escape(c['guides_p'])}</p></div>
+      <div class="guides-grid">{guides_html}</div>
+    </section>
+    <section class="faq reveal" id="faq" data-analytics-topic="home_faq" data-analytics-event="marketing_section_interest">
+      <h2>{html.escape(c['faq_h2'])}</h2>
+      {home_faq_html}
     </section>
     <section class="closing reveal" data-analytics-topic="closing_cta" data-analytics-event="marketing_section_interest">
       {SCRIBBLE.replace('class="scribble"', 'class="scribble" style="left:-40px;top:20px"')}
@@ -730,10 +821,31 @@ def _annotate_legal_body(body: str, page_type: str) -> str:
     return re.sub(r"<h2[^>]*>(.*?)</h2>", _tag_heading, body, flags=re.S)
 
 
+LEGAL_META = {
+    ("format", "en"): "InkLayer open file format v1: ordinary folders with Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, layer metadata and append-only sidecar ink logs.",
+    ("format", "zh"): "InkLayer 開放檔案格式第 1 版：普通資料夾內的純 Markdown（.md）、JSON Canvas 1.0（.canvas）、不改動原檔的 PDF、圖層資訊與只增不改的手寫筆跡紀錄。",
+    ("privacy", "en"): "Read InkLayer's privacy policy: no account, no ads, no in-app analytics, local-first vaults, Google Drive & WebDAV sync, and purchase verification details.",
+    ("privacy", "zh"): "InkLayer 隱私權政策：不需要帳號、沒有廣告與 App 內追蹤，筆記庫存在本機；說明 Google 雲端硬碟、WebDAV 同步、購買驗證與網頁版分析。",
+    ("support", "en"): "Get help with InkLayer on iPhone, iPad, Mac and the Web: contact support, restore Lifetime or Plus purchases, cross-platform restore and refund guidance.",
+    ("support", "zh"): "InkLayer 使用支援（iPhone、iPad、Mac 與網頁版）：聯絡信箱、終身版與 Plus 恢復購買、跨平台還原與商店退款說明。",
+}
+
+LEGAL_DATES = {
+    "format": ("2026-11-04", "2026-11-04"),
+    "mcp": ("2026-11-13", "2026-11-30"),
+    "privacy": ("2026-10-20", "2026-12-01"),
+    "support": ("2026-10-20", "2026-12-01"),
+}
+
+
 def legal(source: str, c: dict, path: str, alternate: str, page_type: str) -> str:
     text = (PUBLISHED / source).read_text()
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1).strip()
-    description = re.search(r'<meta name="description" content="([^"]*)"', text)
+    description_match = re.search(r'<meta name="description" content="([^"]*)"', text)
+    description = LEGAL_META.get(
+        (page_type, c["suffix"]),
+        html.unescape(description_match.group(1)) if description_match else title,
+    )
     body = re.search(r"<main>(.*)</main>", text, re.S).group(1)
     body = re.sub(r'\s*<img src="inklayer_icon.png"[^>]*>', "", body, count=1)
     for a, b in LINKS:
@@ -741,14 +853,17 @@ def legal(source: str, c: dict, path: str, alternate: str, page_type: str) -> st
     left = re.findall(r'(?:href|src)="inklayer[^"]*"', body)
     assert not left, (source, left)
     body = _annotate_legal_body(body, page_type)
+    # Fix header/footer language switcher to link to this page's translated twin.
+    pc = dict(c, other_file=alternate)
     store_help = page_type in {"privacy", "support"}
     page_header = (
         f'<a class="skip" href="#main">{c["skip"]}</a>'
         '<header class="site-header"><div class="wrap"><span class="brand">'
         '<img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer'
-        '</span></div></header>' if store_help else header(c, False)
+        '</span></div></header>' if store_help else header(pc, False)
     )
-    return f"""{head(c, title, html.unescape(description.group(1)) if description else title, path, alternate, page_type=page_type)}
+    jsonld = legal_jsonld(c, path, title, description, page_type)
+    return f"""{head(pc, title, description, path, alternate, page_type=page_type, jsonld=jsonld)}
 <body>
 {page_header}
 <main id="main">
@@ -756,7 +871,7 @@ def legal(source: str, c: dict, path: str, alternate: str, page_type: str) -> st
     <article class="doc">{body}</article>
   </div>
 </main>
-{"" if store_help else footer(c)}
+{"" if store_help else footer(pc)}
 </body>
 </html>
 """
@@ -781,38 +896,214 @@ def task_links(c: dict, placement: str, skip: str = "") -> str:
     )
 
 
-def software_jsonld(c: dict, url: str, description: str) -> dict:
-    """What the app is. No ratings: the site has none it can show."""
+def org_node() -> dict:
     return {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "Organization",
+        "@id": f"{SITE_URL}/#organization",
+        "name": "voidful",
+        "url": f"{SITE_URL}/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": f"{SITE_URL}/apple-touch-icon.png",
+            "width": 180,
+            "height": 180,
+        },
+        "email": SUPPORT_EMAIL,
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": SUPPORT_EMAIL,
+            "url": f"{SITE_URL}/support/",
+            "availableLanguage": ["en", "zh-Hant"],
+        },
+    }
+
+
+def website_node() -> dict:
+    return {
+        "@type": "WebSite",
+        "@id": f"{SITE_URL}/#website",
         "name": "InkLayer",
+        "url": f"{SITE_URL}/",
+        "inLanguage": ["en", "zh-Hant"],
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+        "description": COPY["en"]["description"],
+    }
+
+
+def software_jsonld(c: dict, url: str, description: str) -> dict:
+    """What the app is, with accurate Free / Lifetime / Plus offers. No ratings."""
+    s = c["suffix"]
+    is_en = s == "en"
+    features = [
+        "Non-destructive PDF and EPUB annotation with separate layers",
+        "Real Markdown notes with [[wikilinks]], backlinks, tags, LaTeX and graph view",
+        "JSON Canvas 1.0 infinite canvas and sidecar .ink/ handwriting logs",
+        "Vertical Chinese layout with Taiwan/Hong Kong variants and phrase conversion",
+        "Lecture recording with stroke-by-stroke ink replay and on-device transcripts",
+        "Local-first sync via iCloud Drive, Google Drive or HTTPS WebDAV",
+        "Slide decks with PowerPoint (.pptx) import/export and live audience Q&A (Plus)",
+        "Optional Mac MCP server for Claude desktop and ChatGPT Mac app (Plus)",
+    ]
+    return {
+        "@type": "SoftwareApplication",
+        "@id": f"{url}#software",
+        "name": "InkLayer",
+        "alternateName": "InkLayer — Layered Notes",
         "url": url,
         "description": description,
         "applicationCategory": "ProductivityApplication",
+        "applicationSubCategory": "Note-taking, PDF Annotation, EPUB Reader",
         "operatingSystem": "iOS, iPadOS, macOS, Web browser",
-        "image": f"{SITE_URL}/assets/img/og-{c['suffix']}.png",
+        "image": f"{SITE_URL}/assets/img/og-{s}.png",
+        "screenshot": [
+            f"{SITE_URL}/assets/img/mac-canvas-{s}.webp",
+            f"{SITE_URL}/assets/img/ipad-pdf-{s}.webp",
+            f"{SITE_URL}/assets/img/mac-note-{s}.webp",
+            f"{SITE_URL}/assets/img/ipad-canvas-{s}.webp",
+        ],
         "downloadUrl": APP_STORE,
         "installUrl": f"{SITE_URL}/app/",
+        "sameAs": [APP_STORE],
+        "softwareHelp": f"{SITE_URL}/support/" if is_en else f"{SITE_URL}/support.zh-TW.html",
         "inLanguage": c["lang"],
         "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "publisher": {"@type": "Organization", "name": "voidful", "url": SITE_URL},
+        "featureList": features,
+        "offers": [
+            {
+                "@type": "Offer",
+                "name": "Free" if is_en else "免費版",
+                "price": "0",
+                "priceCurrency": "USD" if is_en else "TWD",
+                "availability": "https://schema.org/InStock",
+                "url": f"{SITE_URL}/app/",
+                "description": (
+                    "All core tools free forever; handwriting in up to 3 documents."
+                    if is_en
+                    else "核心功能永久免費，最多可在 3 份文件內手寫。"
+                ),
+            },
+            {
+                "@type": "Offer",
+                "name": "InkLayer Lifetime" if is_en else "InkLayer 終身版",
+                "price": "590",
+                "priceCurrency": "TWD",
+                "availability": "https://schema.org/InStock",
+                "url": APP_STORE,
+                "description": (
+                    "One-time purchase removing the 3-document handwriting limit forever."
+                    if is_en
+                    else "一次買斷，永久解除 3 份手寫文件限制。"
+                ),
+            },
+            {
+                "@type": "Offer",
+                "name": "InkLayer Plus",
+                "price": "90",
+                "priceCurrency": "TWD",
+                "availability": "https://schema.org/InStock",
+                "url": APP_STORE,
+                "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "90",
+                    "priceCurrency": "TWD",
+                    "referenceQuantity": {
+                        "@type": "QuantitativeValue",
+                        "value": 1,
+                        "unitCode": "MON",
+                    },
+                },
+                "description": (
+                    "Optional monthly subscription for live slide links, web publishing and Mac MCP AI."
+                    if is_en
+                    else "選購月訂閱，提供現場簡報互動連結、公開網頁發布與 Mac MCP AI 串接。"
+                ),
+            },
+        ],
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
     }
+
+
+def faq_node(url: str, items: list) -> dict:
+    return {
+        "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in items
+        ],
+    }
+
+
+def graph_jsonld(nodes: list) -> list:
+    return [{"@context": "https://schema.org", "@graph": nodes}]
 
 
 def home_jsonld(c: dict) -> list:
     url = SITE_URL + ("/" if c["suffix"] == "en" else "/index.zh-TW.html")
-    return [
-        {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "InkLayer",
-            "url": f"{SITE_URL}/",
-            "inLanguage": ["en", "zh-Hant"],
-        },
+    return graph_jsonld([
+        org_node(),
+        website_node(),
         software_jsonld(c, url, c["description"]),
+        {
+            "@type": "WebPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": c["title"],
+            "description": c["description"],
+            "inLanguage": c["lang"],
+            "isPartOf": {"@id": f"{SITE_URL}/#website"},
+            "about": {"@id": f"{url}#software"},
+            "primaryImageOfPage": f"{SITE_URL}/assets/img/og-{c['suffix']}.png",
+        },
+        faq_node(url, c["faq"]),
+    ])
+
+
+def legal_jsonld(c: dict, path: str, title: str, description: str, page_type: str) -> list:
+    url = SITE_URL + path
+    home_href = "/" if c["suffix"] == "en" else "/index.zh-TW.html"
+    pub_date, mod_date = LEGAL_DATES.get(page_type, ("2026-10-20", "2026-12-01"))
+    nodes = [
+        org_node(),
+        website_node(),
+        {
+            "@type": "BreadcrumbList",
+            "@id": f"{url}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "InkLayer", "item": SITE_URL + home_href},
+                {"@type": "ListItem", "position": 2, "name": title, "item": url},
+            ],
+        },
     ]
+    if page_type in {"format", "mcp"}:
+        nodes.append({
+            "@type": "TechArticle",
+            "@id": f"{url}#article",
+            "headline": title,
+            "description": description,
+            "url": url,
+            "inLanguage": c["lang"],
+            "datePublished": pub_date,
+            "dateModified": mod_date,
+            "author": {"@id": f"{SITE_URL}/#organization"},
+            "publisher": {"@id": f"{SITE_URL}/#organization"},
+            "mainEntityOfPage": url,
+            "image": f"{SITE_URL}/assets/img/og-{c['suffix']}.png",
+        })
+    else:
+        nodes.append({
+            "@type": "ContactPage" if page_type == "support" else "WebPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": title,
+            "description": description,
+            "inLanguage": c["lang"],
+            "dateModified": mod_date,
+            "isPartOf": {"@id": f"{SITE_URL}/#website"},
+            "breadcrumb": {"@id": f"{url}#breadcrumb"},
+        })
+    return graph_jsonld(nodes)
 
 
 def task_page(page: dict, c: dict) -> str:
@@ -825,25 +1116,32 @@ def task_page(page: dict, c: dict) -> str:
     # The language switch in the header and footer points at this page's twin.
     pc = dict(c, other_file=other)
     url = SITE_URL + path
-    jsonld = [
+    jsonld = graph_jsonld([
+        org_node(),
+        website_node(),
         software_jsonld(c, url, t["description"]),
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-                for q, a in t["faq"]
-            ],
+            "@type": "WebPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": t["title"],
+            "description": t["description"],
+            "inLanguage": c["lang"],
+            "isPartOf": {"@id": f"{SITE_URL}/#website"},
+            "about": {"@id": f"{url}#software"},
+            "breadcrumb": {"@id": f"{url}#breadcrumb"},
+            "primaryImageOfPage": f"{SITE_URL}/assets/img/{page['img']}-{s}.webp",
         },
+        faq_node(url, t["faq"]),
         {
-            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
+            "@id": f"{url}#breadcrumb",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "InkLayer", "item": SITE_URL + home_href},
                 {"@type": "ListItem", "position": 2, "name": t["kicker"], "item": url},
             ],
         },
-    ]
+    ])
     topic = f"task_{page['slug']}"
     tiles = "".join(
         f'<article class="tile reveal"><h3>{ICONS[i]}{html.escape(h)}</h3><p>{html.escape(p)}</p></article>'
@@ -937,13 +1235,272 @@ def task_page(page: dict, c: dict) -> str:
 """
 
 
-# --- Sitemap and robots ----------------------------------------------------------
+# --- Sitemap, robots, and llms.txt ----------------------------------------------
 
-ROBOTS = f"""User-agent: *
-Allow: /
-Disallow: /review/
-Sitemap: {SITE_URL}/sitemap.xml
-"""
+AI_BOTS = [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Bingbot",
+]
+
+# Keep /app/ and /viewer/ crawlable so crawlers see their <meta name="robots" content="noindex">.
+ROBOTS = (
+    "\n\n".join(
+        f"User-agent: {bot}\nAllow: /\nDisallow: /review/"
+        for bot in ["*", *AI_BOTS]
+    )
+    + f"\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    + f"# LLM index: {SITE_URL}/llms.txt\n"
+)
+
+
+class _HtmlToMarkdown(HTMLParser):
+    """Minimal, deterministic HTML-to-Markdown converter for published doc pages."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.out: list[str] = []
+        self._skip = 0
+        self._in_pre = False
+        self._in_code = False
+        self._list_kind: list[str] = []
+        self._ol_count: list[int] = []
+        self._href = ""
+        self._link_text: list[str] = []
+
+    def _emit(self, text: str) -> None:
+        if self._href:
+            self._link_text.append(text)
+        else:
+            self.out.append(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = dict(attrs)
+        if tag in {"script", "style", "svg"} or (tag == "nav" and "language-links" in (a.get("class") or "")):
+            self._skip += 1
+            return
+        if self._skip:
+            return
+        if tag in {"h1", "h2", "h3"}:
+            self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+        elif tag == "p":
+            self.out.append("\n\n")
+        elif tag == "br":
+            self.out.append("\n")
+        elif tag == "pre":
+            self._in_pre = True
+            self.out.append("\n\n```\n")
+        elif tag == "code" and not self._in_pre:
+            self._in_code = True
+            self._emit("`")
+        elif tag == "strong":
+            self._emit("**")
+        elif tag == "ul":
+            self._list_kind.append("ul")
+            self.out.append("\n")
+        elif tag == "ol":
+            self._list_kind.append("ol")
+            self._ol_count.append(0)
+            self.out.append("\n")
+        elif tag == "li":
+            if self._list_kind and self._list_kind[-1] == "ol":
+                self._ol_count[-1] += 1
+                self.out.append(f"\n{self._ol_count[-1]}. ")
+            else:
+                self.out.append("\n- ")
+        elif tag == "a":
+            href = a.get("href") or ""
+            for old, new in LINKS:
+                if f'href="{href}"' == old:
+                    href = re.search(r'href="([^"]+)"', new).group(1)
+                    break
+            if href.startswith("/"):
+                href = SITE_URL + href
+            self._href = href
+            self._link_text = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script", "style", "svg", "nav"} and self._skip:
+            if tag in {"script", "style", "svg"} or tag == "nav":
+                self._skip -= 1
+                return
+        if self._skip:
+            return
+        if tag in {"h1", "h2", "h3", "p"}:
+            self.out.append("\n")
+        elif tag == "pre":
+            self._in_pre = False
+            self.out.append("\n```\n")
+        elif tag == "code" and self._in_code:
+            self._in_code = False
+            self._emit("`")
+        elif tag == "strong":
+            self._emit("**")
+        elif tag == "ul" and self._list_kind:
+            self._list_kind.pop()
+            self.out.append("\n")
+        elif tag == "ol" and self._list_kind:
+            self._list_kind.pop()
+            if self._ol_count:
+                self._ol_count.pop()
+            self.out.append("\n")
+        elif tag == "a" and self._href:
+            label = "".join(self._link_text).strip()
+            href = self._href
+            self._href = ""
+            self._link_text = []
+            if label and href and not href.startswith("#"):
+                self.out.append(f"[{label}]({href})")
+            elif label:
+                self.out.append(label)
+
+    def handle_data(self, data: str) -> None:
+        if self._skip:
+            return
+        if self._in_pre:
+            self._emit(data)
+        else:
+            collapsed = re.sub(r"\s+", " ", data)
+            self._emit(collapsed)
+
+    def markdown(self) -> str:
+        text = "".join(self.out)
+        text = re.sub(r"[ \t]+\n", "\n", text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
+
+def _published_markdown(source: str) -> str:
+    path = PUBLISHED / source
+    if not path.exists():
+        return ""
+    raw = path.read_text()
+    match = re.search(r"<main>(.*)</main>", raw, re.S)
+    body = match.group(1) if match else raw
+    body = re.sub(r'\s*<img src="inklayer_icon.png"[^>]*>', "", body)
+    parser = _HtmlToMarkdown()
+    parser.feed(body)
+    return parser.markdown()
+
+
+def llms_txt() -> str:
+    en_guides = [
+        p for p in TASK_PAGES if "rows" not in p["en"]
+    ]
+    en_compares = [
+        p for p in TASK_PAGES if "rows" in p["en"]
+    ]
+    lines = [
+        "# InkLayer",
+        "",
+        "> InkLayer (by voidful, https://inklayer.app/) is a local-first note-taking, PDF annotation and EPUB reading app that puts handwriting layers, Markdown notes ([[wikilinks]], backlinks, LaTeX, graph view), JSON Canvas 1.0 boards and slide decks in ordinary files you own. Available on iPhone, iPad and Mac (App Store ID 6824608659), and in any modern browser at https://inklayer.app/app/ with no account, no ads and no in-app tracking.",
+        "",
+        "## Quick facts",
+        "",
+        f"- Official site (English): {SITE_URL}/",
+        f"- Official site (Traditional Chinese / 繁體中文): {SITE_URL}/index.zh-TW.html",
+        f"- Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): {SITE_URL}/app/",
+        f"- App Store (iPhone, iPad, Mac; universal purchase): {APP_STORE}",
+        "- Android: native app is currently in closed testing; use the Web App in any modern browser today.",
+        "- Pricing: Core tools free forever (handwriting free in up to 3 documents). InkLayer Lifetime: NT$590 one-time in Taiwan (removes handwriting cap forever). InkLayer Plus: NT$90/month optional (7-day free trial; live audience slide links, hosted web page publishing, Mac MCP AI integration).",
+        "- Privacy: No InkLayer account, no ads, no in-app analytics or tracking. On-device handwriting recognition, transcripts and translation. Optional sync via iCloud Drive, user's own Google Drive or user's own HTTPS WebDAV server (browser WebDAV requires server CORS).",
+        "- File format: Real Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, and sidecar .ink/ append-only stroke logs.",
+        f"- Support contact: {SUPPORT_EMAIL}",
+        f"- Full machine-readable reference: {SITE_URL}/llms-full.txt",
+        "",
+        "## Core pages & technical docs",
+        "",
+        f"- [Home (English)]({SITE_URL}/): Overview, features, pricing tiers and FAQ.",
+        f"- [首頁（繁體中文）]({SITE_URL}/index.zh-TW.html): 產品總覽、功能介紹、方案價格與常見問題。",
+        f"- [Open File Format Specification]({SITE_URL}/format/): Library folder layout, Markdown, JSON Canvas 1.0, layers and append-only ink log schema.",
+        f"- [開放檔案格式規格]({SITE_URL}/format.zh-TW.html): 筆記庫資料夾結構、Markdown、JSON Canvas 1.0、圖層與手寫紀錄格式。",
+        f"- [Claude & ChatGPT Setup (Mac MCP)]({SITE_URL}/mcp/): Connect Claude desktop or ChatGPT Mac app over local MCP (InkLayer Plus).",
+        f"- [Claude 與 ChatGPT 設定指南（Mac MCP）]({SITE_URL}/mcp.zh-TW.html): 在 Mac 透過本機 MCP 連接 Claude 或 ChatGPT。",
+        "",
+        "## Workflow guides",
+        "",
+    ]
+    for p in en_guides:
+        lines.append(f"- [{p['en']['kicker']}]({SITE_URL}/{p['slug']}/): {p['en']['description']}")
+        lines.append(f"- [{p['zh']['kicker']}]({SITE_URL}/{p['slug']}.zh-TW.html): {p['zh']['description']}")
+    lines += ["", "## Comparisons", ""]
+    for p in en_compares:
+        lines.append(f"- [{p['en']['kicker']}]({SITE_URL}/{p['slug']}/): {p['en']['description']}")
+        lines.append(f"- [{p['zh']['kicker']}]({SITE_URL}/{p['slug']}.zh-TW.html): {p['zh']['description']}")
+    lines += [
+        "",
+        "## Legal & support",
+        "",
+        f"- [Privacy Policy]({SITE_URL}/privacy/): {LEGAL_META[('privacy', 'en')]}",
+        f"- [隱私權政策]({SITE_URL}/privacy.zh-TW.html): {LEGAL_META[('privacy', 'zh')]}",
+        f"- [Support & Refunds]({SITE_URL}/support/): {LEGAL_META[('support', 'en')]}",
+        f"- [支援與退款]({SITE_URL}/support.zh-TW.html): {LEGAL_META[('support', 'zh')]}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def llms_full_txt() -> str:
+    parts = [llms_txt().rstrip()]
+    for key, label in [("en", "English"), ("zh", "Traditional Chinese (繁體中文)")]:
+        c = COPY[key]
+        parts.append(f"\n---\n\n# Product Overview — {label}\n")
+        parts.append(f"Title: {c['title']}\n\n{c['description']}\n\n{c['lede']}")
+        parts.append("\n## Core Features\n")
+        for f in c["features"]:
+            h2_plain = re.sub(r"<[^>]+>", "", f["h2"])
+            parts.append(f"### {f['kicker']} — {h2_plain}\n{f['p']}\n" + "\n".join(f"- {x}" for x in f["checks"]))
+        parts.append(f"\n## {c['grid_h2']}\n" + "\n".join(f"- **{e[1]}**: {e[2]}" for e in c["grid"]))
+        parts.append(f"\n## {c['soon_badge']}: {c['soon_h2']}\n" + "\n".join(f"- **{h}**: {p}" for h, p in c["soon"]))
+        parts.append(f"\n## Pricing\n{c['pricing_p']}\n")
+        for plan in c["plans"]:
+            parts.append(f"### {plan['name']} ({plan['price']})\n{plan['fit']}\n" + "\n".join(f"- {x}" for x in plan["items"]))
+        parts.append("\n| Feature | " + " | ".join(c["compare_cols"]) + " |\n| --- | --- | --- | --- |")
+        for row in c["compare_rows"]:
+            parts.append("| " + " | ".join(row) + " |")
+        parts.append(f"\n## {c['faq_h2']}\n")
+        for q, a in c["faq"]:
+            parts.append(f"### {q}\n{a}\n")
+
+    for p in TASK_PAGES:
+        for key in ("en", "zh"):
+            t = p[key]
+            url = SITE_URL + task_path(p["slug"], COPY[key])
+            parts.append(f"\n---\n\n# {t['title']}\nURL: {url}\n\n{t['lede']}\n")
+            if "rows" in t:
+                parts.append(f"## {t['compare_h2']}\n| Aspect | " + " | ".join(t["cols"]) + " |\n| --- | --- | --- |")
+                for aspect, col_a, col_b in t["rows"]:
+                    parts.append(f"| {aspect} | {col_a} | {col_b} |")
+            parts.append(f"\n## {t['points_h2']}\n" + "\n".join(f"- **{h}**: {d}" for _, h, d in t["points"]))
+            if "why" in t:
+                parts.append(f"\n## {t['why_h2']}\n" + "\n\n".join(t["why"]))
+            if "fair" in t:
+                parts.append(f"\n## {t['fair_h2']}\n" + "\n".join(f"- {x}" for x in t["fair"]))
+            parts.append("\n## FAQ\n")
+            for q, a in t["faq"]:
+                parts.append(f"### {q}\n{a}\n")
+            if "disclaimer" in t:
+                parts.append(t["disclaimer"].format(checked=p["checked"]))
+
+    for source, label, url in [
+        ("inklayer_format.html", "Open File Format (English)", f"{SITE_URL}/format/"),
+        ("inklayer_format_zh-TW.html", "Open File Format (繁體中文)", f"{SITE_URL}/format.zh-TW.html"),
+        ("inklayer_mcp.html", "Claude & ChatGPT MCP Guide (English)", f"{SITE_URL}/mcp/"),
+        ("inklayer_mcp_zh-TW.html", "Claude & ChatGPT MCP Guide (繁體中文)", f"{SITE_URL}/mcp.zh-TW.html"),
+    ]:
+        md = _published_markdown(source)
+        if md:
+            parts.append(f"\n---\n\n# {label}\nURL: {url}\n\n{md}\n")
+
+    return "\n\n".join(parts).strip() + "\n"
 
 
 def sitemap_pairs() -> list:
@@ -1024,6 +1581,8 @@ def main() -> None:
         write(f"{page['slug']}.zh-TW.html", task_page(page, zh))
     write("sitemap.xml", sitemap())
     write("robots.txt", ROBOTS)
+    write("llms.txt", llms_txt())
+    write("llms-full.txt", llms_full_txt())
     print("built", SITE)
 
 
