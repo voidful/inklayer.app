@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://inklayer.app/support/">
   <link rel="alternate" hreflang="zh-Hant" href="https://inklayer.app/support.zh-TW.html">
   <link rel="alternate" hreflang="en" href="https://inklayer.app/support/">
+  <link rel="alternate" hreflang="x-default" href="https://inklayer.app/support/">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -25,6 +26,8 @@
   <script src="/analytics.js" defer></script>
   <script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+// Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
 addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {

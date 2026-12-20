@@ -12,9 +12,13 @@ the panel near the end lists what the latest version added.
 """
 
 import html
+import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
+
+from pages import TASK_PAGES, TASK_UI
 
 SITE = Path(__file__).resolve().parent
 PUBLISHED = Path(
@@ -54,6 +58,15 @@ ICONS = {
     "book": icon('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 21z"/>'),
     "vertical": icon('<path d="M17 5v14M17 19l-2.5-2.5M17 19l2.5-2.5"/><path d="M7 5h6M10 5v14M7.5 10.5h5"/>'),
     "flow": icon('<rect x="3" y="4" width="7" height="5" rx="1.2"/><rect x="14" y="15" width="7" height="5" rx="1.2"/><path d="M10 6.5h4a2 2 0 0 1 2 2V15"/>'),
+    "pdf": icon('<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><path d="M8.5 13c2-2.5 3.5 1.5 5.5-1s2.5 1 3 0"/>'),
+    "canvas": icon('<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M13 7h4a2 2 0 0 1 2 2v2"/><path d="M11 17H7a2 2 0 0 1-2-2v-2"/>'),
+    "install": icon('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7.5v6"/><path d="M9.5 11l2.5 2.5 2.5-2.5"/><path d="M8 20.5h8"/>'),
+    "layers": icon('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>'),
+    "note": icon('<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/><path d="M8.5 8.5h7M8.5 12h4"/>'),
+    "search": icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
+    "variants": icon('<path d="M4 6h8M8 4v2M5.5 6c.5 3 2.5 5.5 6 7"/><path d="M10.5 6c-.7 3-2.6 5.5-6 7"/><path d="M13 20l3.5-9 3.5 9M14.3 17h4.4"/>'),
+    "audio": icon('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
+    "library": icon('<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M16.5 5.2l3.3-.9 3 15-3.3.9z" transform="translate(-1.5 0)"/>'),
     "ai": icon('<path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>'),
 }
 
@@ -414,6 +427,8 @@ COPY = {
 
 SCRIPT = """<script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+// Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
 addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {
@@ -436,8 +451,26 @@ def head(
     path: str,
     alternate: str,
     page_type: str = "page",
+    jsonld: list | None = None,
+    indexable: bool = True,
 ) -> str:
     url = f"https://inklayer.app{path}"
+    en_url = url if c["lang"] == "en" else f"https://inklayer.app{alternate}"
+    if indexable:
+        links = (
+            f'<link rel="canonical" href="{url}">\n'
+            f'  <link rel="alternate" hreflang="{c['other_lang']}" href="https://inklayer.app{alternate}">\n'
+            f'  <link rel="alternate" hreflang="{c['lang']}" href="{url}">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{en_url}">'
+        )
+    else:
+        links = '<meta name="robots" content="noindex">'
+    ld = "".join(
+        '\n  <script type="application/ld+json">'
+        + json.dumps(item, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        + "</script>"
+        for item in (jsonld or [])
+    )
     return f"""<!doctype html>
 <html lang="{c['lang']}" data-page-type="{page_type}">
 <head>
@@ -447,9 +480,7 @@ def head(
   <meta name="description" content="{html.escape(description)}">
   <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1a1e1c" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="{c['other_lang']}" href="https://inklayer.app{alternate}">
-  <link rel="alternate" hreflang="{c['lang']}" href="{url}">
+  {links}
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -463,7 +494,7 @@ def head(
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/ga-config.js"></script>
   <script src="/analytics.js" defer></script>
-  {SCRIPT}
+  {SCRIPT}{ld}
 </head>"""
 
 
@@ -502,6 +533,7 @@ def footer(c: dict) -> str:
     <a class="brand" href="{'/' if c['suffix'] == 'en' else '/index.zh-TW.html'}"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
     <nav aria-label="Footer">{links}<a href="{c['other_file']}" hreflang="{c['other_lang']}" lang="{c['other_lang']}" data-analytics-click="language_switch" data-analytics-topic="{html.escape(c['other_lang'])}">{c['other_label']}</a></nav>
+    <nav class="footer-guides" aria-label="{'Guides' if c['suffix'] == 'en' else '用法'}">{task_links(c, 'footer')}</nav>
   </div>
 </footer>"""
 
@@ -606,7 +638,7 @@ def home(c: dict) -> str:
         f'<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"></th>{compare_headers}</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div>'
         f'</div>'
     )
-    return f"""{head(c, c['title'], c['description'], '/' if s == 'en' else '/index.zh-TW.html', c['other_file'], page_type='home')}
+    return f"""{head(c, c['title'], c['description'], '/' if s == 'en' else '/index.zh-TW.html', c['other_file'], page_type='home', jsonld=home_jsonld(c))}
 <body>
 {header(c, True)}
 <main id="main">
@@ -730,6 +762,198 @@ def legal(source: str, c: dict, path: str, alternate: str, page_type: str) -> st
 """
 
 
+# --- Task pages: one page per search intent -------------------------------------
+
+SITE_URL = "https://inklayer.app"
+
+
+def task_path(slug: str, c: dict) -> str:
+    return f"/{slug}/" if c["suffix"] == "en" else f"/{slug}.zh-TW.html"
+
+
+def task_links(c: dict, placement: str, skip: str = "") -> str:
+    return "".join(
+        f'<a href="{task_path(p["slug"], c)}" data-analytics-click="task_page_click" '
+        f'data-analytics-topic="{p["slug"]}" data-analytics-placement="{placement}">'
+        f'{html.escape(p[c["suffix"]]["kicker"])}</a>'
+        for p in TASK_PAGES
+        if p["slug"] != skip
+    )
+
+
+def software_jsonld(c: dict, url: str, description: str) -> dict:
+    """What the app is. No ratings: the site has none it can show."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "InkLayer",
+        "url": url,
+        "description": description,
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "iOS, iPadOS, macOS, Web browser",
+        "image": f"{SITE_URL}/assets/img/og-{c['suffix']}.png",
+        "downloadUrl": APP_STORE,
+        "installUrl": f"{SITE_URL}/app/",
+        "inLanguage": c["lang"],
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": "voidful", "url": SITE_URL},
+    }
+
+
+def home_jsonld(c: dict) -> list:
+    url = SITE_URL + ("/" if c["suffix"] == "en" else "/index.zh-TW.html")
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "InkLayer",
+            "url": f"{SITE_URL}/",
+            "inLanguage": ["en", "zh-Hant"],
+        },
+        software_jsonld(c, url, c["description"]),
+    ]
+
+
+def task_page(page: dict, c: dict) -> str:
+    s = c["suffix"]
+    t = page[s]
+    ui = TASK_UI[s]
+    path = task_path(page["slug"], c)
+    other = task_path(page["slug"], COPY["zh" if s == "en" else "en"])
+    home_href = "/" if s == "en" else "/index.zh-TW.html"
+    # The language switch in the header and footer points at this page's twin.
+    pc = dict(c, other_file=other)
+    url = SITE_URL + path
+    jsonld = [
+        software_jsonld(c, url, t["description"]),
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in t["faq"]
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "InkLayer", "item": SITE_URL + home_href},
+                {"@type": "ListItem", "position": 2, "name": t["kicker"], "item": url},
+            ],
+        },
+    ]
+    tiles = "".join(
+        f'<article class="tile reveal"><h3>{ICONS[i]}{html.escape(h)}</h3><p>{html.escape(p)}</p></article>'
+        for i, h, p in t["points"]
+    )
+    why = "".join(f"<p>{html.escape(p)}</p>" for p in t["why"])
+    faq = "".join(
+        f'<details class="faq-item"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
+        for q, a in t["faq"]
+    )
+    media = device(page["device"], f"{page['img']}-{s}", t["alt"]).replace(' loading="lazy"', ' fetchpriority="high"')
+    topic = f"task_{page['slug']}"
+    return f"""{head(pc, t['title'], t['description'], path, other, page_type='task', jsonld=jsonld)}
+<body>
+{header(pc, False)}
+<main id="main">
+  <section class="hero task-hero" data-analytics-topic="{topic}_hero" data-analytics-event="marketing_section_interest">
+    <div class="wrap">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{home_href}">{html.escape(ui['home'])}</a> › <span>{html.escape(t['kicker'])}</span></nav>
+        <h1>{html.escape(t['h1'])}</h1>
+        <p class="lede">{html.escape(t['lede'])}</p>
+        <div class="cta-row">{web_cta(c, topic)}{badge(c, topic)}</div>
+      </div>
+      <div class="stage task-stage">{media}</div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section data-analytics-topic="{topic}_points" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal"><h2>{html.escape(t['points_h2'])}</h2></div>
+      <div class="grid">{tiles}</div>
+    </section>
+    <section class="task-why reveal" data-analytics-topic="{topic}_why" data-analytics-event="marketing_section_interest">
+      <h2>{html.escape(t['why_h2'])}</h2>
+      {why}
+    </section>
+    <section class="faq reveal" data-analytics-topic="{topic}_faq" data-analytics-event="marketing_section_interest">
+      <h2>{html.escape(ui['faq_h2'])}</h2>
+      {faq}
+    </section>
+    <section class="task-related reveal">
+      <h2>{html.escape(ui['related_h2'])}</h2>
+      <nav>{task_links(c, topic, skip=page['slug'])}</nav>
+    </section>
+    <section class="closing reveal" data-analytics-topic="{topic}_closing" data-analytics-event="marketing_section_interest">
+      <h2>{html.escape(ui['closing_h2'])}</h2>
+      <p>{html.escape(ui['closing_p'])}</p>
+      <div class="cta-row">{web_cta(c, topic + '_closing')}{badge(c, topic + '_closing')}</div>
+    </section>
+  </div>
+</main>
+{footer(pc)}
+</body>
+</html>
+"""
+
+
+# --- Sitemap and robots ----------------------------------------------------------
+
+ROBOTS = f"""User-agent: *
+Allow: /
+Disallow: /review/
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+
+
+def sitemap_pairs() -> list:
+    pairs = [
+        ("/", "/index.zh-TW.html"),
+        ("/privacy/", "/privacy.zh-TW.html"),
+        ("/support/", "/support.zh-TW.html"),
+        ("/format/", "/format.zh-TW.html"),
+        ("/mcp/", "/mcp.zh-TW.html"),
+    ]
+    pairs += [(f"/{p['slug']}/", f"/{p['slug']}.zh-TW.html") for p in TASK_PAGES]
+    return pairs
+
+
+def _file_for(path: str) -> Path:
+    return SITE / (path.lstrip("/") + "index.html" if path.endswith("/") else path.lstrip("/"))
+
+
+def lastmod(path: str) -> str:
+    """The date the page last changed in Git, or today if it changes now."""
+    import subprocess
+
+    rel = str(_file_for(path).relative_to(SITE))
+    run = lambda *a: subprocess.run(["git", *a], cwd=SITE, capture_output=True, text=True).stdout.strip()
+    if run("status", "--porcelain", "--", rel):
+        return date.today().isoformat()
+    return run("log", "-1", "--format=%cs", "--", rel) or date.today().isoformat()
+
+
+def sitemap() -> str:
+    urls = []
+    for en_path, zh_path in sitemap_pairs():
+        alts = (
+            f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}{en_path}"/>'
+            f'<xhtml:link rel="alternate" hreflang="zh-Hant" href="{SITE_URL}{zh_path}"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}{en_path}"/>'
+        )
+        for path in (en_path, zh_path):
+            urls.append(f"  <url><loc>{SITE_URL}{path}</loc><lastmod>{lastmod(path)}</lastmod>{alts}</url>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+
+
 def write(path: str, content: str) -> None:
     target = SITE / path
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -758,11 +982,16 @@ def main() -> None:
     if (PUBLISHED / "inklayer_mcp_zh-TW.html").exists():
         write("mcp.zh-TW.html", legal("inklayer_mcp_zh-TW.html", zh, "/mcp.zh-TW.html", "/mcp/", "mcp"))
     write("404.html", legal_404(en))
+    for page in TASK_PAGES:
+        write(f"{page['slug']}/index.html", task_page(page, en))
+        write(f"{page['slug']}.zh-TW.html", task_page(page, zh))
+    write("sitemap.xml", sitemap())
+    write("robots.txt", ROBOTS)
     print("built", SITE)
 
 
 def legal_404(c: dict) -> str:
-    return f"""{head(c, 'Page not found — InkLayer', 'This page does not exist.', '/404.html', '/', page_type='not_found')}
+    return f"""{head(c, 'Page not found — InkLayer', 'This page does not exist.', '/404.html', '/', page_type='not_found', indexable=False)}
 <body>
 {header(c, False)}
 <main id="main">

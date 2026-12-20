@@ -14,6 +14,8 @@ python3 build.py [path/to/InkLayer/store_assets/public_web/published]
 | `/privacy/` (alias `privacy.html`), `/privacy.zh-TW.html` | Privacy Policy |
 | `/support/` (alias `support.html`), `/support.zh-TW.html` | Support |
 | `/404.html` | Not found |
+| `/online-notebook/`, `/pdf-annotator/`, `/epub-reader/`, `/windows/` (and `*.zh-TW.html`) | Task pages, one per search intent, from the copy in `pages.py` |
+| `/sitemap.xml`, `/robots.txt` | Generated, with `hreflang` alternates and `lastmod` from Git |
 
 The privacy and support pages take their text from the InkLayer repository's
 `store_assets/public_web/published/` (the pages the App Store links to) and
@@ -24,3 +26,8 @@ version's features stay under "In InkLayer 1.1". Images in `assets/img/` come
 from the App Store screenshots (`cwebp`); `og-*.png` are the social cards.
 Plain HTML and CSS, readable without JavaScript; motion respects
 "Reduce Motion".
+
+People rarely search for "InkLayer" (the name is shared with other
+products). The task pages answer what they do search for, carry
+`SoftwareApplication`, `FAQPage` and `BreadcrumbList` structured data, and
+link to the Web App. Add a page by adding an entry to `TASK_PAGES`.
