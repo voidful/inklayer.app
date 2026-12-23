@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#243B35">
+  <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1C19" media="(prefers-color-scheme: dark)">
   <title>InkLayer Offline</title>
   <script src="ga-config.js"></script>
   <script src="analytics.js" defer></script>
   <style>
     :root {
       color-scheme: light dark;
-      --background: #f4f6f1;
-      --text: #202521;
-      --muted: #5d6860;
-      --accent: #2f7558;
-      --border: #9aa49b;
+      --background: #FAF8F3;
+      --surface: #FFFDF9;
+      --text: #24221E;
+      --muted: #635E54;
+      --accent: #3C6553;
+      --border: #E0DACD;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #0b1115;
-        --text: #f4f6f1;
-        --muted: #b3bdb4;
-        --accent: #69c49b;
-        --border: #435049;
+        --background: #1D1C19;
+        --surface: #262421;
+        --text: #EDEAE2;
+        --muted: #B8B2A6;
+        --accent: #A3C7B5;
+        --border: #3F3B35;
       }
     }
 
@@ -44,21 +47,24 @@
     }
 
     main {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 14px;
       max-width: 520px;
       padding: 28px;
       width: 100%;
     }
 
     img {
-      border-radius: 8px;
+      border-radius: 14px;
       height: 64px;
       width: 64px;
     }
 
     h1 {
+      font-family: Charter, "Bitstream Charter", Georgia, serif;
       font-size: 28px;
+      font-weight: 500;
       line-height: 1.2;
       margin: 18px 0 10px;
     }
@@ -72,7 +78,7 @@
 
     a {
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
     }
   </style>
 </head>

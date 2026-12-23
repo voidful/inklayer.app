@@ -21,8 +21,10 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="InkLayer is a local-first layered note-taking app for handwriting, PDF annotation, Markdown vaults, and research workflows.">
-  <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
+  <!-- While the app loads. Once it is up it keeps one of its own, for the
+       appearance chosen in it: see handOverThemeColor below. -->
+  <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1C19" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <!-- iOS meta tags & icons -->
@@ -36,36 +38,36 @@
 
   <title>InkLayer</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="flutter_bootstrap.js?v=7cb5cc36fea420ea" as="script">
-  <link rel="preload" href="main.dart.js?v=23d5ec07414d2839" as="script">
+  <link rel="preload" href="flutter_bootstrap.js?v=6f3e0abca0197195" as="script">
+  <link rel="preload" href="main.dart.js?v=bce515689b716033" as="script">
   <!-- Keep configuration ahead of the tracker, off the paint path. -->
   <script src="ga-config.js" defer></script>
   <script src="analytics.js" defer></script>
 
   <style>
     :root {
-      --il-bg: #F5F6F3;
-      --il-grid: #D9DED5;
+      --il-bg: #FAF8F3;
+      --il-grid: #DDD7C9;
       --il-card: #FFFFFF;
-      --il-edge: #E3E8E1;
-      --il-ink: #20251F;
-      --il-muted: #555B57;
-      --il-brand: #196B52;
+      --il-edge: #E9E4D8;
+      --il-ink: #24221E;
+      --il-muted: #635E54;
+      --il-brand: #3C6553;
       --il-accent: #D64545;
-      --il-track: rgba(25, 107, 82, 0.14);
+      --il-track: rgba(60, 101, 83, 0.14);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --il-bg: #131715;
-        --il-grid: #232A26;
-        --il-card: #1E2220;
-        --il-edge: #2E3532;
-        --il-ink: #E2E6E0;
-        --il-muted: #A6AEA9;
-        --il-brand: #5FC39A;
+        --il-bg: #1D1C19;
+        --il-grid: #2C2A26;
+        --il-card: #2A2825;
+        --il-edge: #3F3B35;
+        --il-ink: #EDEAE2;
+        --il-muted: #B8B2A6;
+        --il-brand: #A3C7B5;
         --il-accent: #EF7A72;
-        --il-track: rgba(95, 195, 154, 0.18);
+        --il-track: rgba(163, 199, 181, 0.18);
       }
     }
 
@@ -95,15 +97,21 @@
       background-image: radial-gradient(var(--il-grid) 1.2px, transparent 1.4px);
       background-size: 24px 24px;
       color: var(--il-ink);
-      transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
-        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-      will-change: opacity, transform;
+      transition: opacity 0.2s ease-out 0.12s;
+      will-change: opacity;
     }
 
     #inklayer-splash.is-leaving {
       opacity: 0;
-      transform: scale(1.018);
       pointer-events: none;
+    }
+
+    /* What stands on the paper goes before the paper does: where the library
+       is slow to open, the app shows its icon and name in the same place, and
+       the two would show double. */
+    #inklayer-splash.is-leaving > * {
+      opacity: 0;
+      transition: opacity 0.12s ease-out;
     }
 
     .il-emblem {
@@ -133,9 +141,9 @@
 
     .il-title {
       margin: 20px 0 6px;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-family: Charter, "Bitstream Charter", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
     }
 
     .il-status {
@@ -194,7 +202,8 @@
     @media (prefers-reduced-motion: reduce) {
       .il-emblem { animation: none; }
       .il-stroke { animation: none; stroke-dashoffset: 0; }
-      #inklayer-splash, .il-progress-fill, .il-hint { transition: none; }
+      #inklayer-splash, #inklayer-splash.is-leaving > *, .il-progress-fill,
+      .il-hint { transition: none; }
     }
   </style>
 </head>
@@ -317,6 +326,16 @@
         } catch (_) {}
       }
 
+      // The browser takes the first theme color that fits the device, so the
+      // two in the page make way for the one Flutter keeps after them.
+      function handOverThemeColor() {
+        if (!document.getElementById('flutterweb-theme')) return;
+        var loading = document.querySelectorAll('meta[name="theme-color"][media]');
+        for (var i = 0; i < loading.length; i++) {
+          loading[i].parentNode.removeChild(loading[i]);
+        }
+      }
+
       function dismissSplash() {
         if (done) return;
         done = true;
@@ -328,6 +347,7 @@
           splash.classList.add('is-leaving');
           window.setTimeout(function () {
             if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+            handOverThemeColor();
           }, 380);
         });
       }
@@ -337,9 +357,14 @@
         if (window.performance && typeof window.performance.now === 'function') {
           window.inkLayerFirstFrameMs = window.performance.now();
         }
-        dismissSplash();
+        // The app's first frames show no more than this page does, or boxes
+        // for characters that are still being fetched. It says when what it
+        // opens with is there (StartPage).
+        setStage(0.94, copy.done);
+        window.setTimeout(dismissSplash, 8000);
       }, { once: true });
-      // Fallback safety timeout if an older browser misses the event.
+      window.addEventListener('inklayer-opened', dismissSplash, { once: true });
+      // Fallback safety timeout if an older browser misses the events.
       window.setTimeout(dismissSplash, 45000);
     })();
   </script>
@@ -352,7 +377,7 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js?v=7cb5cc36fea420ea" async></script>
+  <script src="flutter_bootstrap.js?v=6f3e0abca0197195" async></script>
   <script>
     (function () {
       if (!('serviceWorker' in navigator)) return;
@@ -369,7 +394,7 @@
       if (navigator.serviceWorker.controller) {
         window.addEventListener('load', install, { once: true });
       } else {
-        window.addEventListener('flutter-first-frame', install, { once: true });
+        window.addEventListener('inklayer-opened', install, { once: true });
         fallback = window.setTimeout(install, 12000);
       }
     })();
