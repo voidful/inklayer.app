@@ -812,6 +812,7 @@ section {
   box-shadow: var(--shadow);
   border: 1px solid var(--paper-edge);
   overflow: hidden;
+  scroll-margin-top: 112px;
 }
 
 .soon-panel::before {
@@ -841,6 +842,39 @@ section {
   background: var(--highlight);
   font-weight: 700;
   font-size: 14px;
+}
+
+.soon-lede {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.soon-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soon-shots img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--paper-edge);
+}
+
+.soon-shots h3 {
+  margin: 16px 0 0;
+  font-size: 20px;
+}
+
+.soon-shots p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 16px;
 }
 
 .soon-list {
@@ -886,6 +920,7 @@ section {
 }
 
 @media (max-width: 760px) {
+  .soon-shots,
   .soon-list {
     grid-template-columns: 1fr;
   }
