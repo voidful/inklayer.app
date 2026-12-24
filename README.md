@@ -21,6 +21,10 @@ The privacy and support pages take their text from the InkLayer repository's
 `store_assets/public_web/published/` (the pages the App Store links to) and
 add this site's header and footer; change the text there, then rebuild.
 
+The home page's `#android` section is the way into the Google Play closed test
+(`ANDROID_GROUP`, `ANDROID_OPT_IN` in `build.py`). Replace it with the store
+link when the Android app is public.
+
 The home page claims only what the App Store version does; the next
 version's features stay under "In InkLayer 1.1". Images in `assets/img/` come
 from the App Store screenshots (`cwebp`); `og-*.png` are the social cards.

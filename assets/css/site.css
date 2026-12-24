@@ -13,6 +13,7 @@
   --muted: #555b57;
   --faint: #7b837e;
   --brand: #196b52;
+  --brand-hover: #135541;
   --brand-ink: #ffffff;
   --mint: #a5f2d3;
   --mint-soft: #d2efe3;
@@ -42,6 +43,7 @@
     --muted: #a6aea9;
     --faint: #7f8883;
     --brand: #5fc39a;
+    --brand-hover: #7bd1ad;
     --brand-ink: #0d1f18;
     --mint: #2b5c4a;
     --mint-soft: #213a31;
@@ -1458,5 +1460,112 @@ section {
 @media (prefers-reduced-motion: reduce) {
   .guide-card {
     transition: none;
+  }
+}
+
+/* --- Android beta -------------------------------------------------------- */
+
+.android-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.android-cta svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* On Android the App Store badge leads nowhere: the beta takes its place. */
+.android .cta-row .store-badge {
+  display: none;
+}
+
+.android .cta-row .android-cta {
+  justify-content: center;
+  height: 54px;
+  padding: 0 22px;
+  border-radius: 13px;
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.android-panel {
+  margin-top: 130px;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 28px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 112px;
+}
+
+.android-panel h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
+}
+
+.android-panel p {
+  margin: 14px 0 0;
+  max-width: 720px;
+  color: var(--muted);
+}
+
+.android-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.android-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  counter-increment: step;
+}
+
+.android-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--mint-soft);
+  color: var(--green-ink);
+  font-weight: 700;
+}
+
+.android-steps h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.android-steps p {
+  margin: 8px 0 18px;
+  font-size: 16px;
+}
+
+.android-steps .plan-btn {
+  margin-top: auto;
+  color: var(--brand-ink);
+}
+
+.android-panel .android-note {
+  margin-top: 28px;
+  font-size: 14.5px;
+}
+
+@media (max-width: 760px) {
+  .android-steps {
+    grid-template-columns: 1fr;
   }
 }

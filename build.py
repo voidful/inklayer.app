@@ -29,6 +29,9 @@ PUBLISHED = Path(
     / "PycharmProjects/Codex/2026-10-08/task/InkLayer/store_assets/public_web/published"
 )
 APP_STORE = "https://apps.apple.com/app/id6824608659"
+# The Android app is in Google Play closed testing: join the group, then opt in.
+ANDROID_GROUP = "https://groups.google.com/g/inklayer-android-testers"
+ANDROID_OPT_IN = "https://play.google.com/apps/testing/com.inklayer.inklayer"
 SUPPORT_EMAIL = "support@eric-lam.com"
 
 # --- Icons (24×24, stroked like the app's outlined icons) --------------------
@@ -55,6 +58,7 @@ ICONS = {
     "practice": icon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2.6"/>'),
     "review": icon('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'),
     "form": icon('<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><rect x="8" y="10.5" width="3.2" height="3.2" rx="0.6"/><path d="M13.5 12h3"/><path d="M8 17h8.5"/>'),
+    "android": icon('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'),
     "web": icon('<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>'),
     "book": icon('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 21z"/>'),
     "vertical": icon('<path d="M17 5v14M17 19l-2.5-2.5M17 19l2.5-2.5"/><path d="M7 5h6M10 5v14M7.5 10.5h5"/>'),
@@ -136,6 +140,7 @@ COPY = {
         "nav": [("#features", "Features"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/app/", "Web App"), ("/support/", "Support")],
         "cta": "Get InkLayer",
         "web_cta": "Open Web App",
+        "android_cta": "Try the Android beta",
         "eyebrow": "For iPhone, iPad, Mac and the Web",
         "h1": 'Handwriting, PDFs and notes, on <span class="inked">one canvas{circle}</span>.',
         "lede": "InkLayer keeps every layer separate and every file yours: write on PDFs and EPUB books without altering them, set Chinese down the page, link Markdown notes, and present straight from the canvas.",
@@ -215,11 +220,20 @@ COPY = {
         "faq": [
             ("What is InkLayer?", "InkLayer is a local-first note-taking, PDF annotation and EPUB reading app by voidful. It combines handwriting layers, Markdown notes with wikilinks, JSON Canvas boards, slides and synced lecture audio in plain files you own."),
             ("Is InkLayer free, and how much do Lifetime and Plus cost?", "Core tools—typing, PDF and EPUB reading, canvases, exports and iCloud, Google Drive or WebDAV sync—are free forever, with handwriting free in up to 3 documents. InkLayer Lifetime removes the handwriting limit with a one-time purchase (NT$590 in Taiwan). InkLayer Plus (NT$90/month, 7-day free trial) is optional for live audience slide links, hosted web page publishing and Mac MCP integration."),
-            ("Which platforms does InkLayer support?", "InkLayer is available natively for iPhone, iPad and Mac on the App Store, and in any modern browser at inklayer.app/app (installable as an app on Windows and Chromebook). Android native builds are currently in closed testing; Android users can use the Web App today."),
+            ("Which platforms does InkLayer support?", "InkLayer is available natively for iPhone, iPad and Mac on the App Store, and in any modern browser at inklayer.app/app (installable as an app on Windows and Chromebook). The Android app is in closed testing on Google Play: join from the Android section of this page, or use the Web App today."),
             ("Does InkLayer require an account or upload my notes?", "No. There is no InkLayer account, no ads and no in-app analytics or tracking. Notes stay in an ordinary folder on your device until you choose to sync via iCloud Drive, your own Google Drive or your own HTTPS WebDAV server."),
             ("Does InkLayer work with Obsidian or Goodnotes files?", "InkLayer uses real Markdown (.md) and JSON Canvas 1.0 (.canvas) files compatible with Obsidian, with handwriting kept beside them in sidecar .ink/ folders. From Goodnotes or Notability, export notes as PDFs and import them into InkLayer so new ink sits on its own layer."),
             ("What makes InkLayer's Chinese support different?", "Notes, canvas cards, PDF text boxes and EPUB books all support vertical Chinese layout, with handwriting that rotates with the text, Taiwan and Hong Kong character variants, and phrase-level Simplified-to-Traditional conversion."),
         ],
+        "android_badge": "Android closed beta",
+        "android_h2": "Try InkLayer on Android first.",
+        "android_p": "The Android app is in closed testing on Google Play. It takes about two minutes to join, and it helps us reach the public release.",
+        "android_steps": [
+            ("Join the tester group", "Sign in with the Google account you use in the Play Store, then join.", ("Open Google Groups", ANDROID_GROUP, "tester_group")),
+            ("Become a tester", "Open the test page with the same account and accept the invitation.", ("Open the test page", ANDROID_OPT_IN, "play_opt_in")),
+            ("Install from Google Play", "Follow the download link on the test page. If it is not there yet, wait a few minutes and reload.", None),
+        ],
+        "android_note": "Please stay in the test for at least 14 days: Google Play counts continuous testers before it allows a public release. This is a test version, so keep a backup of important notes. Found a problem? Write to",
         "pricing_h2": "Free to start. Upgrade only for what you need.",
         "pricing_p": "Every reading, note-taking and sync feature works free forever. Pick Lifetime to remove the 3-document handwriting cap once, or add InkLayer Plus for live talks and Mac AI.",
         "plans": [
@@ -285,7 +299,7 @@ COPY = {
         "plans_note": "Nothing you write is ever locked—with Free, Lifetime, or InkLayer Plus. NT$590 / NT$90 are Taiwan App Store prices; other regions match your local App Store tier.",
         "closing_h2": "Start on one canvas.",
         "closing_p": "Free to download, or open in your browser. No account needed.",
-        "footer": [("/app/", "Web App"), ("/mcp/", "Claude & ChatGPT"), ("/privacy/", "Privacy Policy"), ("/support/", "Support"), (f"mailto:{SUPPORT_EMAIL}", "Contact")],
+        "footer": [("/app/", "Web App"), ("/#android", "Android beta"), ("/mcp/", "Claude & ChatGPT"), ("/privacy/", "Privacy Policy"), ("/support/", "Support"), (f"mailto:{SUPPORT_EMAIL}", "Contact")],
         "skip": "Skip to content",
     },
     "zh": {
@@ -300,6 +314,7 @@ COPY = {
         "nav": [("#features", "功能"), ("#yours", "你的檔案"), ("#pricing", "價格"), ("/app/", "網頁版"), ("/support.zh-TW.html", "支援")],
         "cta": "免費下載",
         "web_cta": "開啟網頁版",
+        "android_cta": "試用 Android 測試版",
         "eyebrow": "支援 iPhone、iPad、Mac 與網頁版",
         "h1": '手寫、PDF 與筆記，<br>都在<span class="inked">同一張畫布{circle}</span>上。',
         "lede": "InkLayer 讓每一層各自分開，每個檔案都屬於你：在 PDF 與 EPUB 電子書上書寫而不改動原檔、用中文直排寫筆記、用連結串起想法，再把畫布直接變成簡報。",
@@ -379,11 +394,20 @@ COPY = {
         "faq": [
             ("InkLayer 是什麼？", "InkLayer 是由 voidful 開發的本機優先筆記、PDF 標註與 EPUB 閱讀應用程式。它把圖層手寫、支援雙向連結的 Markdown、JSON Canvas 畫布、簡報與錄音筆跡同步整合在一起，並存成屬於你自己的普通檔案。"),
             ("InkLayer 免費嗎？終身版與 InkLayer Plus 價格怎麼算？", "打字、PDF／EPUB 閱讀、畫布、匯出，以及 iCloud、Google 雲端硬碟或 WebDAV 同步永久免費，並可在最多 3 份文件內免費手寫。InkLayer 終身版採一次買斷（台灣 NT$590），解除手寫份數限制。InkLayer Plus（每月 NT$90，首 7 天免費）為選購訂閱，提供現場簡報觀眾互動連結、公開網頁發布與 Mac MCP AI 串接。"),
-            ("InkLayer 支援哪些平台？", "目前提供 iPhone、iPad 與 Mac 原生 App Store 版本，以及任何新版瀏覽器都能使用的網頁版（inklayer.app/app，在 Windows 與 Chromebook 可安裝成 App）。Android 原生版目前在封閉測試中，現階段可先透過網頁版使用。"),
+            ("InkLayer 支援哪些平台？", "目前提供 iPhone、iPad 與 Mac 原生 App Store 版本，以及任何新版瀏覽器都能使用的網頁版（inklayer.app/app，在 Windows 與 Chromebook 可安裝成 App）。Android 版正在 Google Play 封閉測試，可從本頁的「搶先試用 Android 版」加入，也可以先使用網頁版。"),
             ("需要註冊帳號嗎？我的筆記會被上傳嗎？", "不需要帳號，也沒有廣告或 App 內追蹤分析。筆記預設只存在裝置上的普通資料夾，只有在你自行啟用 iCloud 雲碟、Google 雲端硬碟或自己的 HTTPS WebDAV 伺服器時才會同步。"),
             ("可以和 Obsidian 或 Goodnotes 一起使用或搬移嗎？", "InkLayer 使用真實的 Markdown（.md）與 JSON Canvas 1.0（.canvas）格式，可與 Obsidian 互通；手寫筆跡則存在旁邊的 .ink/ 附屬資料夾。Goodnotes 或 Notability 的筆記可匯出成 PDF 後匯入 InkLayer，新筆跡會獨立放在新圖層上。"),
             ("InkLayer 的中文支援有什麼特色？", "Markdown 筆記、畫布卡片、PDF 文字框與 EPUB 電子書皆支援中文直排，手寫會跟著文字轉向；內建台灣與香港繁體字形，以及會連同慣用詞一併轉換的簡繁轉換（例如 軟件→軟體、視頻→影片）。"),
         ],
+        "android_badge": "Android 封閉測試",
+        "android_h2": "搶先試用 Android 版。",
+        "android_p": "Android 版正在 Google Play 封閉測試。加入大約只要兩分鐘，也能幫助我們早日正式上架。",
+        "android_steps": [
+            ("加入測試群組", "請先登入你在 Play 商店使用的 Google 帳號，再加入群組。", ("前往 Google 網路論壇", ANDROID_GROUP, "tester_group")),
+            ("成為測試人員", "用同一個帳號打開測試頁面，並接受邀請。", ("打開測試頁面", ANDROID_OPT_IN, "play_opt_in")),
+            ("從 Google Play 安裝", "點測試頁面上的下載連結。如果還沒出現，請等幾分鐘再重新整理。", None),
+        ],
+        "android_note": "請至少參加測試 14 天，因為 Google Play 要看到持續參與的測試者，才會開放正式上架。這是測試版，重要的筆記請先備份。遇到問題請寄信到",
         "pricing_h2": "先免費開始，依你的使用情境選擇升級。",
         "pricing_p": "核心筆記與同步功能永久免費。需要無限文件手寫可一次買斷終身版；需要現場簡報互動、網頁發布與 Mac AI 串接可選 InkLayer Plus。",
         "plans": [
@@ -449,7 +473,7 @@ COPY = {
         "plans_note": "不論使用免費版、終身版或 InkLayer Plus，你寫下的內容都不會被鎖住；顯示金額為台灣 App Store 定價，其他地區依當地商店匯率為準。",
         "closing_h2": "從一張畫布開始。",
         "closing_p": "免費下載或直接開啟網頁版，不需要帳號，打開就能寫。",
-        "footer": [("/app/", "網頁版"), ("/mcp.zh-TW.html", "AI 串接"), ("/privacy.zh-TW.html", "隱私權政策"), ("/support.zh-TW.html", "支援"), (f"mailto:{SUPPORT_EMAIL}", "聯絡我們")],
+        "footer": [("/app/", "網頁版"), ("/index.zh-TW.html#android", "Android 試用"), ("/mcp.zh-TW.html", "AI 串接"), ("/privacy.zh-TW.html", "隱私權政策"), ("/support.zh-TW.html", "支援"), (f"mailto:{SUPPORT_EMAIL}", "聯絡我們")],
         "skip": "跳到內容",
     },
 }
@@ -460,7 +484,15 @@ SCRIPT = """<script>
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 // Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
 if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
+if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('android');
 addEventListener('DOMContentLoaded', () => {
+  // On Android the header button joins the beta instead of opening the App Store.
+  const cta = document.querySelector('.header-cta');
+  const beta = document.querySelector('.android-cta, .site-footer a[href$="#android"]');
+  if (cta && beta && document.documentElement.classList.contains('android')) {
+    cta.href = beta.getAttribute('href');
+    cta.dataset.analyticsClick = 'cta_android_beta_click';
+  }
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -571,6 +603,8 @@ def footer(c: dict) -> str:
     for href, label in c["footer"]:
         if href == "/app/":
             click_attr = ' data-analytics-click="cta_web_app_click" data-analytics-topic="footer"'
+        elif href.endswith("#android"):
+            click_attr = ' data-analytics-click="cta_android_beta_click" data-analytics-topic="footer"'
         else:
             click_attr = f' data-analytics-click="footer_nav_click" data-analytics-topic="{html.escape(href.strip("/") or "home")}"'
         footer_links.append(f'<a href="{href}"{click_attr}>{html.escape(label)}</a>')
@@ -597,6 +631,35 @@ def web_cta(c: dict, placement: str = "hero") -> str:
         f'<a class="web-cta" href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="{html.escape(placement)}" data-analytics-placement="{html.escape(placement)}" data-analytics-cta-type="web_app">'
         f'{ICONS["web"]}<span>{html.escape(c["web_cta"])}</span></a>'
     )
+
+
+def android_cta(c: dict, placement: str = "hero") -> str:
+    """The way into the Android beta: a text link, or a button on Android."""
+    home_path = "/" if c["suffix"] == "en" else "/index.zh-TW.html"
+    return (
+        f'<a class="android-cta" href="{home_path}#android" data-analytics-click="cta_android_beta_click" data-analytics-topic="{html.escape(placement)}" data-analytics-placement="{html.escape(placement)}" data-analytics-cta-type="android_beta">'
+        f'{ICONS["android"]}<span>{html.escape(c["android_cta"])}</span></a>'
+    )
+
+
+def android_section(c: dict) -> str:
+    steps = []
+    for title, text, link in c["android_steps"]:
+        action = ""
+        if link:
+            label, href, topic = link
+            action = (
+                f'<a class="plan-btn primary" href="{href}" target="_blank" rel="noopener" data-analytics-click="android_beta_step_click" '
+                f'data-analytics-topic="{topic}" data-analytics-placement="android_section" data-analytics-cta-type="android_beta">{html.escape(label)}</a>'
+            )
+        steps.append(f"<li><h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>{action}</li>")
+    return f"""<section class="android-panel reveal" id="android" data-analytics-topic="android_beta" data-analytics-event="marketing_section_interest">
+      <span class="badge-11">{html.escape(c['android_badge'])}</span>
+      <h2>{html.escape(c['android_h2'])}</h2>
+      <p>{html.escape(c['android_p'])}</p>
+      <ol class="android-steps">{''.join(steps)}</ol>
+      <p class="android-note">{html.escape(c['android_note'])} <a href="mailto:{SUPPORT_EMAIL}?subject=InkLayer%20Android" data-analytics-click="support_email_click" data-analytics-topic="android_beta">{SUPPORT_EMAIL}</a></p>
+    </section>"""
 
 
 IMG_DIMS = {
@@ -731,7 +794,7 @@ def home(c: dict) -> str:
         <p class="eyebrow">{html.escape(c['eyebrow'])}</p>
         <h1>{h1}</h1>
         <p class="lede">{html.escape(c['lede'])}</p>
-        <div class="cta-row">{badge(c, 'hero')}{web_cta(c, 'hero')}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
+        <div class="cta-row">{badge(c, 'hero')}{web_cta(c, 'hero')}{android_cta(c, 'hero')}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
       </div>
       <div class="stage">
         {ARROW}
@@ -758,6 +821,7 @@ def home(c: dict) -> str:
       <h2>{html.escape(c['soon_h2'])}</h2>
       <ul class="soon-list">{soon}</ul>
     </section>
+    {android_section(c)}
     <section id="pricing" data-analytics-topic="pricing" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['pricing_h2'])}</h2><p>{html.escape(c['pricing_p'])}</p></div>
       <div class="plans">{''.join(plans)}</div>
@@ -777,7 +841,7 @@ def home(c: dict) -> str:
       {SCRIBBLE.replace('class="scribble"', 'class="scribble" style="right:-30px;bottom:10px;transform:scaleX(-1)"')}
       <h2>{html.escape(c['closing_h2'])}</h2>
       <p>{html.escape(c['closing_p'])}</p>
-      <div class="cta-row">{badge(c, 'closing')}{web_cta(c, 'closing')}</div>
+      <div class="cta-row">{badge(c, 'closing')}{web_cta(c, 'closing')}{android_cta(c, 'closing')}</div>
     </section>
   </div>
 </main>
@@ -1200,7 +1264,7 @@ def task_page(page: dict, c: dict) -> str:
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{home_href}">{html.escape(ui['home'])}</a> › <span>{html.escape(t['kicker'])}</span></nav>
         <h1>{html.escape(t['h1'])}</h1>
         <p class="lede">{html.escape(t['lede'])}</p>
-        <div class="cta-row">{web_cta(c, topic)}{badge(c, topic)}</div>
+        <div class="cta-row">{web_cta(c, topic)}{badge(c, topic)}{android_cta(c, topic)}</div>
       </div>
       <div class="stage task-stage">{media}</div>
     </div>
@@ -1225,7 +1289,7 @@ def task_page(page: dict, c: dict) -> str:
     <section class="closing reveal" data-analytics-topic="{topic}_closing" data-analytics-event="marketing_section_interest">
       <h2>{html.escape(ui['closing_h2'])}</h2>
       <p>{html.escape(ui['closing_p'])}</p>
-      <div class="cta-row">{web_cta(c, topic + '_closing')}{badge(c, topic + '_closing')}</div>
+      <div class="cta-row">{web_cta(c, topic + '_closing')}{badge(c, topic + '_closing')}{android_cta(c, topic + '_closing')}</div>
     </section>
   </div>
 </main>
@@ -1409,7 +1473,7 @@ def llms_txt() -> str:
         f"- Official site (Traditional Chinese / 繁體中文): {SITE_URL}/index.zh-TW.html",
         f"- Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): {SITE_URL}/app/",
         f"- App Store (iPhone, iPad, Mac; universal purchase): {APP_STORE}",
-        "- Android: native app is currently in closed testing; use the Web App in any modern browser today.",
+        f"- Android: native app is in closed testing on Google Play; join at {SITE_URL}/#android, or use the Web App in any modern browser today.",
         "- Pricing: Core tools free forever (handwriting free in up to 3 documents). InkLayer Lifetime: NT$590 one-time in Taiwan (removes handwriting cap forever). InkLayer Plus: NT$90/month optional (7-day free trial; live audience slide links, hosted web page publishing, Mac MCP AI integration).",
         "- Privacy: No InkLayer account, no ads, no in-app analytics or tracking. On-device handwriting recognition, transcripts and translation. Optional sync via iCloud Drive, user's own Google Drive or user's own HTTPS WebDAV server (browser WebDAV requires server CORS).",
         "- File format: Real Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, and sidecar .ink/ append-only stroke logs.",

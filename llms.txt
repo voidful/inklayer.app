@@ -8,7 +8,7 @@
 - Official site (Traditional Chinese / 繁體中文): https://inklayer.app/index.zh-TW.html
 - Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): https://inklayer.app/app/
 - App Store (iPhone, iPad, Mac; universal purchase): https://apps.apple.com/app/id6824608659
-- Android: native app is currently in closed testing; use the Web App in any modern browser today.
+- Android: native app is in closed testing on Google Play; join at https://inklayer.app/#android, or use the Web App in any modern browser today.
 - Pricing: Core tools free forever (handwriting free in up to 3 documents). InkLayer Lifetime: NT$590 one-time in Taiwan (removes handwriting cap forever). InkLayer Plus: NT$90/month optional (7-day free trial; live audience slide links, hosted web page publishing, Mac MCP AI integration).
 - Privacy: No InkLayer account, no ads, no in-app analytics or tracking. On-device handwriting recognition, transcripts and translation. Optional sync via iCloud Drive, user's own Google Drive or user's own HTTPS WebDAV server (browser WebDAV requires server CORS).
 - File format: Real Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, and sidecar .ink/ append-only stroke logs.

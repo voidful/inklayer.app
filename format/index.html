@@ -41,7 +41,15 @@
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 // Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
 if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
+if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('android');
 addEventListener('DOMContentLoaded', () => {
+  // On Android the header button joins the beta instead of opening the App Store.
+  const cta = document.querySelector('.header-cta');
+  const beta = document.querySelector('.android-cta, .site-footer a[href$="#android"]');
+  if (cta && beta && document.documentElement.classList.contains('android')) {
+    cta.href = beta.getAttribute('href');
+    cta.dataset.analyticsClick = 'cta_android_beta_click';
+  }
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -135,7 +143,7 @@ addEventListener('DOMContentLoaded', () => {
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/icon-128.png" alt="" width="34" height="34">InkLayer</a>
     <span>© 2026 voidful</span>
-    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/mcp/" data-analytics-click="footer_nav_click" data-analytics-topic="mcp">Claude &amp; ChatGPT</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/format.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
+    <nav aria-label="Footer"><a href="/app/" data-analytics-click="cta_web_app_click" data-analytics-topic="footer">Web App</a><a href="/#android" data-analytics-click="cta_android_beta_click" data-analytics-topic="footer">Android beta</a><a href="/mcp/" data-analytics-click="footer_nav_click" data-analytics-topic="mcp">Claude &amp; ChatGPT</a><a href="/privacy/" data-analytics-click="footer_nav_click" data-analytics-topic="privacy">Privacy Policy</a><a href="/support/" data-analytics-click="footer_nav_click" data-analytics-topic="support">Support</a><a href="mailto:support@eric-lam.com" data-analytics-click="footer_nav_click" data-analytics-topic="mailto:support@eric-lam.com">Contact</a><a href="/format.zh-TW.html" hreflang="zh-Hant" lang="zh-Hant" data-analytics-click="language_switch" data-analytics-topic="zh-Hant">繁體中文</a></nav>
     <nav class="footer-guides" aria-label="Guides"><a href="/online-notebook/" data-analytics-click="task_page_click" data-analytics-topic="online-notebook" data-analytics-placement="footer">Online notebook</a><a href="/pdf-annotator/" data-analytics-click="task_page_click" data-analytics-topic="pdf-annotator" data-analytics-placement="footer">PDF annotation</a><a href="/epub-reader/" data-analytics-click="task_page_click" data-analytics-topic="epub-reader" data-analytics-placement="footer">EPUB reader</a><a href="/windows/" data-analytics-click="task_page_click" data-analytics-topic="windows" data-analytics-placement="footer">Windows &amp; Chromebook</a><a href="/vertical-chinese/" data-analytics-click="task_page_click" data-analytics-topic="vertical-chinese" data-analytics-placement="footer">Vertical Chinese</a><a href="/webdav-notes/" data-analytics-click="task_page_click" data-analytics-topic="webdav-notes" data-analytics-placement="footer">WebDAV &amp; local-first</a><a href="/lecture-notes/" data-analytics-click="task_page_click" data-analytics-topic="lecture-notes" data-analytics-placement="footer">Lecture recording &amp; AI</a><a href="/goodnotes-alternative/" data-analytics-click="task_page_click" data-analytics-topic="goodnotes-alternative" data-analytics-placement="footer">Goodnotes alternative</a><a href="/notability-alternative/" data-analytics-click="task_page_click" data-analytics-topic="notability-alternative" data-analytics-placement="footer">Notability alternative</a><a href="/obsidian-alternative/" data-analytics-click="task_page_click" data-analytics-topic="obsidian-alternative" data-analytics-placement="footer">Obsidian &amp; handwriting</a></nav>
   </div>
 </footer>
