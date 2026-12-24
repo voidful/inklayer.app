@@ -504,7 +504,7 @@ COMPARE_PAGES = [
             ],
             "fair_h2": "When Goodnotes may suit you better",
             "fair": [
-                "You need a native app on Android or Windows. InkLayer runs there only in the browser today.",
+                "You need a finished native app on Android or Windows today. InkLayer for Android is still in closed testing, and Windows has the browser version only.",
                 "You collaborate on the same notebook in real time, or rely on built-in AI study tools.",
             ],
             "faq": [
@@ -542,7 +542,7 @@ COMPARE_PAGES = [
             ],
             "fair_h2": "什麼情況下 Goodnotes 可能更適合你",
             "fair": [
-                "你需要 Android 或 Windows 的原生 App。InkLayer 目前在這些平台只有網頁版。",
+                "你現在就需要 Android 或 Windows 的正式版原生 App。InkLayer 的 Android 版還在封閉測試，Windows 只有網頁版。",
                 "你需要多人即時共編同一本筆記，或常用內建的 AI 讀書工具。",
             ],
             "faq": [
@@ -586,7 +586,7 @@ COMPARE_PAGES = [
             ],
             "fair_h2": "When Notability may suit you better",
             "fair": [
-                "You want a native Android app. InkLayer runs on Android only in the browser today.",
+                "You want a finished native Android app today. InkLayer for Android is still in closed testing.",
                 "You rely on AI summaries, flashcards or chatting with your notes.",
             ],
             "faq": [
@@ -624,7 +624,7 @@ COMPARE_PAGES = [
             ],
             "fair_h2": "什麼情況下 Notability 可能更適合你",
             "fair": [
-                "你需要 Android 原生 App。InkLayer 目前在 Android 上只有網頁版。",
+                "你現在就需要正式版的 Android 原生 App。InkLayer 的 Android 版還在封閉測試。",
                 "你常用 AI 摘要、單字卡，或和筆記對話的功能。",
             ],
             "faq": [

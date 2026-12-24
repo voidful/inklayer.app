@@ -41,7 +41,15 @@
 if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 // Windows, Android and ChromeOS visitors can't use the App Store; lead with the Web App.
 if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('web-first');
+if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('android');
 addEventListener('DOMContentLoaded', () => {
+  // On Android the header button joins the beta instead of opening the App Store.
+  const cta = document.querySelector('.header-cta');
+  const beta = document.querySelector('.android-cta, .site-footer a[href$="#android"]');
+  if (cta && beta && document.documentElement.classList.contains('android')) {
+    cta.href = beta.getAttribute('href');
+    cta.dataset.analyticsClick = 'cta_android_beta_click';
+  }
   if (!('IntersectionObserver' in window)) return;
   const seen = new IntersectionObserver((entries) => {
     for (const entry of entries) {

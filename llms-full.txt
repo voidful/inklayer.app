@@ -8,7 +8,7 @@
 - Official site (Traditional Chinese / 繁體中文): https://inklayer.app/index.zh-TW.html
 - Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): https://inklayer.app/app/
 - App Store (iPhone, iPad, Mac; universal purchase): https://apps.apple.com/app/id6824608659
-- Android: native app is currently in closed testing; use the Web App in any modern browser today.
+- Android: native app is in closed testing on Google Play; join at https://inklayer.app/#android, or use the Web App in any modern browser today.
 - Pricing: Core tools free forever (handwriting free in up to 3 documents). InkLayer Lifetime: NT$590 one-time in Taiwan (removes handwriting cap forever). InkLayer Plus: NT$90/month optional (7-day free trial; live audience slide links, hosted web page publishing, Mac MCP AI integration).
 - Privacy: No InkLayer account, no ads, no in-app analytics or tracking. On-device handwriting recognition, transcripts and translation. Optional sync via iCloud Drive, user's own Google Drive or user's own HTTPS WebDAV server (browser WebDAV requires server CORS).
 - File format: Real Markdown (.md), JSON Canvas 1.0 (.canvas), unmodified PDFs, and sidecar .ink/ append-only stroke logs.
@@ -172,7 +172,7 @@ Core tools—typing, PDF and EPUB reading, canvases, exports and iCloud, Google 
 
 
 ### Which platforms does InkLayer support?
-InkLayer is available natively for iPhone, iPad and Mac on the App Store, and in any modern browser at inklayer.app/app (installable as an app on Windows and Chromebook). Android native builds are currently in closed testing; Android users can use the Web App today.
+InkLayer is available natively for iPhone, iPad and Mac on the App Store, and in any modern browser at inklayer.app/app (installable as an app on Windows and Chromebook). The Android app is in closed testing on Google Play: join from the Android section of this page, or use the Web App today.
 
 
 ### Does InkLayer require an account or upload my notes?
@@ -302,7 +302,7 @@ InkLayer 是由 voidful 開發的本機優先筆記、PDF 標註與 EPUB 閱讀�
 
 
 ### InkLayer 支援哪些平台？
-目前提供 iPhone、iPad 與 Mac 原生 App Store 版本，以及任何新版瀏覽器都能使用的網頁版（inklayer.app/app，在 Windows 與 Chromebook 可安裝成 App）。Android 原生版目前在封閉測試中，現階段可先透過網頁版使用。
+目前提供 iPhone、iPad 與 Mac 原生 App Store 版本，以及任何新版瀏覽器都能使用的網頁版（inklayer.app/app，在 Windows 與 Chromebook 可安裝成 App）。Android 版正在 Google Play 封閉測試，可從本頁的「搶先試用 Android 版」加入，也可以先使用網頁版。
 
 
 ### 需要註冊帳號嗎？我的筆記會被上傳嗎？
@@ -967,7 +967,7 @@ Goodnotes is a great app. InkLayer is for people who want their notes as ordinar
 
 
 ## When Goodnotes may suit you better
-- You need a native app on Android or Windows. InkLayer runs there only in the browser today.
+- You need a finished native app on Android or Windows today. InkLayer for Android is still in closed testing, and Windows has the browser version only.
 - You collaborate on the same notebook in real time, or rely on built-in AI study tools.
 
 
@@ -1026,7 +1026,7 @@ Goodnotes 是很好的 App。InkLayer 適合想把筆記存成一般檔案、用
 
 
 ## 什麼情況下 Goodnotes 可能更適合你
-- 你需要 Android 或 Windows 的原生 App。InkLayer 目前在這些平台只有網頁版。
+- 你現在就需要 Android 或 Windows 的正式版原生 App。InkLayer 的 Android 版還在封閉測試，Windows 只有網頁版。
 - 你需要多人即時共編同一本筆記，或常用內建的 AI 讀書工具。
 
 
@@ -1085,7 +1085,7 @@ Notability is known for audio notes. InkLayer records too, and adds layers, Mark
 
 
 ## When Notability may suit you better
-- You want a native Android app. InkLayer runs on Android only in the browser today.
+- You want a finished native Android app today. InkLayer for Android is still in closed testing.
 - You rely on AI summaries, flashcards or chatting with your notes.
 
 
@@ -1144,7 +1144,7 @@ Notability 以錄音筆記聞名。InkLayer 也能錄音，還多了圖層、Mar
 
 
 ## 什麼情況下 Notability 可能更適合你
-- 你需要 Android 原生 App。InkLayer 目前在 Android 上只有網頁版。
+- 你現在就需要正式版的 Android 原生 App。InkLayer 的 Android 版還在封閉測試。
 - 你常用 AI 摘要、單字卡，或和筆記對話的功能。
 
 
