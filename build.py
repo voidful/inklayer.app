@@ -137,7 +137,7 @@ COPY = {
         "suffix": "en",
         "title": "InkLayer — Handwriting, PDFs, EPUBs and notes on one canvas",
         "description": "Handwriting, PDFs, EPUB books, Markdown notes and slide decks on one canvas, in files you own. For iPhone, iPad, Mac and Web. No account, no ads.",
-        "nav": [("#features", "Features"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/app/", "Web App"), ("/support/", "Support")],
+        "nav": [("#features", "Features"), ("#next", "What's new"), ("#yours", "Your files"), ("#pricing", "Pricing"), ("/app/", "Web App"), ("/support/", "Support")],
         "cta": "Get InkLayer",
         "web_cta": "Open Web App",
         "android_cta": "Try the Android beta",
@@ -203,12 +203,20 @@ COPY = {
             ("export", "PDF forms & export", "Fill PDF forms while keeping the original clean, and export searchable PDFs, PowerPoint decks (.pptx), images or video."),
             ("eink", "E-ink tablet mode", "Grayscale palette, high contrast and animations turned off so writing stays crisp on Android e-paper tablets."),
         ],
-        "soon_badge": "Web update",
-        "soon_h2": "InkLayer 1.9.0 (Web App)",
+        "soon_badge": "New in 1.9.0",
+        "soon_h2": "Easier reading, handier canvases.",
+        "soon_p": "InkLayer 1.9.0 is on the App Store for iPhone and iPad, and in the Web App. The Mac update follows once Apple approves it.",
+        "soon_shots": [
+            ("new-pdf-trim", "The same PDF page before and after its margins are trimmed", "PDFs that are easier to read", "Trim the margins to make text larger, turn pages dark, go to a page by number and highlight the words you select."),
+            ("new-comics", "A comic spread shown as two single pages", "Novels and comics", "Add TXT novels and CBZ comics to your books. Comic spreads split into single pages, and the end of a volume offers the next one."),
+            ("new-lasso", "A handwritten force diagram in a selection box with handles to resize and rotate it", "Resize and rotate with the lasso", "Circle your handwriting, then drag the handles to resize or turn it, or change its color and thickness."),
+        ],
         "soon": [
-            ("Novels and comics", "Add TXT novels and CBZ comics to your books. Comic spreads split into single pages, and the end of a volume offers the next one."),
-            ("PDFs that are easier to read", "Trim the margins to make text larger, turn pages dark, go to a page by number and highlight the words you select."),
-            ("Quicker canvases and notebooks", "Double-click to write a card, paste screenshots where you need them, resize and rotate what you lasso, and drag pages into order."),
+            ("A look like paper", "Warmer colors in light and dark, and colors that stay readable on e-paper screens."),
+            ("Quicker canvases", "Double-click to write a card, and paste screenshots where you need them."),
+            ("Notes on video frames", "Capture a frame from a lecture video, then tap below it and type."),
+            ("Pages in your order", "Drag the pages of a notebook or PDF to rearrange them, and find and replace text in docs."),
+            ("Share what you read", "Write a review on CultureLog with the book title filled in, or take a quote to Swaylia to make it a picture."),
         ],
         "guides_h2": "Guides & comparisons",
         "guides_p": "Pick the workflow you came for, read the open file format spec, or compare InkLayer honestly with Goodnotes, Notability and Obsidian.",
@@ -311,7 +319,7 @@ COPY = {
         "suffix": "zh",
         "title": "InkLayer — 手寫、PDF、電子書與筆記，都在同一張畫布上",
         "description": "InkLayer 把手寫、PDF、EPUB 電子書、Markdown 筆記與簡報放在同一張畫布上，存成屬於你的檔案。支援 iPhone、iPad、Mac 與網頁版。不需要帳號，沒有廣告與追蹤。",
-        "nav": [("#features", "功能"), ("#yours", "你的檔案"), ("#pricing", "價格"), ("/app/", "網頁版"), ("/support.zh-TW.html", "支援")],
+        "nav": [("#features", "功能"), ("#next", "新功能"), ("#yours", "你的檔案"), ("#pricing", "價格"), ("/app/", "網頁版"), ("/support.zh-TW.html", "支援")],
         "cta": "免費下載",
         "web_cta": "開啟網頁版",
         "android_cta": "試用 Android 測試版",
@@ -377,12 +385,20 @@ COPY = {
             ("export", "PDF 表單與多格式匯出", "填寫 PDF 表單不改動原檔；可匯出可搜尋的 PDF、PowerPoint (.pptx) 簡報檔、圖片或筆跡重播影片。"),
             ("eink", "電子紙平板模式", "關閉介面動畫並提高灰階對比，讓 Android 電子紙平板書寫更流暢清晰。"),
         ],
-        "soon_badge": "網頁版更新",
-        "soon_h2": "InkLayer 1.9.0（網頁版）",
+        "soon_badge": "1.9.0 新功能",
+        "soon_h2": "讀得更舒服，畫布更順手。",
+        "soon_p": "InkLayer 1.9.0 已在 App Store（iPhone、iPad）和網頁版推出。Mac 版會在 Apple 審核通過後更新。",
+        "soon_shots": [
+            ("new-pdf-trim", "同一頁 PDF 去掉白邊之前與之後的對照", "PDF 更好讀", "去掉白邊讓字變大，把頁面變深色，輸入頁碼前往，選字後直接畫重點。"),
+            ("new-comics", "漫畫跨頁拆成兩張單頁", "小說與漫畫", "匯入 TXT 小說和 CBZ 漫畫。漫畫的跨頁會拆成單頁，讀完一集可以接著開下一集。"),
+            ("new-lasso", "手寫的受力圖被圈選，選取框上有縮放與旋轉的控制點", "圈選後直接縮放、旋轉", "圈起手寫內容，拖曳控制點就能縮放和旋轉，也能換顏色和粗細。"),
+        ],
         "soon": [
-            ("小說與漫畫", "匯入 TXT 小說和 CBZ 漫畫。漫畫的跨頁會拆成單頁，讀完一集可以接著開下一集。"),
-            ("PDF 更好讀", "去掉白邊讓字變大，把頁面變深色，輸入頁碼前往，選字後直接畫重點。"),
-            ("畫布和筆記本更順手", "按兩下就寫一張卡片，截圖可以直接貼上，圈選後能縮放和旋轉，頁面也能拖曳排序。"),
+            ("像紙一樣的外觀", "淺色與深色都換上更溫潤的配色，電子紙螢幕上的顏色也更清楚。"),
+            ("畫布更順手", "按兩下就寫一張卡片，截圖可以直接貼上。"),
+            ("在影片截圖下打字", "擷取上課影片的畫面，點一下底下的欄位就能直接打字。"),
+            ("頁面自己排", "拖曳就能調整筆記本和 PDF 的頁面順序，文件也能搜尋並全部取代。"),
+            ("分享讀到的內容", "帶著書名到 CultureLog 寫心得，或把佳句帶到語漪做成圖片。"),
         ],
         "guides_h2": "用法指南與競品比較",
         "guides_p": "依照你的使用情境快速了解 InkLayer、查看開放檔案格式規格，或比較 Goodnotes、Notability 與 Obsidian。",
@@ -721,6 +737,11 @@ def home(c: dict) -> str:
         tile_items.append(f'<article class="tile reveal"><h3>{ICONS[i]}{html.escape(h)}</h3><p>{html.escape(p)}{link_html}</p></article>')
     tiles = "".join(tile_items)
     soon = "".join(f"<li><strong>{html.escape(h)}</strong><span>{html.escape(p)}</span></li>" for h, p in c["soon"])
+    shots = "".join(
+        f'<li><img src="/assets/img/{img}.webp" alt="{html.escape(alt)}" width="1004" height="741" loading="lazy" decoding="async">'
+        f"<h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></li>"
+        for img, alt, h, p in c["soon_shots"]
+    )
     plans = []
     for plan in c["plans"]:
         pid = plan["id"]
@@ -819,6 +840,8 @@ def home(c: dict) -> str:
     <section class="soon-panel reveal" id="next" data-analytics-topic="whats_new" data-analytics-event="marketing_section_interest">
       <span class="badge-11">{html.escape(c['soon_badge'])}</span>
       <h2>{html.escape(c['soon_h2'])}</h2>
+      <p class="soon-lede">{html.escape(c['soon_p'])}</p>
+      <ul class="soon-shots">{shots}</ul>
       <ul class="soon-list">{soon}</ul>
     </section>
     {android_section(c)}
@@ -1523,7 +1546,7 @@ def llms_full_txt() -> str:
             h2_plain = re.sub(r"<[^>]+>", "", f["h2"])
             parts.append(f"### {f['kicker']} — {h2_plain}\n{f['p']}\n" + "\n".join(f"- {x}" for x in f["checks"]))
         parts.append(f"\n## {c['grid_h2']}\n" + "\n".join(f"- **{e[1]}**: {e[2]}" for e in c["grid"]))
-        parts.append(f"\n## {c['soon_badge']}: {c['soon_h2']}\n" + "\n".join(f"- **{h}**: {p}" for h, p in c["soon"]))
+        parts.append(f"\n## {c['soon_badge']}: {c['soon_h2']}\n{c['soon_p']}\n\n" + "\n".join(f"- **{h}**: {p}" for h, p in [s[2:] for s in c["soon_shots"]] + c["soon"]))
         parts.append(f"\n## Pricing\n{c['pricing_p']}\n")
         for plan in c["plans"]:
             parts.append(f"### {plan['name']} ({plan['price']})\n{plan['fit']}\n" + "\n".join(f"- {x}" for x in plan["items"]))

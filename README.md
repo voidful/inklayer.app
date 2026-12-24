@@ -26,7 +26,8 @@ The home page's `#android` section is the way into the Google Play closed test
 link when the Android app is public.
 
 The home page claims only what the App Store version does; the next
-version's features stay under "In InkLayer 1.1". Images in `assets/img/` come
+version's features go under "New in …" (`soon*` in `build.py`), which says
+which platforms have it. Images in `assets/img/` come
 from the App Store screenshots (`cwebp`); `og-*.png` are the social cards.
 Plain HTML and CSS, readable without JavaScript; motion respects
 "Reduce Motion".
