@@ -11,6 +11,7 @@ Every claim on the home page must hold for the version in the App Store;
 the panel near the end lists what the latest version added.
 """
 
+import hashlib
 import html
 from html.parser import HTMLParser
 import json
@@ -523,6 +524,11 @@ addEventListener('DOMContentLoaded', () => {
 </script>"""
 
 
+def versioned(path: str) -> str:
+    """The path with a content hash, so a cached copy never meets newer HTML."""
+    return f"{path}?v={hashlib.sha256((SITE / path.lstrip('/')).read_bytes()).hexdigest()[:10]}"
+
+
 def head(
     c: dict,
     title: str,
@@ -586,7 +592,7 @@ def head(
   <meta name="twitter:image" content="{og_image}">
   <meta name="twitter:image:alt" content="{html.escape(title)}">
   <meta name="apple-itunes-app" content="app-id=6824608659">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="{versioned('/assets/css/site.css')}">
   <script src="/ga-config.js"></script>
   <script src="/analytics.js" defer></script>
   {SCRIPT}{ld}
