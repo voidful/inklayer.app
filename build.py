@@ -84,13 +84,6 @@ CIRCLE = (
     'vector-effect="non-scaling-stroke" d="M30 22C120 4 300 2 372 22c34 10 30 40-6 54-70 26-250 26-320 8'
     'C2 72-6 44 34 26c40-16 110-20 170-18"/></svg>'
 )
-ARROW = (
-    '<svg class="arrow" viewBox="0 0 160 120" aria-hidden="true">'
-    '<path class="ink-stroke draw" style="--len:320" stroke="var(--navy-ink)" stroke-width="4" '
-    'd="M10 14c40-6 96 6 118 52 6 13 9 26 10 40"/>'
-    '<path class="ink-stroke draw" style="--len:80" stroke="var(--navy-ink)" stroke-width="4" '
-    'd="M120 92l18 18 12-26"/></svg>'
-)
 SCRIBBLE = (
     '<svg class="scribble" viewBox="0 0 260 120" aria-hidden="true"><path class="ink-stroke" '
     'stroke="currentColor" stroke-width="5" d="M8 80c30-60 60-60 70-10s40 40 60-10 50-50 70 0 30 30 44 10"/></svg>'
@@ -207,16 +200,18 @@ COPY = {
         "soon_badge": "New in 1.9.0",
         "soon_h2": "Easier reading, handier canvases.",
         "soon_p": "InkLayer 1.9.0 is on the App Store for iPhone and iPad, and in the Web App. The Mac update follows once Apple approves it.",
-        "soon_shots": [
-            ("new-pdf-trim", "The same PDF page before and after its margins are trimmed", "PDFs that are easier to read", "Trim the margins to make text larger, turn pages dark, go to a page by number and highlight the words you select."),
-            ("new-comics", "A comic spread shown as two single pages", "Novels and comics", "Add TXT novels and CBZ comics to your books. Comic spreads split into single pages, and the end of a volume offers the next one."),
-            ("new-lasso", "A handwritten force diagram in a selection box with handles to resize and rotate it", "Resize and rotate with the lasso", "Circle your handwriting, then drag the handles to resize or turn it, or change its color and thickness."),
+        "new_tiles": [
+            ("pdf", [("new-pdf-before", "A lecture page on iPhone with wide margins and small text", "Before"), ("iphone-pdf", "The same page with its margins trimmed, so the text fills the screen", "Margins trimmed")], "PDFs you can read on a phone", "Trim the white margins and the text grows to fill the screen. Your handwriting stays where you wrote it."),
+            ("comics", [("new-comics", "A comic page on iPhone, split from a two-page spread", "")], "Comics and novels", "Add CBZ comics and TXT novels to your books. Two-page spreads split into single pages."),
+            ("night", [("new-dark", "A PDF with a dark page and light text; the ink keeps its colors", "")], "Dark pages at night", "Give any PDF dark pages. Pictures and ink stay clear."),
+            ("lasso", [("new-lasso", "Handwriting on a canvas inside a selection box with handles to resize and rotate it", "")], "Circle it, then resize or turn it", "Lasso your handwriting and drag the handles. Change its color and thickness in the same place."),
         ],
         "soon": [
             ("A look like paper", "Warmer colors in light and dark, and colors that stay readable on e-paper screens."),
             ("Quicker canvases", "Double-click to write a card, and paste screenshots where you need them."),
             ("Notes on video frames", "Capture a frame from a lecture video, then tap below it and type."),
             ("Pages in your order", "Drag the pages of a notebook or PDF to rearrange them, and find and replace text in docs."),
+            ("Find your place in a PDF", "Go to a page by its number, and highlight the words you select."),
             ("Share what you read", "Write a review on CultureLog with the book title filled in, or take a quote to Swaylia to make it a picture."),
         ],
         "guides_h2": "Guides & comparisons",
@@ -389,16 +384,18 @@ COPY = {
         "soon_badge": "1.9.0 新功能",
         "soon_h2": "讀得更舒服，畫布更順手。",
         "soon_p": "InkLayer 1.9.0 已在 App Store（iPhone、iPad）和網頁版推出。Mac 版會在 Apple 審核通過後更新。",
-        "soon_shots": [
-            ("new-pdf-trim", "同一頁 PDF 去掉白邊之前與之後的對照", "PDF 更好讀", "去掉白邊讓字變大，把頁面變深色，輸入頁碼前往，選字後直接畫重點。"),
-            ("new-comics", "漫畫跨頁拆成兩張單頁", "小說與漫畫", "匯入 TXT 小說和 CBZ 漫畫。漫畫的跨頁會拆成單頁，讀完一集可以接著開下一集。"),
-            ("new-lasso", "手寫的受力圖被圈選，選取框上有縮放與旋轉的控制點", "圈選後直接縮放、旋轉", "圈起手寫內容，拖曳控制點就能縮放和旋轉，也能換顏色和粗細。"),
+        "new_tiles": [
+            ("pdf", [("new-pdf-before", "iPhone 上的講義頁面，白邊很寬、字很小", "原本"), ("iphone-pdf", "同一頁去掉白邊後，文字填滿螢幕", "去掉白邊")], "在手機上也讀得清楚的 PDF", "去掉白邊，文字就放大到填滿螢幕。你寫的筆跡仍在原來的位置。"),
+            ("comics", [("new-comics", "iPhone 上的漫畫，跨頁已拆成單頁", "")], "漫畫與小說", "把 CBZ 漫畫和 TXT 小說放進書庫，跨頁會自動拆成單頁。"),
+            ("night", [("new-dark", "頁面變成深色的 PDF，文字變淺，筆跡保留顏色", "")], "晚上就用深色頁面", "任何 PDF 都能換成深色頁面，圖片和筆跡依然清楚。"),
+            ("lasso", [("new-lasso", "畫布上的手寫內容被圈選，選取框上有縮放與旋轉的控制點", "")], "圈起來，就能縮放和旋轉", "用套索圈住手寫內容，拖曳控制點即可。顏色和粗細也在同一個地方改。"),
         ],
         "soon": [
             ("像紙一樣的外觀", "淺色與深色都換上更溫潤的配色，電子紙螢幕上的顏色也更清楚。"),
             ("畫布更順手", "按兩下就寫一張卡片，截圖可以直接貼上。"),
             ("在影片截圖下打字", "擷取上課影片的畫面，點一下底下的欄位就能直接打字。"),
             ("頁面自己排", "拖曳就能調整筆記本和 PDF 的頁面順序，文件也能搜尋並全部取代。"),
+            ("PDF 找得更快", "輸入頁碼就能前往，選字後可以直接畫重點。"),
             ("分享讀到的內容", "帶著書名到 CultureLog 寫心得，或把佳句帶到語漪做成圖片。"),
         ],
         "guides_h2": "用法指南與競品比較",
@@ -529,6 +526,37 @@ def versioned(path: str) -> str:
     return f"{path}?v={hashlib.sha256((SITE / path.lstrip('/')).read_bytes()).hexdigest()[:10]}"
 
 
+FONTS = SITE / "assets/fonts"
+
+
+def heading_characters() -> set:
+    """Every character set in the serif: h1 to h3 on the built pages, tiles aside."""
+    found = set()
+    for page in SITE.rglob("*.html"):
+        if "app" in page.relative_to(SITE).parts:
+            continue
+        body = re.sub(r'<article class="tile.*?</article>', "", page.read_text(encoding="utf-8"), flags=re.S)
+        for heading in re.findall(r"<h[1-3][ >].*?</h[1-3]>", body, flags=re.S):
+            found.update(html.unescape(re.sub(r"<[^>]+>", "", heading)))
+    return found
+
+
+def stamp_fonts() -> None:
+    """Gives the font addresses in the stylesheet their content hashes."""
+    css = SITE / "assets/css/site.css"
+    css.write_text(
+        re.sub(r'url\("(/assets/fonts/[^"?]+)[^"]*"\)', lambda m: f'url("{versioned(m[1])}")', css.read_text(encoding="utf-8")),
+        encoding="utf-8",
+    )
+
+
+def check_fonts() -> None:
+    covered = set((FONTS / "serif-tc.txt").read_text(encoding="utf-8"))
+    missing = sorted(ch for ch in heading_characters() - covered if ord(ch) >= 0x2E80)
+    if missing:
+        print("headings use characters the serif lacks, run fonts.py:", "".join(missing))
+
+
 def head(
     c: dict,
     title: str,
@@ -569,8 +597,8 @@ def head(
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
-  <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1e1c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b18" media="(prefers-color-scheme: dark)">
   {links}
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -592,6 +620,7 @@ def head(
   <meta name="twitter:image" content="{og_image}">
   <meta name="twitter:image:alt" content="{html.escape(title)}">
   <meta name="apple-itunes-app" content="app-id=6824608659">
+  <link rel="preload" href="{versioned('/assets/fonts/' + ('serif-latin' if c['suffix'] == 'en' else 'serif-tc') + '.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{versioned('/assets/css/site.css')}">
   <script src="/ga-config.js"></script>
   <script src="/analytics.js" defer></script>
@@ -676,7 +705,7 @@ def android_section(c: dict) -> str:
             )
         steps.append(f"<li><h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>{action}</li>")
     return f"""<section class="android-panel reveal" id="android" data-analytics-topic="android_beta" data-analytics-event="marketing_section_interest">
-      <span class="badge-11">{html.escape(c['android_badge'])}</span>
+      <span class="panel-label">{html.escape(c['android_badge'])}</span>
       <h2>{html.escape(c['android_h2'])}</h2>
       <p>{html.escape(c['android_p'])}</p>
       <ol class="android-steps">{''.join(steps)}</ol>
@@ -690,18 +719,55 @@ IMG_DIMS = {
     "ipad-pdf": (1500, 1125),
     "ipad-canvas": (1500, 1125),
     "ipad-library": (1500, 1125),
-    "iphone-pdf": (640, 1391),
+    "iphone-pdf": (780, 1520),
+    "new-pdf-before": (780, 1520),
+    "new-comics": (780, 1520),
+    "new-dark": (780, 1520),
+    "new-lasso": (1600, 1000),
 }
 
 
-def device(kind: str, src: str, alt: str) -> str:
-    base = src.rsplit("-", 1)[0]
-    dims = IMG_DIMS.get(base)
-    size_attr = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
-    img = f'<img src="/assets/img/{src}.webp" alt="{html.escape(alt)}"{size_attr} loading="lazy" decoding="async">'
+def picture(name: str, suffix: str, alt: str, attrs: str = 'loading="lazy" decoding="async"') -> str:
+    width, height = IMG_DIMS[name]
+    src = versioned(f"/assets/img/{name}-{suffix}.webp")
+    return f'<img src="{src}" alt="{html.escape(alt)}" width="{width}" height="{height}" {attrs}>'
+
+
+def device(kind: str, img: str) -> str:
     if kind == "window":
         return f'<div class="window"><div class="bar"><i></i><i></i><i></i></div>{img}</div>'
-    return f'<div class="tablet">{img}</div>'
+    return f'<div class="{kind}">{img}</div>'
+
+
+def whats_new(c: dict) -> str:
+    """The latest version: four pictures on color fields, then the rest as a list."""
+    s = c["suffix"]
+    tiles = []
+    for kind, shots, heading, text in c["new_tiles"]:
+        pictures = []
+        for name, alt, caption in shots:
+            img = picture(name, s, alt)
+            if kind == "lasso":
+                pictures.append(img.replace("<img ", '<img class="sheet" '))
+            elif caption:
+                pictures.append(f'<figure><figcaption>{html.escape(caption)}</figcaption>{device("phone", img)}</figure>')
+            else:
+                pictures.append(device("phone", img))
+        wide = " wide" if kind in ("pdf", "lasso") else ""
+        tiles.append(
+            f'<li class="new-tile {kind}{wide} reveal"><div class="new-copy"><h3>{html.escape(heading)}</h3><p>{html.escape(text)}</p></div>'
+            f'<div class="new-art">{"".join(pictures)}</div></li>'
+        )
+    rest = "".join(f"<li><strong>{html.escape(h)}</strong><span>{html.escape(p)}</span></li>" for h, p in c["soon"])
+    return f"""<section class="whats-new" id="next" data-analytics-topic="whats_new" data-analytics-event="marketing_section_interest">
+      <div class="section-head reveal">
+        <p class="kicker">{html.escape(c['soon_badge'])}</p>
+        <h2>{html.escape(c['soon_h2'])}</h2>
+        <p>{html.escape(c['soon_p'])}</p>
+      </div>
+      <ul class="new-tiles">{''.join(tiles)}</ul>
+      <ul class="new-list">{rest}</ul>
+    </section>"""
 
 
 def home(c: dict) -> str:
@@ -711,7 +777,7 @@ def home(c: dict) -> str:
     features = []
     for n, f in enumerate(c["features"]):
         checks = "".join(f"<li>{html.escape(x)}</li>" for x in f["checks"])
-        media = layers_art(f["art"]) if "art" in f else device(f["device"], f"{f['img']}-{s}", f["alt"])
+        media = layers_art(f["art"]) if "art" in f else device(f["device"], picture(f["img"], s, f["alt"]))
         features.append(
             f"""<section class="feature reveal{' flip' if n % 2 else ''}" id="{f['id']}" data-analytics-topic="feature_{f['id']}" data-analytics-event="marketing_section_interest">
       <div class="feature-copy">
@@ -742,12 +808,6 @@ def home(c: dict) -> str:
             )
         tile_items.append(f'<article class="tile reveal"><h3>{ICONS[i]}{html.escape(h)}</h3><p>{html.escape(p)}{link_html}</p></article>')
     tiles = "".join(tile_items)
-    soon = "".join(f"<li><strong>{html.escape(h)}</strong><span>{html.escape(p)}</span></li>" for h, p in c["soon"])
-    shots = "".join(
-        f'<li><img src="/assets/img/{img}.webp" alt="{html.escape(alt)}" width="1004" height="741" loading="lazy" decoding="async">'
-        f"<h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></li>"
-        for img, alt, h, p in c["soon_shots"]
-    )
     plans = []
     for plan in c["plans"]:
         pid = plan["id"]
@@ -824,9 +884,8 @@ def home(c: dict) -> str:
         <div class="cta-row">{badge(c, 'hero')}{web_cta(c, 'hero')}{android_cta(c, 'hero')}<span class="cta-note">{html.escape(c['cta_note'])}</span></div>
       </div>
       <div class="stage">
-        {ARROW}
-        <div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/mac-canvas-{s}.webp" alt="{html.escape(c['hero_alt'])}" width="2000" height="1250" fetchpriority="high"></div>
-        <div class="phone"><img src="/assets/img/iphone-pdf-{s}.webp" alt="{html.escape(c['phone_alt'])}" width="640" height="1391" loading="lazy"></div>
+        {device('window', picture('mac-canvas', s, c['hero_alt'], 'fetchpriority="high"'))}
+        {device('phone', picture('iphone-pdf', s, c['phone_alt']))}
       </div>
     </div>
   </section>
@@ -835,6 +894,7 @@ def home(c: dict) -> str:
     <div id="features">
     {''.join(features)}
     </div>
+    {whats_new(c)}
     <section id="yours" data-analytics-topic="yours" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['yours_h2'])}</h2><p>{html.escape(c['yours_p'])} <a href="{c['yours_link'][0]}" data-analytics-click="format_spec_click" data-analytics-topic="yours_section">{html.escape(c['yours_link'][1])}</a></p></div>
       <div class="cards">{''.join(cards)}</div>
@@ -842,13 +902,6 @@ def home(c: dict) -> str:
     <section data-analytics-topic="capabilities_grid" data-analytics-event="marketing_section_interest">
       <div class="section-head reveal"><h2>{html.escape(c['grid_h2'])}</h2></div>
       <div class="grid">{tiles}</div>
-    </section>
-    <section class="soon-panel reveal" id="next" data-analytics-topic="whats_new" data-analytics-event="marketing_section_interest">
-      <span class="badge-11">{html.escape(c['soon_badge'])}</span>
-      <h2>{html.escape(c['soon_h2'])}</h2>
-      <p class="soon-lede">{html.escape(c['soon_p'])}</p>
-      <ul class="soon-shots">{shots}</ul>
-      <ul class="soon-list">{soon}</ul>
     </section>
     {android_section(c)}
     <section id="pricing" data-analytics-topic="pricing" data-analytics-event="marketing_section_interest">
@@ -1282,7 +1335,7 @@ def task_page(page: dict, c: dict) -> str:
             f'<p class="task-sources">{html.escape(t["disclaimer"].format(checked=page["checked"]))} '
             f'{html.escape(ui["sources"])}: {refs}</p>'
         )
-    media = device(page["device"], f"{page['img']}-{s}", t["alt"]).replace(' loading="lazy"', ' fetchpriority="high"')
+    media = device(page["device"], picture(page["img"], s, t["alt"], 'fetchpriority="high"'))
     return f"""{head(pc, t['title'], t['description'], path, other, page_type='task', jsonld=jsonld)}
 <body>
 {header(pc, False)}
@@ -1552,7 +1605,7 @@ def llms_full_txt() -> str:
             h2_plain = re.sub(r"<[^>]+>", "", f["h2"])
             parts.append(f"### {f['kicker']} — {h2_plain}\n{f['p']}\n" + "\n".join(f"- {x}" for x in f["checks"]))
         parts.append(f"\n## {c['grid_h2']}\n" + "\n".join(f"- **{e[1]}**: {e[2]}" for e in c["grid"]))
-        parts.append(f"\n## {c['soon_badge']}: {c['soon_h2']}\n{c['soon_p']}\n\n" + "\n".join(f"- **{h}**: {p}" for h, p in [s[2:] for s in c["soon_shots"]] + c["soon"]))
+        parts.append(f"\n## {c['soon_badge']}: {c['soon_h2']}\n{c['soon_p']}\n\n" + "\n".join(f"- **{h}**: {p}" for h, p in [tile[2:] for tile in c["new_tiles"]] + c["soon"]))
         parts.append(f"\n## Pricing\n{c['pricing_p']}\n")
         for plan in c["plans"]:
             parts.append(f"### {plan['name']} ({plan['price']})\n{plan['fit']}\n" + "\n".join(f"- {x}" for x in plan["items"]))
@@ -1648,6 +1701,7 @@ def write(path: str, content: str) -> None:
 
 
 def main() -> None:
+    stamp_fonts()
     en, zh = COPY["en"], COPY["zh"]
     write("index.html", home(en))
     write("index.zh-TW.html", home(zh))
@@ -1676,6 +1730,7 @@ def main() -> None:
     write("robots.txt", ROBOTS)
     write("llms.txt", llms_txt())
     write("llms-full.txt", llms_full_txt())
+    check_fonts()
     print("built", SITE)
 
 

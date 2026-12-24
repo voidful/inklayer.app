@@ -116,13 +116,15 @@ Lay out pages, PDFs, EPUB excerpts, notes, flowcharts, video and recordings on o
 ## New in 1.9.0: Easier reading, handier canvases.
 InkLayer 1.9.0 is on the App Store for iPhone and iPad, and in the Web App. The Mac update follows once Apple approves it.
 
-- **PDFs that are easier to read**: Trim the margins to make text larger, turn pages dark, go to a page by number and highlight the words you select.
-- **Novels and comics**: Add TXT novels and CBZ comics to your books. Comic spreads split into single pages, and the end of a volume offers the next one.
-- **Resize and rotate with the lasso**: Circle your handwriting, then drag the handles to resize or turn it, or change its color and thickness.
+- **PDFs you can read on a phone**: Trim the white margins and the text grows to fill the screen. Your handwriting stays where you wrote it.
+- **Comics and novels**: Add CBZ comics and TXT novels to your books. Two-page spreads split into single pages.
+- **Dark pages at night**: Give any PDF dark pages. Pictures and ink stay clear.
+- **Circle it, then resize or turn it**: Lasso your handwriting and drag the handles. Change its color and thickness in the same place.
 - **A look like paper**: Warmer colors in light and dark, and colors that stay readable on e-paper screens.
 - **Quicker canvases**: Double-click to write a card, and paste screenshots where you need them.
 - **Notes on video frames**: Capture a frame from a lecture video, then tap below it and type.
 - **Pages in your order**: Drag the pages of a notebook or PDF to rearrange them, and find and replace text in docs.
+- **Find your place in a PDF**: Go to a page by its number, and highlight the words you select.
 - **Share what you read**: Write a review on CultureLog with the book title filled in, or take a quote to Swaylia to make it a picture.
 
 
@@ -253,13 +255,15 @@ PDF、打字、手寫與圖片各自分開。隱藏用不到的、鎖住已完�
 ## 1.9.0 新功能: 讀得更舒服，畫布更順手。
 InkLayer 1.9.0 已在 App Store（iPhone、iPad）和網頁版推出。Mac 版會在 Apple 審核通過後更新。
 
-- **PDF 更好讀**: 去掉白邊讓字變大，把頁面變深色，輸入頁碼前往，選字後直接畫重點。
-- **小說與漫畫**: 匯入 TXT 小說和 CBZ 漫畫。漫畫的跨頁會拆成單頁，讀完一集可以接著開下一集。
-- **圈選後直接縮放、旋轉**: 圈起手寫內容，拖曳控制點就能縮放和旋轉，也能換顏色和粗細。
+- **在手機上也讀得清楚的 PDF**: 去掉白邊，文字就放大到填滿螢幕。你寫的筆跡仍在原來的位置。
+- **漫畫與小說**: 把 CBZ 漫畫和 TXT 小說放進書庫，跨頁會自動拆成單頁。
+- **晚上就用深色頁面**: 任何 PDF 都能換成深色頁面，圖片和筆跡依然清楚。
+- **圈起來，就能縮放和旋轉**: 用套索圈住手寫內容，拖曳控制點即可。顏色和粗細也在同一個地方改。
 - **像紙一樣的外觀**: 淺色與深色都換上更溫潤的配色，電子紙螢幕上的顏色也更清楚。
 - **畫布更順手**: 按兩下就寫一張卡片，截圖可以直接貼上。
 - **在影片截圖下打字**: 擷取上課影片的畫面，點一下底下的欄位就能直接打字。
 - **頁面自己排**: 拖曳就能調整筆記本和 PDF 的頁面順序，文件也能搜尋並全部取代。
+- **PDF 找得更快**: 輸入頁碼就能前往，選字後可以直接畫重點。
 - **分享讀到的內容**: 帶著書名到 CultureLog 寫心得，或把佳句帶到語漪做成圖片。
 
 
