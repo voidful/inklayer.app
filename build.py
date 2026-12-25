@@ -34,6 +34,18 @@ APP_STORE = "https://apps.apple.com/app/id6824608659"
 ANDROID_GROUP = "https://groups.google.com/g/inklayer-android-testers"
 ANDROID_OPT_IN = "https://play.google.com/apps/testing/com.inklayer.inklayer"
 SUPPORT_EMAIL = "support@eric-lam.com"
+# The version on the App Store for iPhone and iPad and in the Web App.
+# Update it with the "What's new" section (soon_* keys) at each release.
+APP_VERSION = "1.9.0"
+# Other products share the name. Search engines and AI assistants mix them up,
+# so the structured data and llms.txt say which InkLayer this is.
+DISAMBIGUATION = (
+    "InkLayer at inklayer.app is a note-taking app for iPhone, iPad, Mac and the web, made by voidful. "
+    "It is not the InkLayer JavaScript PDF SDK (inklayer.dev), the InkLayer Chrome drawing extension, "
+    "or the InkLayer sketch-segmentation research project."
+)
+# write() swaps this for the date the page's content last changed.
+DATE_TOKEN = "__DATE_MODIFIED__"
 
 # --- Icons (24×24, stroked like the app's outlined icons) --------------------
 
@@ -1098,6 +1110,8 @@ def software_jsonld(c: dict, url: str, description: str) -> dict:
         "alternateName": "InkLayer — Layered Notes",
         "url": url,
         "description": description,
+        "disambiguatingDescription": DISAMBIGUATION,
+        "softwareVersion": APP_VERSION,
         "applicationCategory": "ProductivityApplication",
         "applicationSubCategory": "Note-taking, PDF Annotation, EPUB Reader",
         "operatingSystem": "iOS, iPadOS, macOS, Web browser",
@@ -1182,6 +1196,10 @@ def faq_node(url: str, items: list) -> dict:
 
 
 def graph_jsonld(nodes: list) -> list:
+    for node in nodes:
+        # Pages say when they last changed; AI search favours fresh, dated sources.
+        if node.get("@type") in ("WebPage", "TechArticle", "ContactPage") and "dateModified" not in node:
+            node["dateModified"] = DATE_TOKEN
     return [{"@context": "https://schema.org", "@graph": nodes}]
 
 
@@ -1551,6 +1569,8 @@ def llms_txt() -> str:
         "",
         "## Quick facts",
         "",
+        f"- Current version: {APP_VERSION} on iPhone, iPad and the Web App. New in {APP_VERSION}: " + "; ".join(t[2] for t in COPY["en"]["new_tiles"]) + ".",
+        f"- Name: {DISAMBIGUATION}",
         f"- Official site (English): {SITE_URL}/",
         f"- Official site (Traditional Chinese / 繁體中文): {SITE_URL}/index.zh-TW.html",
         f"- Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): {SITE_URL}/app/",
@@ -1697,6 +1717,12 @@ def sitemap() -> str:
 def write(path: str, content: str) -> None:
     target = SITE / path
     target.parent.mkdir(parents=True, exist_ok=True)
+    if DATE_TOKEN in content:
+        # Keep the old date unless something else on the page changed.
+        old = target.read_text() if target.exists() else ""
+        dates = re.findall(r'"dateModified":"(\d{4}-\d{2}-\d{2})"', old)
+        same = dates and re.sub(r'"dateModified":"\d{4}-\d{2}-\d{2}"', f'"dateModified":"{DATE_TOKEN}"', old) == content
+        content = content.replace(DATE_TOKEN, dates[0] if same else date.today().isoformat())
     target.write_text(content)
 
 

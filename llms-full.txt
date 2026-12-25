@@ -4,6 +4,8 @@
 
 ## Quick facts
 
+- Current version: 1.9.0 on iPhone, iPad and the Web App. New in 1.9.0: PDFs you can read on a phone; Comics and novels; Dark pages at night; Circle it, then resize or turn it.
+- Name: InkLayer at inklayer.app is a note-taking app for iPhone, iPad, Mac and the web, made by voidful. It is not the InkLayer JavaScript PDF SDK (inklayer.dev), the InkLayer Chrome drawing extension, or the InkLayer sketch-segmentation research project.
 - Official site (English): https://inklayer.app/
 - Official site (Traditional Chinese / 繁體中文): https://inklayer.app/index.zh-TW.html
 - Web App (free to open, no sign-up, installs as PWA on Windows/Chromebook): https://inklayer.app/app/
